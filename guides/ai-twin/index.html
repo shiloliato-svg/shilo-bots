@@ -269,6 +269,22 @@
   .day{font-family:var(--code-font);direction:ltr;unicode-bidi:isolate;color:var(--accent);font-weight:700;}
   @media (max-width:768px){.step{padding:20px 18px 18px;}.step .time{display:none;}}
   .eyebrow-ltr{font-family:var(--code-font);direction:ltr;unicode-bidi:isolate;}
+  .jump-btn{
+    position:fixed;bottom:24px;right:24px;z-index:60;
+    background:var(--accent);color:#fff;font-weight:800;font-size:0.95rem;
+    padding:14px 22px;border-radius:999px;box-shadow:0 6px 24px var(--accent-glow);
+    display:flex;align-items:center;gap:8px;transition:opacity .25s ease, transform .25s ease;
+  }
+  .jump-btn:hover{transform:translateY(-2px);}
+  .jump-btn.hide{opacity:0;pointer-events:none;transform:translateY(10px);}
+  .jump-btn .arrow{display:inline-block;animation:bob 1.6s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(4px);}}
+  @media (max-width:768px){.jump-btn{bottom:16px;right:16px;padding:12px 18px;font-size:0.88rem;}}
+  form select{
+    background:var(--bg2);border:1px solid var(--card-border);border-radius:10px;
+    padding:12px 14px;color:var(--text);font-family:inherit;font-size:0.94rem;outline:none;
+  }
+  form select:focus{border-color:var(--accent);}
   .script-box pre{direction:rtl;text-align:right;font-family:inherit;font-size:0.95rem;max-height:none;padding-top:52px;line-height:1.9;}
 </style>
 </head>
@@ -282,8 +298,8 @@
       <a href="#prompt">פרומפט לתסריטים</a>
     </nav>
     <div class="header-actions">
-      <a href="#about" class="btn-secondary">קצת עליי</a>
-      <a href="../../index.html" class="cta-btn">לעמוד הבית</a>
+      <a href="../../index.html" class="btn-secondary">לעמוד הבית</a>
+      <a href="#contact" class="cta-btn">השאירו פרטים</a>
     </div>
   </div>
 </header>
@@ -481,12 +497,52 @@
       <div>
         <h2>היי, אני שילה</h2>
         <p>אני בונה בוטים לוואטסאפ, מערכות CRM ואוטומציות AI לעסקים קטנים. את התאום בניתי כדי להעלות תוכן בלי לצלם כל יום, והמדריך הזה הוא כל מה שלמדתי בדרך.</p>
-        <p>רוצים לראות מה עוד AI יכול לעשות בשביל העסק שלכם? יש לי בוט שעונה ללקוחות בוואטסאפ עשרים וארבע שבע, ואפשר לנסות אותו עכשיו.</p>
+        <p>רוצים לראות מה עוד AI יכול לעשות בשביל העסק שלכם? השאירו פרטים למטה, ואראה לכם מה אפשר לבנות אצלכם.</p>
         <a class="more" href="../../index.html">לכל מה שאני בונה, בעמוד הבית ←</a>
       </div>
     </div>
   </div>
 </section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <h2>רוצים שה-AI יעבוד גם בשביל העסק שלכם?</h2>
+        <p>תאום דיגיטלי זה רק ההתחלה. אני בונה לעסקים קטנים בוטים שעונים ללקוחות בוואטסאפ, מערכות CRM ואוטומציות שחוסכות שעות עבודה כל שבוע.</p>
+        <ul>
+          <li><span class="dot"></span> שיחת ייעוץ ראשונית חינם</li>
+          <li><span class="dot"></span> הצעת מחיר מותאמת לעסק שלכם</li>
+          <li><span class="dot"></span> מענה תוך יום עסקים</li>
+        </ul>
+      </div>
+      <div>
+        <form id="lead-form" action="https://formspree.io/f/meeydzqd" method="POST">
+          <input type="hidden" name="page" value="guide-ai-twin">
+          <label for="name">שם מלא</label>
+          <input type="text" id="name" name="name" placeholder="איך קוראים לך?" required>
+
+          <label for="phone">טלפון</label>
+          <input type="tel" id="phone" name="phone" placeholder="050-0000000" required>
+
+          <label for="interest">מה הכי מעניין אותך?</label>
+          <select id="interest" name="interest">
+            <option value="בוט לוואטסאפ">בוט שעונה ללקוחות בוואטסאפ</option>
+            <option value="CRM">מערכת CRM לניהול לקוחות</option>
+            <option value="אוטומציות">אוטומציות לעסק</option>
+            <option value="עוד לא יודע/ת">עוד לא יודע/ת, בואו נדבר</option>
+          </select>
+
+          <button type="submit">דברו איתי</button>
+          <div class="error-msg" id="error-msg">משהו השתבש בשליחה, נסו שוב או כתבו לי בוואטסאפ.</div>
+          <p class="form-note">הפרטים שלכם נשארים חסויים ומשמשים רק ליצירת קשר.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a href="#contact" class="jump-btn" id="jump-btn">השאירו פרטים <span class="arrow">↓</span></a>
 
 <footer>
   <div class="container">
@@ -504,6 +560,29 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  const form = document.getElementById('lead-form');
+  const errorMsg = document.getElementById('error-msg');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorMsg.style.display = 'none';
+    const btn = form.querySelector('button');
+    btn.disabled = true;
+    try {
+      const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+      if (response.ok) { form.reset(); window.location.href = '../../thank-you.html'; return; }
+      errorMsg.style.display = 'block';
+    } catch (err) { errorMsg.style.display = 'block'; }
+    btn.disabled = false;
+  });
+
+  // hide the floating "leave details" button while the form is on screen
+  const jumpBtn = document.getElementById('jump-btn');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries){
+      jumpBtn.classList.toggle('hide', entries[0].isIntersecting);
+    }, { threshold: 0.15 }).observe(document.getElementById('contact'));
+  }
 
   function copyText(id, btn){
     var text = document.getElementById(id).innerText;
