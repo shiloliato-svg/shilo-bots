@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מדריך: איך יוצרים תאום דיגיטלי שמדבר בשמכם | שילה ליאטו</title>
+<meta name="description" content="איך יצרתי גרסת AI של עצמי שמדברת בעברית בקול שלי: צילום, שיבוט קול, תסריט ועריכה. מדריך צעד אחרי צעד ופרומפט מוכן לתסריטים.">
+<!-- hidden page: reached only by link (sent to people who comment on the video), not linked from the site -->
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="shortcut icon" href="../../favicon.ico">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="מדריך: איך יוצרים תאום דיגיטלי שמדבר בשמכם | שילה ליאטו">
+<meta property="og:description" content="איך יצרתי גרסת AI של עצמי שמדברת בעברית בקול שלי: צילום, שיבוט קול, תסריט ועריכה.">
+<meta property="og:image" content="https://shiloliatoai.com/og-image.png">
+<meta property="og:url" content="https://shiloliatoai.com/guides/ai-twin/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="מדריך: איך יוצרים תאום דיגיטלי שמדבר בשמכם | שילה ליאטו">
+<meta name="twitter:description" content="איך יצרתי גרסת AI של עצמי שמדברת בעברית בקול שלי: צילום, שיבוט קול, תסריט ועריכה.">
+<meta name="twitter:image" content="https://shiloliatoai.com/og-image.png">
+
+<style>
+  :root{
+    --bg:#071c30;
+    --bg2:#0a2540;
+    --card:#0f2f4d;
+    --card-border:#1d4569;
+    --text:#eaf4fb;
+    --text-dim:#9dc0dc;
+    --accent:#38bdf8;
+    --accent-dark:#0ea5e9;
+    --accent-glow: rgba(56,189,248,0.35);
+    --wa-green:#25D366;
+    --good:#4ade80;
+    --code-font: Consolas, "Courier New", monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;overflow-x:hidden;width:100%;touch-action:pan-y;}
+  body{
+    font-family:'Segoe UI', Arial, Helvetica, sans-serif;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;width:100%;max-width:100vw;touch-action:pan-y;
+  }
+  a{color:inherit;text-decoration:none;}
+  .container{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,28,48,0.85);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--card-border);
+  }
+  header .container{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.2rem;}
+  .logo-badge{
+    width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+    display:flex;align-items:center;justify-content:center;color:#fff;
+  }
+  .logo-badge svg{width:18px;height:18px;}
+  nav{display:flex;gap:24px;font-size:0.92rem;color:var(--text-dim);}
+  nav a:hover{color:var(--accent);}
+  .header-actions{display:flex;align-items:center;gap:10px;}
+  .cta-btn{
+    background:var(--accent);color:#ffffff;font-weight:700;
+    padding:10px 22px;border-radius:999px;font-size:0.95rem;
+    box-shadow:0 4px 20px var(--accent-glow);
+    transition:transform .15s ease, box-shadow .15s ease;
+    display:inline-block;border:none;cursor:pointer;
+  }
+  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 6px 26px var(--accent-glow);}
+  .btn-secondary{
+    border:1px solid var(--card-border);padding:10px 22px;border-radius:999px;
+    color:var(--text);font-weight:600;font-size:0.95rem;
+  }
+  .btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+
+  .hero{padding:80px 0 56px;text-align:center;position:relative;}
+  .hero::before{
+    content:"";position:absolute;top:-100px;right:50%;transform:translateX(50%);
+    width:600px;height:600px;
+    background:radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);z-index:0;
+  }
+  .hero .container{position:relative;z-index:1;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--card);border:1px solid var(--card-border);
+    color:var(--text-dim);font-size:0.85rem;padding:6px 16px;border-radius:999px;margin-bottom:22px;
+    font-family:var(--code-font);direction:ltr;
+  }
+  .eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+  .hero h1{font-size:clamp(1.9rem, 4.6vw, 3rem);font-weight:800;margin-bottom:20px;letter-spacing:-0.5px;text-wrap:balance;}
+  .hero p.lead{font-size:1.1rem;color:var(--text-dim);max-width:620px;margin:0 auto 32px;}
+  .hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+  section{padding:64px 0;}
+  .section-title{text-align:center;font-size:clamp(1.4rem,2.8vw,2rem);font-weight:800;margin-bottom:12px;}
+  .section-sub{text-align:center;color:var(--text-dim);max-width:600px;margin:0 auto 40px;}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media (max-width:860px){.grid3{grid-template-columns:1fr;}}
+  .fact-card{
+    background:var(--card);border:1px solid var(--card-border);border-radius:16px;
+    padding:24px 20px;text-align:center;
+  }
+  .fact-card .big{font-family:var(--code-font);font-size:1.4rem;color:var(--accent);direction:ltr;display:block;}
+  .fact-card .small{color:var(--text-dim);font-size:0.88rem;margin-top:8px;}
+
+  .credit{
+    text-align:center;font-size:0.85rem;color:var(--text-dim);
+    background:var(--card);border:1px solid var(--card-border);border-radius:12px;
+    padding:12px 18px;margin-bottom:32px;
+  }
+  .credit b{color:var(--text);}
+  .credit .mono{font-family:var(--code-font);direction:ltr;unicode-bidi:isolate;}
+
+  .window{
+    background:var(--card);border:1px solid var(--card-border);border-radius:16px;
+    overflow:hidden;margin-bottom:28px;
+  }
+  .titlebar{
+    display:flex;align-items:center;gap:10px;padding:12px 16px;
+    background:var(--bg2);border-bottom:1px solid var(--card-border);
+  }
+  .dots{display:flex;gap:6px;}
+  .dots span{width:10px;height:10px;border-radius:50%;display:block;}
+  .dots span:nth-child(1){background:#f87171;}
+  .dots span:nth-child(2){background:#fbbf24;}
+  .dots span:nth-child(3){background:#4ade80;}
+  .filetab{font-family:inherit;font-size:0.82rem;color:var(--text-dim);}
+  .filetab .path{font-family:var(--code-font);direction:ltr;unicode-bidi:isolate;}
+
+  .code-wrap{position:relative;}
+  .code-wrap pre{
+    margin:0;padding:20px 18px;max-height:420px;overflow:auto;
+    font-family:var(--code-font);font-size:0.78rem;line-height:1.65;
+    color:var(--text);direction:ltr;text-align:left;white-space:pre-wrap;
+  }
+  .code-actions{position:absolute;top:12px;left:14px;display:flex;gap:8px;z-index:1;}
+  .copy-btn,.dl-btn{
+    font-family:var(--code-font);font-size:0.76rem;font-weight:700;
+    border:none;border-radius:6px;padding:7px 14px;cursor:pointer;
+  }
+  .copy-btn{background:var(--accent);color:#04202f;}
+  .dl-btn{background:var(--bg2);color:var(--text);border:1px solid var(--card-border);}
+  .copy-btn[data-copied="true"]{background:var(--good);}
+  .dl-status{font-family:var(--code-font);font-size:0.72rem;color:var(--text-dim);padding:0 18px 14px;min-height:1.2em;}
+
+  .install-list{margin:0;padding:20px 18px 10px;list-style:none;display:flex;flex-direction:column;gap:16px;}
+  .install-list li{display:flex;gap:14px;align-items:flex-start;font-size:0.92rem;}
+  .install-list li > div{flex:1;}
+  .install-list code{
+    font-family:var(--code-font);background:var(--bg2);border:1px solid var(--card-border);
+    border-radius:5px;padding:1px 7px;font-size:0.85em;direction:ltr;unicode-bidi:isolate;display:inline-block;
+  }
+  .inum{
+    font-family:var(--code-font);font-weight:700;color:var(--accent);
+    background:var(--bg2);border:1px solid var(--card-border);border-radius:50%;
+    width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.82rem;
+  }
+  .install-note{margin:4px 18px 20px;font-size:0.8rem;color:var(--text-dim);border-top:1px dashed var(--card-border);padding-top:14px;}
+
+  .about-mini{
+    display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:center;
+    background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:36px;
+  }
+  @media (max-width:700px){.about-mini{grid-template-columns:1fr;text-align:center;padding:28px 22px;}}
+  .about-mini img{width:100%;height:auto;border-radius:16px;display:block;filter:drop-shadow(0 12px 26px rgba(0,0,0,0.45));}
+  .about-mini h2{font-size:1.5rem;margin-bottom:12px;}
+  .about-mini p{color:var(--text-dim);margin-bottom:14px;}
+  .about-mini .more{color:var(--accent);font-weight:700;}
+  .about-mini .more:hover{text-decoration:underline;}
+
+  .contact-wrap{
+    background:var(--card);border:1px solid var(--card-border);border-radius:24px;padding:44px;
+    display:grid;grid-template-columns:1fr 1fr;gap:44px;
+  }
+  @media (max-width:800px){.contact-wrap{grid-template-columns:1fr;padding:30px 22px;}}
+  .contact-info h2{font-size:1.5rem;margin-bottom:14px;}
+  .contact-info p{color:var(--text-dim);margin-bottom:22px;}
+  .contact-info ul{list-style:none;}
+  .contact-info li{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--text-dim);font-size:0.93rem;}
+  .contact-info li .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+
+  form{display:flex;flex-direction:column;gap:14px;}
+  form label{font-size:0.86rem;color:var(--text-dim);margin-bottom:-6px;}
+  form input, form textarea{
+    background:var(--bg2);border:1px solid var(--card-border);border-radius:10px;
+    padding:12px 14px;color:var(--text);font-family:inherit;font-size:0.94rem;outline:none;
+    transition:border-color .15s ease;
+  }
+  form input:focus, form textarea:focus{border-color:var(--accent);}
+  form textarea{resize:vertical;min-height:80px;}
+  form button{
+    background:var(--accent);color:#ffffff;font-weight:800;border:none;border-radius:999px;
+    padding:14px;font-size:1rem;cursor:pointer;transition:transform .15s ease;box-shadow:0 4px 20px var(--accent-glow);
+  }
+  form button:hover{transform:translateY(-2px);}
+  .form-note{font-size:0.78rem;color:var(--text-dim);text-align:center;}
+  .success-msg, .error-msg{display:none;padding:14px;border-radius:10px;font-size:0.9rem;text-align:center;}
+  .success-msg{background:rgba(37,211,102,0.15);color:var(--wa-green);border:1px solid var(--wa-green);}
+  .error-msg{background:rgba(220,53,69,0.12);color:#ff8a94;border:1px solid #ff8a94;}
+
+  footer{border-top:1px solid var(--card-border);padding:32px 0;text-align:center;color:var(--text-dim);font-size:0.88rem;}
+  footer a.wa-float{color:var(--wa-green);font-weight:700;}
+  footer .fine{font-size:0.78rem;margin-top:6px;opacity:0.85;}
+
+  .wa-widget{position:fixed;bottom:24px;left:24px;z-index:60;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 48px);}
+  .wa-fab{
+    width:58px;height:58px;border-radius:50%;flex-shrink:0;background:var(--wa-green);color:#fff;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,0.35);
+    transition:transform .15s ease;
+  }
+  .wa-fab svg{width:28px;height:28px;}
+  .wa-fab:hover{transform:scale(1.08);}
+  @media (max-width:768px){.wa-widget{bottom:16px;left:16px;}.wa-fab{width:50px;height:50px;}.wa-fab svg{width:24px;height:24px;}}
+
+  @media (max-width:768px){
+    header .container{padding:14px 18px;}
+    nav{display:none;}
+    .header-actions{gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+    .cta-btn, .header-actions .btn-secondary{padding:7px 10px;font-size:0.72rem;}
+    .hero{padding:52px 0 40px;}
+    section{padding:44px 0;}
+  }
+  @media (max-width:400px){
+    .logo{font-size:0.95rem;}
+    .logo span, .logo{white-space:nowrap;}
+  }
+
+  /* guide page additions */
+  .eyebrow{font-family:inherit;direction:rtl;}
+  .steps{display:flex;flex-direction:column;gap:22px;}
+  .step{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:26px 26px 22px;}
+  .step-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+  .step-num{
+    font-family:var(--code-font);font-weight:800;color:#04202f;background:var(--accent);
+    width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    box-shadow:0 4px 16px var(--accent-glow);
+  }
+  .step h3{font-size:1.18rem;}
+  .step .time{font-size:0.8rem;color:var(--text-dim);margin-inline-start:auto;white-space:nowrap;}
+  .step p{color:var(--text-dim);margin-bottom:10px;}
+  .step ol, .step ul{margin:6px 0 4px;padding-inline-start:22px;color:var(--text);font-size:0.95rem;}
+  .step li{margin-bottom:7px;}
+  .step li b{color:var(--text);}
+  .step code, .tip code, .grid2 code{
+    font-family:var(--code-font);background:var(--bg2);border:1px solid var(--card-border);
+    border-radius:5px;padding:1px 7px;font-size:0.84em;direction:ltr;unicode-bidi:isolate;display:inline-block;
+  }
+  .tip{
+    background:rgba(56,189,248,0.08);border:1px solid var(--card-border);border-inline-start:4px solid var(--accent);
+    border-radius:10px;padding:12px 16px;margin-top:12px;font-size:0.9rem;color:var(--text);
+  }
+  .tip.warn{background:rgba(251,191,36,0.08);border-inline-start-color:#fbbf24;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media (max-width:800px){.grid2{grid-template-columns:1fr;}}
+  .can{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:24px;}
+  .can h3{margin-bottom:12px;font-size:1.1rem;}
+  .can ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:0.93rem;color:var(--text-dim);}
+  .can li::before{content:"✓";color:var(--good);font-weight:800;margin-inline-end:9px;}
+  .can.no li::before{content:"✗";color:#f87171;}
+  .need{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+  .need li{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:16px;font-size:0.9rem;color:var(--text-dim);}
+  .need li b{display:block;color:var(--text);margin-bottom:4px;font-size:0.98rem;}
+  .day{font-family:var(--code-font);direction:ltr;unicode-bidi:isolate;color:var(--accent);font-weight:700;}
+  @media (max-width:768px){.step{padding:20px 18px 18px;}.step .time{display:none;}}
+  .eyebrow-ltr{font-family:var(--code-font);direction:ltr;unicode-bidi:isolate;}
+  .script-box pre{direction:rtl;text-align:right;font-family:inherit;font-size:0.95rem;max-height:none;padding-top:52px;line-height:1.9;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a class="logo" href="../../index.html"><div class="logo-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div> שילה ליאטו</a>
+    <nav>
+      <a href="#steps">המדריך</a>
+      <a href="#prompt">פרומפט לתסריטים</a>
+      <a href="#example">תסריט לדוגמה</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#about" class="btn-secondary">קצת עליי</a>
+      <a href="../../index.html" class="cta-btn">לעמוד הבית</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow"><i class="eyebrow-dot"></i> מדריך · תאום דיגיטלי ב-AI</span>
+    <h1>איך יצרתי גרסת AI של עצמי, שמדברת בעברית ובקול שלי</h1>
+    <p class="lead">צילמתי את עצמי פעם אחת, וכל סרטון מאז מתחיל בתסריט שאני מדביק. אין מצלמה, אין תאורה ואין עשרים טייקים. הנה כל התהליך, מהצילום הראשון ועד ריל מוכן לאינסטגרם.</p>
+    <div class="hero-ctas">
+      <a href="#steps" class="cta-btn">למדריך המלא</a>
+      <a href="#prompt" class="btn-secondary">לפרומפט המוכן</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="grid3">
+      <div class="fact-card"><span class="big">1×</span><div class="small">צילום אחד של כמה דקות, ואחריו אין יותר צורך במצלמה</div></div>
+      <div class="fact-card"><span class="big">~60 min</span><div class="small">הקמה חד-פעמית: צילום, העלאה ושיבוט קול</div></div>
+      <div class="fact-card"><span class="big">~10 min</span><div class="small">לכל סרטון חדש, מהתסריט ועד הייצוא</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2);">
+  <div class="container">
+    <h2 class="section-title">מה צריך לפני שמתחילים</h2>
+    <p class="section-sub">אין צורך בציוד מקצועי. הטלפון שלכם מספיק.</p>
+    <ul class="need">
+      <li><b>טלפון וחצובה</b>או ערימת ספרים. העיקר שהטלפון לא יזוז בכלל.</li>
+      <li><b>חלון או מנורה רכה</b>אור שמגיע מלפנים ומאיר את הפנים באופן אחיד.</li>
+      <li><b>מיקרופון קטן</b>מיקרופון דש או אוזניות עם מיקרופון. הקול חשוב יותר מהתמונה.</li>
+      <li><b>חשבון HeyGen</b>זה הכלי שבו עשיתי את התאום. כדאי לבדוק באתר את המחיר העדכני לפני שמתחילים.</li>
+      <li><b>CapCut</b>חינמי, לעריכה, כתוביות וחיתוכים בסוף.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="container">
+    <h2 class="section-title">המדריך, שלב אחרי שלב</h2>
+    <p class="section-sub">רוב הזמן הולך על שלב 1. אם הצילום טוב, כל השאר כמעט עובד לבד.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-head"><span class="step-num">1</span><h3>מצלמים את סרטון האימון</h3><span class="time">≈ 20 דק׳</span></div>
+        <p>מהסרטון הזה ה-AI לומד איך אתם נראים, זזים ומדברים. כל פגם בו יופיע בכל סרטון שתייצרו אחר כך.</p>
+        <ol>
+          <li><b>טלפון אנכי</b> על חצובה, בגובה העיניים, במרחק של כמטר.</li>
+          <li><b>אור מלפנים:</b> עומדים מול החלון, ולא כשהוא מאחוריכם. בלי צל חזק על חצי מהפנים.</li>
+          <li><b>הרקע שתרצו בסרטונים.</b> הוא נשאר קבוע, אז שיהיה מסודר ונקי.</li>
+          <li><b>מדברים 2–5 דקות</b> ישר למצלמה, על כל נושא: מה אתם עושים, מה קרה היום. העיקר לדבר בטבעיות.</li>
+          <li><b>תנועות קטנות:</b> ידיים מתחת לסנטר, בלי לגעת בפנים, בלי לקום ובלי להסתובב.</li>
+          <li><b>סוגרים את הפה</b> בהפסקות בין משפטים. זה משפר את התנועה של השפתיים.</li>
+        </ol>
+        <div class="tip">לבשו בגדים בלי הדפסים צפופים או פסים דקים. הם "מהבהבים" בווידאו שה-AI מייצר.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">2</span><h3>יוצרים את האווטאר ב-HeyGen</h3><span class="time">≈ 10 דק׳ + המתנה</span></div>
+        <ol>
+          <li>נכנסים ל-<code>heygen.com</code> ← <b>Avatars</b> ← יצירת אווטאר חדש מסרטון (Digital Twin).</li>
+          <li>מעלים את סרטון האימון.</li>
+          <li>HeyGen יבקש <b>סרטון הסכמה</b> קצר שבו אתם מקריאים משפט מול המצלמה. ככה הוא מוודא שאף אחד לא יוצר תאום של מישהו אחר בלי רשות.</li>
+          <li>מחכים לעיבוד. זה יכול לקחת זמן, ומקבלים הודעה כשזה מוכן.</li>
+        </ol>
+        <div class="tip">אחרי שהאווטאר מוכן, ב-<b>Look Studio</b> אפשר ליצור לוקים נוספים: בגדים אחרים או רקע אחר. שימו לב שלוק שנוצר מתמונה זז פחות טבעי מהאווטאר המקורי.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">3</span><h3>משבטים את הקול</h3><span class="time">≈ 10 דק׳</span></div>
+        <p>HeyGen יכול לקחת את הקול מסרטון האימון. אם התוצאה בעברית נשמעת לכם רובוטית, אפשר לשבט את הקול ב-<b>ElevenLabs</b> ולחבר אותו ל-HeyGen.</p>
+        <ol>
+          <li>מקליטים 1–3 דקות של דיבור <b>בעברית</b>, בחדר שקט, עם המיקרופון קרוב לפה.</li>
+          <li>מדברים באנרגיה שבה אתם רוצים שהסרטונים יישמעו. אם תקליטו בעייפות, הקול המשובט יישמע עייף.</li>
+          <li>בודקים את הקול עם משפט קצר לפני שמייצרים סרטון שלם.</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">4</span><h3>כותבים תסריט שה-AI יודע להגיד</h3><span class="time">≈ 5 דק׳</span></div>
+        <p>תסריט לאווטאר כותבים אחרת מתסריט שאתם מקריאים בעצמכם:</p>
+        <ul>
+          <li><b>משפטים קצרים.</b> אחרי כל משפט שמים נקודה, והנקודה יוצרת הפסקה טבעית.</li>
+          <li><b>מילה שנהגית לא נכון</b> כותבים פונטית או עם ניקוד: <code>צֶ'טבּוֹט</code>, <code>וַוטְסְאַפּ</code>.</li>
+          <li><b>מספרים</b> כותבים במילים: "עשרים וארבע שבע", ולא 24/7.</li>
+          <li><b>20–40 שניות</b> לסרטון. ככל שהוא ארוך יותר, קל יותר לזהות שזה AI.</li>
+        </ul>
+        <div class="tip">אין לכם כוח לכתוב? <a href="#prompt" style="color:var(--accent);font-weight:700;">הפרומפט שלמטה</a> עושה את זה בשבילכם ב-Claude או ב-ChatGPT.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">5</span><h3>מייצרים את הסרטון</h3><span class="time">≈ 2 דק׳ + המתנה</span></div>
+        <ol>
+          <li>ב-HeyGen: <b>Create Video</b> ← בוחרים את האווטאר, הלוק והקול שלכם.</li>
+          <li>יחס מסך <b>9:16</b> (Portrait) לרילס ולטיקטוק.</li>
+          <li>מדביקים את התסריט ולוחצים על נגן כדי לשמוע תצוגה מקדימה של משפט או שניים. ככה תופסים מילים שנהגות לא נכון לפני שמייצרים.</li>
+          <li>מייצרים ומורידים את הסרטון.</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">6</span><h3>עורכים כדי שייראה אמיתי</h3><span class="time">≈ 10 דק׳</span></div>
+        <p>העריכה היא מה שהופך "סרטון AI" לסרטון שאנשים צופים בו עד הסוף.</p>
+        <ol>
+          <li><b>ב-CapCut במחשב:</b> Media ← Import ← בוחרים את הקובץ. אם גוררים מאפליקציית התמונות, לפעמים נכנסת רק תמונה. במקרה כזה מייצאים קודם עם File ← Export ← Export Unmodified Original.</li>
+          <li><b>חיתוך או זום כל 3–5 שניות.</b> החיתוכים מסתירים את רוב הפגמים.</li>
+          <li><b>כתוביות אוטומטיות</b> (Text ← Auto captions), בגדול ובמרכז המסך.</li>
+          <li><b>טקסט גדול בשנייה הראשונה</b> שעוצר את הגלילה.</li>
+          <li><b>מוזיקה ברקע</b> בווליום נמוך.</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">7</span><h3>מעלים, ומסמנים שזה AI</h3><span class="time">≈ 2 דק׳</span></div>
+        <p>אינסטגרם מבקשת לסמן תוכן שנוצר ב-AI, ובהעלאה יש לזה אפשרות ייעודית (AI label). אל תנסו להסתיר את זה. דווקא זה מה שעושה את הסרטון מעניין: "הסרטון הזה מזויף" היא הוק חזק מאוד.</p>
+        <div class="tip warn">מייצרים תאום <b>רק של עצמכם</b>. ליצור תאום של אדם אחר בלי הסכמה שלו זה גם לא חוקי וגם לא הוגן.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2);">
+  <div class="container">
+    <h2 class="section-title">מה עובד טוב, ומה עדיין פחות</h2>
+    <p class="section-sub">כדי לדעת מראש למה לצפות.</p>
+    <div class="grid2">
+      <div class="can">
+        <h3>עובד מצוין</h3>
+        <ul>
+          <li>סרטון קצר שבו אתם מדברים ישר למצלמה</li>
+          <li>טיפים, הסברים ותשובות לשאלות</li>
+          <li>אותו סרטון בכמה שפות</li>
+          <li>תוכן קבוע בלי להתאפר ולהתארגן כל יום</li>
+        </ul>
+      </div>
+      <div class="can no">
+        <h3>עדיין פחות</h3>
+        <ul>
+          <li>תנועה: הליכה, קימה, החזקת חפצים</li>
+          <li>רגשות חזקים, כמו צחוק אמיתי או התרגשות</li>
+          <li>סרטונים ארוכים בלי חיתוכים</li>
+          <li>מילים נדירות בעברית בלי ניקוד</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prompt">
+  <div class="container">
+    <h2 class="section-title">פרומפט מוכן לכתיבת תסריטים</h2>
+    <p class="section-sub">מעתיקים אותו ל-Claude או ל-ChatGPT, ובסוף משלימים את הפרטים שלכם.</p>
+    <div class="window script-box">
+      <div class="titlebar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="filetab">פרומפט לתסריטים לאווטאר</div>
+      </div>
+      <div class="code-wrap">
+        <div class="code-actions">
+          <button class="copy-btn" onclick="copyText('prompt-text', this)" type="button">העתקה</button>
+        </div>
+        <pre id="prompt-text">אתה כותב תסריטים לרילס קצרים, שיוקראו על ידי אווטאר AI שלי (תאום דיגיטלי) בעברית.
+
+כללים לתסריט:
+- 20 עד 40 שניות, בערך 60 עד 100 מילים.
+- משפטים קצרים מאוד, ונקודה בסוף כל משפט.
+- מספרים כתובים במילים, לא בספרות.
+- מילים באנגלית או מילים שקל לבטא לא נכון כתובות בתעתיק עברי עם ניקוד.
+- המשפט הראשון הוא הוק שעוצר את הגלילה: הודאה מפתיעה, שאלה שכואבת לקהל, או מספר מדויק.
+- בלי פתיח כמו "היי חברים" ובלי "בסרטון הזה אני אספר לכם".
+- המשפט האחרון הוא קריאה לפעולה אחת ברורה: לכתוב מילה אחת בתגובות.
+
+לכל תסריט תן לי:
+1. את התסריט עצמו.
+2. טקסט קצר לשנייה הראשונה על המסך (עד 6 מילים).
+3. כיתוב לפוסט, כולל הקריאה לפעולה.
+
+הפרטים שלי:
+- מה אני עושה: ___
+- מי הקהל שלי: ___
+- המילה שאנשים יכתבו בתגובות: ___
+- כמה תסריטים אני רוצה: ___</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="example" style="background:var(--bg2);">
+  <div class="container">
+    <h2 class="section-title">התסריט שהביא אתכם לכאן</h2>
+    <p class="section-sub">זה התסריט של הסרטון שראיתם. מוזמנים להעתיק אותו ולהתאים לעסק שלכם.</p>
+    <div class="window script-box">
+      <div class="titlebar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="filetab">"הסרטון הזה מזויף"</div>
+      </div>
+      <div class="code-wrap">
+        <div class="code-actions">
+          <button class="copy-btn" onclick="copyText('example-text', this)" type="button">העתקה</button>
+        </div>
+        <pre id="example-text">אני צריך להודות במשהו.
+זה לא באמת אני.
+הסרטון הזה נוצר כולו בבינה מלאכותית. הפנים, הקול, הכל.
+ובזמן שאתם צופים בזה, אני בכלל לא מול מצלמה.
+עכשיו תחשבו מה זה אומר לעסק שלכם.
+סרטון חדש כל יום. בלי צילומים. בלי מבוכה מול המצלמה.
+תכתבו לי "תאום" בתגובות, ואשלח לכם את המדריך המלא.</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-mini">
+      <img src="../../about-me.png" alt="שילה ליאטו">
+      <div>
+        <h2>היי, אני שילה</h2>
+        <p>אני בונה בוטים לוואטסאפ, מערכות CRM ואוטומציות AI לעסקים קטנים. את התאום בניתי כדי להעלות תוכן בלי לצלם כל יום, והמדריך הזה הוא כל מה שלמדתי בדרך.</p>
+        <p>רוצים לראות מה עוד AI יכול לעשות בשביל העסק שלכם? יש לי בוט שעונה ללקוחות בוואטסאפ עשרים וארבע שבע, ואפשר לנסות אותו עכשיו.</p>
+        <a class="more" href="../../index.html">לכל מה שאני בונה, בעמוד הבית ←</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© <span id="year"></span> שילה ליאטו · בניית בוטים ואוטומציות AI</p>
+    <p>שאלות על המדריך? כתבו לי ב<a class="wa-float" href="https://wa.me/972556613023" target="_blank" rel="noopener">וואטסאפ</a></p>
+    <p class="fine">HeyGen, ElevenLabs, CapCut ואינסטגרם הם סימנים של בעליהם. המדריך אינו קשור אליהם, ואין בו קישורי שותפים.</p>
+  </div>
+</footer>
+
+<div class="wa-widget">
+  <a class="wa-fab" href="https://wa.me/972556613023" target="_blank" rel="noopener" title="דברו איתי בוואטסאפ">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.94 9.94 0 0 0 4.84 1.23h.01c5.5 0 9.96-4.46 9.96-9.96 0-2.66-1.03-5.16-2.92-7.04A9.9 9.9 0 0 0 12.04 2zm5.8 14.24c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.16-4.94-4.35-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36l.55.01c.18.01.42-.07.65.5.24.58.81 2 .88 2.14.07.14.12.31.02.5-.1.19-.15.31-.3.48-.14.17-.3.38-.43.51-.14.14-.29.29-.13.57.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.83.91-1.12.19-.29.38-.24.63-.14.26.1 1.65.78 1.94.92.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>
+  </a>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function copyText(id, btn){
+    var text = document.getElementById(id).innerText;
+    var done = function(){
+      btn.textContent = 'הועתק!';
+      btn.setAttribute('data-copied','true');
+      setTimeout(function(){ btn.textContent = 'העתקה'; btn.removeAttribute('data-copied'); }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+    } else { fallbackCopy(text, done); }
+  }
+  function fallbackCopy(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta); done();
+  }
+</script>
+
+</body>
+</html>
