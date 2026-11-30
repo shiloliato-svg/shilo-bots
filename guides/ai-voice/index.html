@@ -294,6 +294,26 @@
     padding:12px 14px;color:var(--text);font-family:inherit;font-size:0.94rem;outline:none;
   }
   form select:focus{border-color:var(--accent);}
+  /* services + lead block right after the hero */
+  .lead-top{background:var(--bg2);border-top:1px solid var(--card-border);border-bottom:1px solid var(--card-border);}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px;}
+  @media (max-width:860px){.svc-grid{grid-template-columns:1fr;gap:12px;}}
+  .svc{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:20px;display:flex;gap:14px;align-items:flex-start;}
+  .svc .ico{font-size:1.6rem;line-height:1;flex-shrink:0;}
+  .svc h3{font-size:1.05rem;margin-bottom:4px;}
+  .svc p{color:var(--text-dim);font-size:0.9rem;}
+  .continue-wrap{text-align:center;margin-top:30px;}
+  .continue-btn{
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid var(--card-border);background:var(--card);color:var(--text);
+    padding:14px 28px;border-radius:999px;font-weight:700;font-size:1rem;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .continue-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .continue-btn .arrow{display:inline-block;animation:bob 1.6s ease-in-out infinite;}
+  .end-cta{text-align:center;background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:36px 24px;}
+  .end-cta h2{font-size:1.4rem;margin-bottom:10px;}
+  .end-cta p{color:var(--text-dim);margin-bottom:20px;}
   .script-box pre{direction:rtl;text-align:right;font-family:inherit;font-size:0.95rem;max-height:none;padding-top:52px;line-height:1.9;}
 </style>
 </head>
@@ -320,13 +340,60 @@
     <h1>איך משבטים את הקול שלכם ב-ElevenLabs, ומקבלים קול שנשמע כמוכם</h1>
     <p class="lead">מקליטים כמה דקות של דיבור נקי, מעלים אותן, וה-AI לומד איך אתם נשמעים. אחר כך כותבים טקסט ומקבלים הקלטה בקול שלכם, בלי מיקרופון בכל פעם.</p>
     <div class="hero-ctas">
-      <a href="#steps" class="cta-btn">למדריך המלא</a>
+      <a href="#guide" class="cta-btn">למדריך המלא</a>
       <a href="#texts" class="btn-secondary">לטקסטים להקלטה</a>
     </div>
   </div>
 </section>
 
-<section>
+<section id="contact" class="lead-top">
+  <div class="container">
+    <h2 class="section-title">רגע לפני המדריך: רוצים שה-AI יעבוד גם בשביל העסק שלכם?</h2>
+    <p class="section-sub">שיבוט קול זה רק ההתחלה. אלה הדברים שאני בונה לעסקים קטנים:</p>
+    <div class="svc-grid">
+      <div class="svc"><span class="ico">💬</span><div><h3>בוט לוואטסאפ</h3><p>עונה ללקוחות תוך שניות, עשרים וארבע שבע, אוסף פרטים וקובע פגישות ביומן.</p></div></div>
+      <div class="svc"><span class="ico">📋</span><div><h3>CRM מותאם לעסק</h3><p>כל ליד, סטטוס ותשלום במקום אחד, עם התראות לנייד ושיוך אוטומטי לעובדים.</p></div></div>
+      <div class="svc"><span class="ico">⚡</span><div><h3>אוטומציות AI</h3><p>תזכורות, מעקב אחרי לידים ותוכן אוטומטי, שחוסכים שעות עבודה כל שבוע.</p></div></div>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info">
+                <p>ממלאים שם וטלפון, ואני חוזר אליכם עם רעיונות שמתאימים בדיוק לעסק שלכם.</p>
+        <ul>
+          <li><span class="dot"></span> שיחת ייעוץ ראשונית חינם</li>
+          <li><span class="dot"></span> הצעת מחיר מותאמת לעסק שלכם</li>
+          <li><span class="dot"></span> מענה תוך יום עסקים</li>
+        </ul>
+      </div>
+      <div>
+        <form id="lead-form" action="https://formspree.io/f/meeydzqd" method="POST">
+          <input type="hidden" name="page" value="guide-ai-voice">
+          <label for="name">שם מלא</label>
+          <input type="text" id="name" name="name" placeholder="איך קוראים לך?" required>
+
+          <label for="phone">טלפון</label>
+          <input type="tel" id="phone" name="phone" placeholder="050-0000000" required>
+
+          <label for="interest">מה הכי מעניין אותך?</label>
+          <select id="interest" name="interest">
+            <option value="בוט לוואטסאפ">בוט שעונה ללקוחות בוואטסאפ</option>
+            <option value="CRM">מערכת CRM לניהול לקוחות</option>
+            <option value="אוטומציות">אוטומציות לעסק</option>
+            <option value="עוד לא יודע/ת">עוד לא יודע/ת, בואו נדבר</option>
+          </select>
+
+          <button type="submit">דברו איתי</button>
+          <div class="error-msg" id="error-msg">משהו השתבש בשליחה, נסו שוב או כתבו לי בוואטסאפ.</div>
+          <p class="form-note">הפרטים שלכם נשארים חסויים ומשמשים רק ליצירת קשר.</p>
+        </form>
+      </div>
+    </div>
+    <div class="continue-wrap">
+      <a href="#guide" class="continue-btn">לא עכשיו, תמשיכו למדריך <span class="arrow">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
   <div class="container">
     <div class="grid3">
       <div class="fact-card"><span class="big">1–3 דק׳</span><div class="small">הקלטה לשיבוט מהיר. מעבר לזה, לפי התיעוד, השיפור קטן</div></div>
@@ -477,48 +544,20 @@
       <img src="../../about-me.png" alt="שילה ליאטו">
       <div>
         <h2>היי, אני שילה</h2>
-        <p>אני בונה בוטים לוואטסאפ, מערכות CRM ואוטומציות AI לעסקים קטנים. את התאום בניתי כדי להעלות תוכן בלי לצלם כל יום, והמדריך הזה הוא כל מה שלמדתי בדרך.</p>
-        <p>רוצים לראות מה עוד AI יכול לעשות בשביל העסק שלכם? השאירו פרטים למטה, ואראה לכם מה אפשר לבנות אצלכם.</p>
+        <p>אני בונה בוטים לוואטסאפ, מערכות CRM ואוטומציות AI לעסקים קטנים. את הקול שלי שיבטתי כדי להעלות תוכן בלי להקליט כל יום, והמדריך הזה הוא כל מה שלמדתי בדרך.</p>
+        <p>רוצים לראות מה עוד AI יכול לעשות בשביל העסק שלכם? <a href="#contact" style="color:var(--accent);font-weight:700;">השאירו פרטים</a>, ואראה לכם מה אפשר לבנות אצלכם.</p>
         <a class="more" href="../../index.html">לכל מה שאני בונה, בעמוד הבית ←</a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="contact">
+<section>
   <div class="container">
-    <div class="contact-wrap">
-      <div class="contact-info">
-        <h2>רוצים שה-AI יעבוד גם בשביל העסק שלכם?</h2>
-        <p>שיבוט קול זה רק ההתחלה. אני בונה לעסקים קטנים בוטים שעונים ללקוחות בוואטסאפ, מערכות CRM ואוטומציות שחוסכות שעות עבודה כל שבוע.</p>
-        <ul>
-          <li><span class="dot"></span> שיחת ייעוץ ראשונית חינם</li>
-          <li><span class="dot"></span> הצעת מחיר מותאמת לעסק שלכם</li>
-          <li><span class="dot"></span> מענה תוך יום עסקים</li>
-        </ul>
-      </div>
-      <div>
-        <form id="lead-form" action="https://formspree.io/f/meeydzqd" method="POST">
-          <input type="hidden" name="page" value="guide-ai-voice">
-          <label for="name">שם מלא</label>
-          <input type="text" id="name" name="name" placeholder="איך קוראים לך?" required>
-
-          <label for="phone">טלפון</label>
-          <input type="tel" id="phone" name="phone" placeholder="050-0000000" required>
-
-          <label for="interest">מה הכי מעניין אותך?</label>
-          <select id="interest" name="interest">
-            <option value="בוט לוואטסאפ">בוט שעונה ללקוחות בוואטסאפ</option>
-            <option value="CRM">מערכת CRM לניהול לקוחות</option>
-            <option value="אוטומציות">אוטומציות לעסק</option>
-            <option value="עוד לא יודע/ת">עוד לא יודע/ת, בואו נדבר</option>
-          </select>
-
-          <button type="submit">דברו איתי</button>
-          <div class="error-msg" id="error-msg">משהו השתבש בשליחה, נסו שוב או כתבו לי בוואטסאפ.</div>
-          <p class="form-note">הפרטים שלכם נשארים חסויים ומשמשים רק ליצירת קשר.</p>
-        </form>
-      </div>
+    <div class="end-cta">
+      <h2>סיימתם את המדריך? בואו נראה מה AI יכול לעשות לעסק שלכם</h2>
+      <p>שיחת ייעוץ ראשונית חינם, ומענה תוך יום עסקים.</p>
+      <a href="#contact" class="cta-btn">השאירו פרטים</a>
     </div>
   </div>
 </section>
@@ -540,6 +579,9 @@
 </div>
 
 <script>
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) window.scrollTo(0, 0);
+
   document.getElementById('year').textContent = new Date().getFullYear();
 
   const form = document.getElementById('lead-form');
@@ -551,7 +593,10 @@
     btn.disabled = true;
     try {
       const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
-      if (response.ok) { form.reset(); window.location.href = '../../thank-you.html'; return; }
+      if (response.ok) {
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', { page: form.page.value });
+        form.reset(); window.location.href = '../../thank-you.html'; return;
+      }
       errorMsg.style.display = 'block';
     } catch (err) { errorMsg.style.display = 'block'; }
     btn.disabled = false;
@@ -564,6 +609,12 @@
       jumpBtn.classList.toggle('hide', entries[0].isIntersecting);
     }, { threshold: 0.15 }).observe(document.getElementById('contact'));
   }
+  // arrow points to where the form is: up once you've scrolled past it
+  const jumpArrow = jumpBtn.querySelector('.arrow');
+  const contactEl = document.getElementById('contact');
+  window.addEventListener('scroll', function(){
+    jumpArrow.textContent = contactEl.getBoundingClientRect().top < 0 ? '↑' : '↓';
+  }, { passive: true });
 
   function copyText(id, btn){
     var text = document.getElementById(id).innerText;
