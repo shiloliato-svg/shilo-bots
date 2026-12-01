@@ -323,9 +323,15 @@
   body:not(.locked) .lock-note{display:none;}
   body.locked .guide-part, body.locked .jump-btn{display:none;}
   /* ===== end guide funnel ===== */
+  /* floating photo of Shilo (same as the homepage), hides when the about photo is on screen */
+  .floating-avatar{position:fixed;top:78px;left:24px;z-index:45;width:110px;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.5));opacity:0;transform:translateY(-12px) scale(0.8);transition:opacity .35s ease, transform .35s ease;pointer-events:none;}
+  .floating-avatar.show{opacity:1;transform:translateY(0) scale(1);}
+  @media (max-width:768px){.floating-avatar{top:64px;left:12px;width:78px;}}
 </style>
 </head>
 <body>
+
+<img src="../../about-me-small.png" alt="שילה ליאטו" class="floating-avatar" id="floating-avatar" width="110" height="193">
 
 <header>
   <div class="container">
@@ -724,6 +730,17 @@
     try { document.execCommand('copy'); } catch(e){}
     document.body.removeChild(ta); done();
   }
+
+  /* floating photo: visible until the real photo in #about takes over */
+  (function(){
+    var av = document.getElementById('floating-avatar'), about = document.getElementById('about');
+    var aboutIn = false;
+    function upd(){ av.classList.toggle('show', !aboutIn); }
+    upd();
+    if (about && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function(es){ aboutIn = es[0].isIntersecting; upd(); }, { threshold: 0, rootMargin: '-40% 0px -40% 0px' }).observe(about);
+    }
+  })();
 </script>
 
 </body>
