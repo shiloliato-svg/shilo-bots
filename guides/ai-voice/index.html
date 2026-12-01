@@ -278,43 +278,51 @@
   .day{font-family:var(--code-font);direction:ltr;unicode-bidi:isolate;color:var(--accent);font-weight:700;}
   @media (max-width:768px){.step{padding:20px 18px 18px;}.step .time{display:none;}}
   .eyebrow-ltr{font-family:var(--code-font);direction:ltr;unicode-bidi:isolate;}
-  .jump-btn{
-    position:fixed;bottom:24px;right:24px;z-index:60;
-    background:var(--accent);color:#fff;font-weight:800;font-size:0.95rem;
-    padding:14px 22px;border-radius:999px;box-shadow:0 6px 24px var(--accent-glow);
-    display:flex;align-items:center;gap:8px;transition:opacity .25s ease, transform .25s ease;
-  }
-  .jump-btn:hover{transform:translateY(-2px);}
-  .jump-btn.hide{opacity:0;pointer-events:none;transform:translateY(10px);}
-  .jump-btn .arrow{display:inline-block;animation:bob 1.6s ease-in-out infinite;}
-  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(4px);}}
-  @media (max-width:768px){.jump-btn{bottom:16px;right:16px;padding:12px 18px;font-size:0.88rem;}}
-  form select{
-    background:var(--bg2);border:1px solid var(--card-border);border-radius:10px;
-    padding:12px 14px;color:var(--text);font-family:inherit;font-size:0.94rem;outline:none;
-  }
-  form select:focus{border-color:var(--accent);}
-  /* services + lead block right after the hero */
+  .script-box pre{direction:rtl;text-align:right;font-family:inherit;font-size:0.95rem;max-height:none;padding-top:52px;line-height:1.9;}
+  /* ===== guide funnel (gate, services, offer) ===== */
   .lead-top{background:var(--bg2);border-top:1px solid var(--card-border);border-bottom:1px solid var(--card-border);}
-  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px;}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px;}
   @media (max-width:860px){.svc-grid{grid-template-columns:1fr;gap:12px;}}
   .svc{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:20px;display:flex;gap:14px;align-items:flex-start;}
-  .svc .ico{font-size:1.6rem;line-height:1;flex-shrink:0;}
+  .svc .ico, .case .ico{font-size:1.6rem;line-height:1;flex-shrink:0;}
   .svc h3{font-size:1.05rem;margin-bottom:4px;}
   .svc p{color:var(--text-dim);font-size:0.9rem;}
+  .case{display:flex;gap:14px;align-items:flex-start;background:rgba(56,189,248,0.08);border:1px solid var(--card-border);border-inline-start:4px solid var(--accent);border-radius:14px;padding:16px 18px;margin-bottom:28px;}
+  .case p{font-size:0.95rem;color:var(--text);}
+  .offer-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(251,191,36,0.12);border:1px solid #fbbf24;color:#fde68a;border-radius:999px;padding:6px 16px;font-size:0.88rem;font-weight:700;margin-bottom:16px;}
+  .contact-info ul{list-style:none;}
+  .contact-info li{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--text-dim);font-size:0.93rem;}
+  .contact-info li .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+  form select{background:var(--bg2);border:1px solid var(--card-border);border-radius:10px;padding:12px 14px;color:var(--text);font-family:inherit;font-size:0.94rem;outline:none;}
+  form select:focus{border-color:var(--accent);}
+  .wa-alt{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--wa-green);color:var(--wa-green);border-radius:999px;padding:12px;font-weight:700;font-size:0.95rem;}
+  .wa-alt:hover{background:rgba(37,211,102,0.1);}
   .continue-wrap{text-align:center;margin-top:30px;}
-  .continue-btn{
-    display:inline-flex;align-items:center;gap:10px;
-    border:1px solid var(--card-border);background:var(--card);color:var(--text);
-    padding:14px 28px;border-radius:999px;font-weight:700;font-size:1rem;
-    transition:border-color .15s ease, color .15s ease;
-  }
+  .continue-btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--card-border);background:var(--card);color:var(--text);padding:14px 28px;border-radius:999px;font-weight:700;font-size:1rem;transition:border-color .15s ease, color .15s ease;}
   .continue-btn:hover{border-color:var(--accent);color:var(--accent);}
-  .continue-btn .arrow{display:inline-block;animation:bob 1.6s ease-in-out infinite;}
+  .continue-btn .arrow, .jump-btn .arrow{display:inline-block;animation:bob 1.6s ease-in-out infinite;}
+  .continue-btn.pulse{animation:pulse .6s ease 2;border-color:var(--accent);color:var(--accent);}
+  @keyframes pulse{50%{transform:scale(1.07);}}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(4px);}}
   .end-cta{text-align:center;background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:36px 24px;}
   .end-cta h2{font-size:1.4rem;margin-bottom:10px;}
   .end-cta p{color:var(--text-dim);margin-bottom:20px;}
-  .script-box pre{direction:rtl;text-align:right;font-family:inherit;font-size:0.95rem;max-height:none;padding-top:52px;line-height:1.9;}
+  .jump-btn{position:fixed;bottom:24px;right:24px;z-index:60;background:var(--accent);color:#fff;font-weight:800;font-size:0.95rem;padding:14px 22px;border-radius:999px;box-shadow:0 6px 24px var(--accent-glow);display:flex;align-items:center;gap:8px;transition:opacity .25s ease, transform .25s ease;}
+  .jump-btn:hover{transform:translateY(-2px);}
+  .jump-btn.hide{opacity:0;pointer-events:none;transform:translateY(10px);}
+  @media (max-width:768px){.jump-btn{bottom:16px;right:16px;padding:12px 18px;font-size:0.88rem;}}
+  .teaser{padding-top:24px;}
+  .toc-wrap{position:relative;max-width:720px;margin:0 auto;}
+  .toc{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .toc li{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:14px 18px;font-weight:700;}
+  .t-num{font-family:var(--code-font);font-weight:800;color:#04202f;background:var(--accent);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.85rem;}
+  .toc-fade{display:none;}
+  body.locked .toc li:nth-child(n+4){filter:blur(3px);opacity:.55;user-select:none;}
+  body.locked .toc-fade{display:block;position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,var(--bg) 92%);pointer-events:none;}
+  .lock-note{text-align:center;color:var(--text-dim);margin-top:18px;font-weight:700;}
+  body:not(.locked) .lock-note{display:none;}
+  body.locked .guide-part, body.locked .jump-btn{display:none;}
+  /* ===== end guide funnel ===== */
 </style>
 </head>
 <body>
@@ -346,6 +354,35 @@
   </div>
 </section>
 
+<section>
+  <div class="container">
+    <div class="grid3">
+      <div class="fact-card"><span class="big">1–3 דק׳</span><div class="small">הקלטה לשיבוט מהיר. מעבר לזה, לפי התיעוד, השיפור קטן</div></div>
+      <div class="fact-card"><span class="big">30 דק׳–3 שע׳</span><div class="small">הקלטה לשיבוט מקצועי, שדורש תוכנית בתשלום</div></div>
+      <div class="fact-card"><span class="big">1×</span><div class="small">הקמה אחת. אחר כך כותבים טקסט וממשיכים</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="teaser">
+  <div class="container">
+    <h2 class="section-title">מה מחכה לכם במדריך</h2>
+    <p class="section-sub">6 שלבים, מההתחלה ועד תוצאה מוכנה. בלי ידע טכני מוקדם.</p>
+    <div class="toc-wrap">
+      <ol class="toc">
+        <li><span class="t-num">1</span><span>מקליטים את הדיבור</span></li>
+        <li><span class="t-num">2</span><span>מעלים את הקבצים ל-ElevenLabs</span></li>
+        <li><span class="t-num">3</span><span>מאמתים את הקול שלכם</span></li>
+        <li><span class="t-num">4</span><span>מחכים לעיבוד, ואז בודקים</span></li>
+        <li><span class="t-num">5</span><span>איפה לוחצים, שלב אחרי שלב</span></li>
+        <li><span class="t-num">6</span><span>טקסטים מוכנים להקלטה</span></li>
+      </ol>
+      <div class="toc-fade"></div>
+    </div>
+    <p class="lock-note">🔒 המדריך המלא נפתח בלחיצה אחת, ממש כאן למטה</p>
+  </div>
+</section>
+
 <section id="contact" class="lead-top">
   <div class="container">
     <h2 class="section-title">רגע לפני המדריך: רוצים שה-AI יעבוד גם בשביל העסק שלכם?</h2>
@@ -355,9 +392,11 @@
       <div class="svc"><span class="ico">📋</span><div><h3>CRM מותאם לעסק</h3><p>כל ליד, סטטוס ותשלום במקום אחד, עם התראות לנייד ושיוך אוטומטי לעובדים.</p></div></div>
       <div class="svc"><span class="ico">⚡</span><div><h3>אוטומציות AI</h3><p>תזכורות, מעקב אחרי לידים ותוכן אוטומטי, שחוסכים שעות עבודה כל שבוע.</p></div></div>
     </div>
+    <div class="case"><span class="ico">📍</span><p><b>מהשטח:</b> לחברת הצללות בניתי CRM שמשייך כל ליד חדש לסוכן לפי האזור, והסוכן מקבל התראה לנייד ברגע שמשהו משתנה. בלי אקסלים, ובלי לידים שנופלים בין הכיסאות.</p></div>
     <div class="contact-wrap">
       <div class="contact-info">
-                <p>ממלאים שם וטלפון, ואני חוזר אליכם עם רעיונות שמתאימים בדיוק לעסק שלכם.</p>
+        <span class="offer-badge">🎁 שיחת אפיון חינם, רק עד סוף <span data-month>החודש</span></span>
+        <p>ממלאים שם וטלפון, ואני חוזר אליכם עם רעיונות שמתאימים בדיוק לעסק שלכם.</p>
         <ul>
           <li><span class="dot"></span> שיחת ייעוץ ראשונית חינם</li>
           <li><span class="dot"></span> הצעת מחיר מותאמת לעסק שלכם</li>
@@ -382,28 +421,20 @@
           </select>
 
           <button type="submit">דברו איתי</button>
+          <div class="success-msg" id="success-msg">תודה! קיבלתי את הפרטים ואחזור אליכם תוך יום עסקים. המדריך פתוח בשבילכם למטה 👇</div>
           <div class="error-msg" id="error-msg">משהו השתבש בשליחה, נסו שוב או כתבו לי בוואטסאפ.</div>
+          <a class="wa-alt" data-wa="gate" href="https://wa.me/972556613023?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%99%D7%9C%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%91%D7%95%D7%98%20%D7%A7%D7%95%D7%9C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93" target="_blank" rel="noopener">מעדיפים לכתוב? דברו איתי בוואטסאפ</a>
           <p class="form-note">הפרטים שלכם נשארים חסויים ומשמשים רק ליצירת קשר.</p>
         </form>
       </div>
     </div>
     <div class="continue-wrap">
-      <a href="#guide" class="continue-btn">לא עכשיו, תמשיכו למדריך <span class="arrow">↓</span></a>
+      <a href="#guide" class="continue-btn" data-continue>לא עכשיו, תמשיכו למדריך <span class="arrow">↓</span></a>
     </div>
   </div>
 </section>
 
-<section id="guide">
-  <div class="container">
-    <div class="grid3">
-      <div class="fact-card"><span class="big">1–3 דק׳</span><div class="small">הקלטה לשיבוט מהיר. מעבר לזה, לפי התיעוד, השיפור קטן</div></div>
-      <div class="fact-card"><span class="big">30 דק׳–3 שע׳</span><div class="small">הקלטה לשיבוט מקצועי, שדורש תוכנית בתשלום</div></div>
-      <div class="fact-card"><span class="big">1×</span><div class="small">הקמה אחת. אחר כך כותבים טקסט וממשיכים</div></div>
-    </div>
-  </div>
-</section>
-
-<section style="background:var(--bg2);">
+<section class="guide-part" id="guide" style="background:var(--bg2);">
   <div class="container">
     <h2 class="section-title">מה צריך לפני שמתחילים</h2>
     <p class="section-sub">הקול הוא מה שקובע את התוצאה. הציוד יכול להיות פשוט.</p>
@@ -416,7 +447,7 @@
   </div>
 </section>
 
-<section id="steps">
+<section class="guide-part" id="steps">
   <div class="container">
     <h2 class="section-title">המדריך, שלב אחרי שלב</h2>
     <p class="section-sub">רוב העבודה היא בהקלטה. אם ההקלטה נקייה, השאר כמעט לבד.</p>
@@ -463,7 +494,7 @@
   </div>
 </section>
 
-<section id="clicks">
+<section class="guide-part" id="clicks">
   <div class="container">
     <h2 class="section-title">איפה לוחצים, שלב אחרי שלב</h2>
     <p class="section-sub">שמות הכפתורים מופיעים באתר באנגלית. אם הממשק שלכם בעברית, המיקום זהה.</p>
@@ -499,7 +530,7 @@
   </div>
 </section>
 
-<section id="texts" style="background:var(--bg2);">
+<section class="guide-part" id="texts" style="background:var(--bg2);">
   <div class="container">
     <h2 class="section-title">טקסטים להקלטה</h2>
     <p class="section-sub">קראו כל טקסט בקול הרגיל שלכם, בקצב טבעי. אם טעיתם, עצרו והתחילו את המשפט מחדש.</p>
@@ -524,7 +555,7 @@
   </div>
 </section>
 
-<section>
+<section class="guide-part">
   <div class="container">
     <h2 class="section-title">כמה דברים חשובים</h2>
     <p class="section-sub">הנקודות האלה חשובות לא פחות מהשיבוט עצמו.</p>
@@ -538,7 +569,7 @@
 </section>
 
 
-<section id="about" style="background:var(--bg2);">
+<section class="guide-part" id="about" style="background:var(--bg2);">
   <div class="container">
     <div class="about-mini">
       <img src="../../about-me.png" alt="שילה ליאטו">
@@ -552,11 +583,11 @@
   </div>
 </section>
 
-<section>
+<section class="guide-part">
   <div class="container">
     <div class="end-cta">
       <h2>סיימתם את המדריך? בואו נראה מה AI יכול לעשות לעסק שלכם</h2>
-      <p>שיחת ייעוץ ראשונית חינם, ומענה תוך יום עסקים.</p>
+      <p>שיחת אפיון חינם, רק עד סוף <span data-month>החודש</span>. מענה תוך יום עסקים.</p>
       <a href="#contact" class="cta-btn">השאירו פרטים</a>
     </div>
   </div>
@@ -579,42 +610,101 @@
 </div>
 
 <script>
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  if (!location.hash) window.scrollTo(0, 0);
-
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  const form = document.getElementById('lead-form');
-  const errorMsg = document.getElementById('error-msg');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    errorMsg.style.display = 'none';
-    const btn = form.querySelector('button');
-    btn.disabled = true;
-    try {
-      const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
-      if (response.ok) {
-        if (typeof gtag === 'function') gtag('event', 'generate_lead', { page: form.page.value });
-        form.reset(); window.location.href = '../../thank-you.html'; return;
-      }
-      errorMsg.style.display = 'block';
-    } catch (err) { errorMsg.style.display = 'block'; }
-    btn.disabled = false;
-  });
+  /* ===== guide funnel ===== */
+  (function(){
+    var PAGE = 'guide-ai-voice';
+    var KEY = 'guide_unlocked_' + PAGE;
+    var body = document.body;
+    var contact = document.getElementById('contact');
+    var guide = document.getElementById('guide');
+    var continueBtn = document.querySelector('[data-continue]');
+    function track(name, params){
+      if (typeof gtag !== 'function') return;
+      var p = { guide: PAGE }; for (var k in (params || {})) p[k] = params[k];
+      gtag('event', name, p);
+    }
 
-  // hide the floating "leave details" button while the form is on screen
-  const jumpBtn = document.getElementById('jump-btn');
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function(entries){
-      jumpBtn.classList.toggle('hide', entries[0].isIntersecting);
-    }, { threshold: 0.15 }).observe(document.getElementById('contact'));
-  }
-  // arrow points to where the form is: up once you've scrolled past it
-  const jumpArrow = jumpBtn.querySelector('.arrow');
-  const contactEl = document.getElementById('contact');
-  window.addEventListener('scroll', function(){
-    jumpArrow.textContent = contactEl.getBoundingClientRect().top < 0 ? '↑' : '↓';
-  }, { passive: true });
+    // always open at the top (unless the link points somewhere specific)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash) window.scrollTo(0, 0);
+
+    // the guide stays hidden until the visitor clicks "continue" or leaves details; remembered per browser
+    var unlocked = false;
+    try { unlocked = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (!unlocked) { body.classList.add('locked'); track('guide_gate_view'); }
+    function unlock(method){
+      if (!body.classList.contains('locked')) return;
+      body.classList.remove('locked');
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      track('guide_continue', { method: method });
+    }
+    continueBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      unlock('button');
+      guide.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // while locked, any link into the guide leads to the gate and nudges the continue button
+    function toGate(){
+      contact.scrollIntoView({ behavior: 'smooth' });
+      continueBtn.classList.remove('pulse'); void continueBtn.offsetWidth; continueBtn.classList.add('pulse');
+    }
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || a === continueBtn || !body.classList.contains('locked')) return;
+      var t = document.querySelector(a.getAttribute('href'));
+      if (t && (t === guide || t.closest('.guide-part'))) { e.preventDefault(); toGate(); }
+    });
+    if (location.hash && body.classList.contains('locked')) {
+      var h = document.querySelector(location.hash);
+      if (h && h.closest('.guide-part')) setTimeout(toGate, 50);
+    }
+
+    // "until the end of <month>"
+    var months = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+    document.querySelectorAll('[data-month]').forEach(function(el){ el.textContent = months[new Date().getMonth()]; });
+
+    // lead form: stay on the page, open the guide, count the lead
+    var form = document.getElementById('lead-form');
+    var okMsg = document.getElementById('success-msg');
+    var errMsg = document.getElementById('error-msg');
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      okMsg.style.display = 'none'; errMsg.style.display = 'none';
+      var btn = form.querySelector('button'); btn.disabled = true;
+      try {
+        var res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+        if (res.ok) {
+          track('generate_lead', { interest: form.interest.value });
+          form.reset(); okMsg.style.display = 'block';
+          unlock('lead');
+          return;
+        }
+        errMsg.style.display = 'block';
+      } catch (err) { errMsg.style.display = 'block'; }
+      btn.disabled = false;
+    });
+
+    // WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+      a.addEventListener('click', function(){ track('whatsapp_click', { location: a.getAttribute('data-wa') || 'floating' }); });
+    });
+
+    // floating "leave details" button: hidden while the form is on screen, arrow points to it
+    var jumpBtn = document.getElementById('jump-btn');
+    var jumpArrow = jumpBtn.querySelector('.arrow');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries){
+        jumpBtn.classList.toggle('hide', entries[0].isIntersecting);
+      }, { threshold: 0.15 }).observe(contact);
+    }
+    window.addEventListener('scroll', function(){
+      jumpArrow.textContent = contact.getBoundingClientRect().top < 0 ? '↑' : '↓';
+    }, { passive: true });
+  })();
+  /* ===== end guide funnel ===== */
 
   function copyText(id, btn){
     var text = document.getElementById(id).innerText;
