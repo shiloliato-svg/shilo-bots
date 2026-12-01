@@ -322,6 +322,13 @@
   .lock-note{text-align:center;color:var(--text-dim);margin-top:18px;font-weight:700;}
   body:not(.locked) .lock-note{display:none;}
   body.locked .guide-part, body.locked .jump-btn{display:none;}
+  .svc-grid{grid-template-columns:repeat(2,1fr);}
+  @media (max-width:700px){.svc-grid{grid-template-columns:1fr;}}
+  .next-title{font-size:1.2rem;margin-bottom:14px;}
+  .next-steps{padding-inline-start:20px;display:flex;flex-direction:column;gap:12px;color:var(--text-dim);font-size:0.95rem;}
+  .next-steps b{color:var(--text);}
+  .contact-info .next-steps li{display:list-item;margin:0;font-size:0.95rem;}
+  .next-steps li::marker{color:var(--accent);font-weight:800;}
   /* ===== end guide funnel ===== */
   /* floating photo of Shilo (same as the homepage), hides when the about photo is on screen */
   .floating-avatar{position:fixed;top:78px;left:24px;z-index:45;width:110px;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.5));opacity:0;transform:translateY(-12px) scale(0.8);transition:opacity .35s ease, transform .35s ease;pointer-events:none;}
@@ -391,23 +398,24 @@
 
 <section id="contact" class="lead-top">
   <div class="container">
-    <h2 class="section-title">רגע לפני המדריך: רוצים שה-AI יעבוד גם בשביל העסק שלכם?</h2>
-    <p class="section-sub">תאום דיגיטלי זה רק ההתחלה. אלה הדברים שאני בונה לעסקים קטנים:</p>
+    <h2 class="section-title">רגע לפני המדריך: יש לכם עסק? ככה AI מביא לכם יותר לקוחות</h2>
+    <p class="section-sub">המדריך מחכה לכם ממש כאן למטה, במלואו ובחינם. אבל אם יש לכם עסק, שווה לכם להכיר את מה שאני בונה לבעלי עסקים:</p>
     <div class="svc-grid">
-      <div class="svc"><span class="ico">💬</span><div><h3>בוט לוואטסאפ</h3><p>עונה ללקוחות תוך שניות, עשרים וארבע שבע, אוסף פרטים וקובע פגישות ביומן.</p></div></div>
-      <div class="svc"><span class="ico">📋</span><div><h3>CRM מותאם לעסק</h3><p>כל ליד, סטטוס ותשלום במקום אחד, עם התראות לנייד ושיוך אוטומטי לעובדים.</p></div></div>
-      <div class="svc"><span class="ico">⚡</span><div><h3>אוטומציות AI</h3><p>תזכורות, מעקב אחרי לידים ותוכן אוטומטי, שחוסכים שעות עבודה כל שבוע.</p></div></div>
+      <div class="svc"><span class="ico">💬</span><div><h3>בוט לוואטסאפ</h3><p>לקוח כותב לכם באחת עשרה בלילה? הבוט עונה מיד, אוסף את הפרטים וקובע פגישה ביומן. אף פנייה לא הולכת לאיבוד.</p></div></div>
+      <div class="svc"><span class="ico">📋</span><div><h3>CRM לניהול לקוחות</h3><p>רואים במקום אחד מי פנה, מי שילם ולמי צריך לחזור. בלי אקסלים ובלי פתקים, ושום ליד לא נשכח.</p></div></div>
+      <div class="svc"><span class="ico">🌐</span><div><h3>דף נחיתה לעסק</h3><p>דף שמציג את העסק שלכם במקצועיות ואוסף פניות, מחובר לוואטסאפ ולמערכת הלקוחות. מוכן תוך כמה ימים.</p></div></div>
+      <div class="svc"><span class="ico">⚡</span><div><h3>אוטומציות AI</h3><p>תזכורות ללקוחות, מעקב אחרי לידים ותוכן קבוע, שקורים לבד במקום שתעשו אותם ידנית כל יום.</p></div></div>
     </div>
     <div class="case"><span class="ico">📍</span><p><b>מהשטח:</b> לחברת הצללות בניתי CRM שמשייך כל ליד חדש לסוכן לפי האזור, והסוכן מקבל התראה לנייד ברגע שמשהו משתנה. בלי אקסלים, ובלי לידים שנופלים בין הכיסאות.</p></div>
     <div class="contact-wrap">
       <div class="contact-info">
         <span class="offer-badge">🎁 שיחת אפיון חינם, רק עד סוף <span data-month>החודש</span></span>
-        <p>ממלאים שם וטלפון, ואני חוזר אליכם עם רעיונות שמתאימים בדיוק לעסק שלכם.</p>
-        <ul>
-          <li><span class="dot"></span> שיחת ייעוץ ראשונית חינם</li>
-          <li><span class="dot"></span> הצעת מחיר מותאמת לעסק שלכם</li>
-          <li><span class="dot"></span> מענה תוך יום עסקים</li>
-        </ul>
+        <h3 class="next-title">מה קורה אחרי שמשאירים פרטים?</h3>
+        <ol class="next-steps">
+          <li><b>אני חוזר אליכם תוך יום עסקים</b> לשיחה קצרה של כרבע שעה.</li>
+          <li><b>שואל על העסק:</b> איך מגיעים אליכם לקוחות, ואיפה הולך לכם הכי הרבה זמן.</li>
+          <li><b>מציע מה כדאי לבנות ובכמה,</b> בלי שום התחייבות. אם זה לא מתאים, נפרדים כידידים.</li>
+        </ol>
       </div>
       <div>
         <form id="lead-form" action="https://formspree.io/f/meeydzqd" method="POST">
@@ -422,20 +430,21 @@
           <select id="interest" name="interest">
             <option value="בוט לוואטסאפ">בוט שעונה ללקוחות בוואטסאפ</option>
             <option value="CRM">מערכת CRM לניהול לקוחות</option>
+            <option value="דף נחיתה">דף נחיתה / אתר לעסק</option>
             <option value="אוטומציות">אוטומציות לעסק</option>
             <option value="עוד לא יודע/ת">עוד לא יודע/ת, בואו נדבר</option>
           </select>
 
-          <button type="submit">דברו איתי</button>
+          <button type="submit">תחזור אליי לשיחה קצרה</button>
           <div class="success-msg" id="success-msg">תודה! קיבלתי את הפרטים ואחזור אליכם תוך יום עסקים. המדריך פתוח בשבילכם למטה 👇</div>
           <div class="error-msg" id="error-msg">משהו השתבש בשליחה, נסו שוב או כתבו לי בוואטסאפ.</div>
           <a class="wa-alt" data-wa="gate" href="https://wa.me/972556613023?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%99%D7%9C%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%D7%A2%D7%9C%20%D7%94%D7%AA%D7%90%D7%95%D7%9D%20%D7%94%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C%D7%99%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93" target="_blank" rel="noopener">מעדיפים לכתוב? דברו איתי בוואטסאפ</a>
-          <p class="form-note">הפרטים שלכם נשארים חסויים ומשמשים רק ליצירת קשר.</p>
+          <p class="form-note">בלי התחייבות ובלי ספאם. הפרטים משמשים רק כדי לחזור אליכם.</p>
         </form>
       </div>
     </div>
     <div class="continue-wrap">
-      <a href="#guide" class="continue-btn" data-continue>לא עכשיו, תמשיכו למדריך <span class="arrow">↓</span></a>
+      <a href="#guide" class="continue-btn" data-continue>אין לי עסק / לא עכשיו, קחו אותי למדריך <span class="arrow">↓</span></a>
     </div>
   </div>
 </section>
