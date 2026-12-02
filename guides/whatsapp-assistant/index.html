@@ -324,6 +324,22 @@
   .toc-fade{display:none;}
   body.locked .toc li:nth-child(n+4){filter:blur(3px);opacity:.55;user-select:none;}
   body.locked .toc-fade{display:block;position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,var(--bg) 92%);pointer-events:none;}
+  .skill-badge{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:12px 22px;border-radius:999px;
+    background:linear-gradient(90deg,rgba(56,189,248,0.18),rgba(167,139,250,0.18));border:1.5px solid var(--accent);
+    color:var(--text);font-weight:800;font-size:1.05rem;box-shadow:0 0 28px var(--accent-glow);transition:transform .15s ease;}
+  .skill-badge:hover{transform:translateY(-2px);}
+  .skill-badge .tag{background:var(--accent);color:#04202f;border-radius:999px;padding:2px 10px;font-size:0.8rem;}
+  .bonus-strip{margin:18px auto 0;max-width:720px;display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;
+    background:linear-gradient(90deg,rgba(56,189,248,0.14),rgba(167,139,250,0.14));border:1.5px solid var(--accent);box-shadow:0 0 24px var(--accent-glow);}
+  .bonus-strip .gift{font-size:2rem;line-height:1;}
+  .bonus-strip b{display:block;font-size:1.08rem;}
+  .bonus-strip span{color:var(--text-dim);font-size:0.95rem;}
+  .skill-card{border:2px solid var(--accent);border-radius:24px;padding:36px 28px 28px;
+    background:radial-gradient(ellipse at top,rgba(56,189,248,0.16),transparent 65%),var(--card);box-shadow:0 0 40px var(--accent-glow);}
+  .skill-card .ribbon{display:block;width:max-content;margin:0 auto 14px;background:var(--accent);color:#04202f;font-weight:800;border-radius:999px;padding:4px 16px;font-size:0.9rem;}
+  .skill-card .section-title{font-size:clamp(1.7rem,3.6vw,2.5rem);}
+  .skill-card .big-dl{font-size:1.15rem;padding:15px 34px;}
+  @media (max-width:768px){.skill-card{padding:26px 16px 18px;}.skill-badge{font-size:0.95rem;padding:10px 16px;}}
   .lock-note{text-align:center;color:var(--text-dim);margin-top:18px;font-weight:700;}
   body:not(.locked) .lock-note{display:none;}
   body.locked .guide-part, body.locked .jump-btn{display:none;}
@@ -390,6 +406,7 @@
       <a href="#guide" class="cta-btn">למדריך המלא</a>
       <a href="#prompt" class="btn-secondary">לפרומפט המוכן</a>
     </div>
+    <a href="#skill" class="skill-badge">🎁 <span>בונוס: סקיל מוכן שבונה לכם את כל העוזר</span> <span class="tag">חינם</span></a>
   </div>
 </section>
 
@@ -422,6 +439,7 @@
       </ol>
       <div class="toc-fade"></div>
     </div>
+    <div class="bonus-strip"><span class="gift">🎁</span><div><b>בונוס: סקיל מוכן ל-Claude Code, להורדה חינם</b><span>מתקינים במשפט אחד, וקלוד בונה את העוזר עם יומן, זום, סליקה וקבלות.</span></div></div>
     <p class="lock-note">🔒 המדריך המלא נפתח בלחיצה אחת, ממש כאן למטה</p>
   </div>
 </section>
@@ -474,7 +492,7 @@
       </div>
     </div>
     <div class="continue-wrap">
-      <a href="#guide" class="continue-btn" data-continue>אין לי עסק / לא עכשיו, קחו אותי למדריך <span class="arrow">↓</span></a>
+      <a href="#guide" class="continue-btn" data-continue>אין לי עסק / לא עכשיו, קחו אותי למדריך ולסקיל <span class="arrow">↓</span></a>
     </div>
   </div>
 </section>
@@ -494,7 +512,8 @@
 </section>
 
 <section class="guide-part" id="skill">
-  <div class="container">
+  <div class="container"><div class="skill-card">
+    <span class="ribbon">🎁 בונוס חינם</span>
     <h2 class="section-title">קיצור דרך: הסקיל המוכן ל-Claude Code</h2>
     <p class="section-sub">במקום להעתיק פרומפטים, מתקינים סקיל אחד. קלוד מקבל ממנו את כל הידע של המדריך, שואל אתכם מה אתם רוצים, ובונה הכל צעד אחרי צעד.</p>
     <div class="grid2">
@@ -515,7 +534,7 @@
           <li>מדביקים אותו ב-Claude Code, וקלוד מתקין את הסקיל לבד.</li>
           <li>פותחים שיחה חדשה ב-Claude Code וכותבים <code>/whatsapp-assistant</code></li>
         </ul>
-        <div style="margin-top:16px;"><a class="cta-btn" href="../../skills/whatsapp-assistant.zip" download data-skill-dl>הורדת הסקיל (zip)</a></div>
+        <div style="margin-top:16px;"><a class="cta-btn big-dl" href="../../skills/whatsapp-assistant.zip" download data-skill-dl>⬇ הורדת הסקיל (zip)</a></div>
       </div>
     </div>
     <div class="window" style="margin-top:20px;margin-bottom:0;">
@@ -528,6 +547,7 @@
       </div>
     </div>
     <div class="tip">מעדיפים לבנות לבד ולהבין כל שלב? המדריך המלא ממשיך כאן למטה. הסקיל והמדריך מגיעים לאותה תוצאה.</div>
+  </div>
   </div>
 </section>
 
@@ -940,10 +960,11 @@
     continueBtn.addEventListener('click', function(e){
       e.preventDefault();
       unlock('button');
-      guide.scrollIntoView({ behavior: 'smooth' });
+      (wanted || guide).scrollIntoView({ behavior: 'smooth' });
     });
 
     // while locked, any link into the guide leads to the gate and nudges the continue button
+    var wanted = null;
     function toGate(){
       contact.scrollIntoView({ behavior: 'smooth' });
       continueBtn.classList.remove('pulse'); void continueBtn.offsetWidth; continueBtn.classList.add('pulse');
@@ -952,11 +973,11 @@
       var a = e.target.closest && e.target.closest('a[href^="#"]');
       if (!a || a === continueBtn || !body.classList.contains('locked')) return;
       var t = document.querySelector(a.getAttribute('href'));
-      if (t && (t === guide || t.closest('.guide-part'))) { e.preventDefault(); toGate(); }
+      if (t && (t === guide || t.closest('.guide-part'))) { e.preventDefault(); wanted = t; toGate(); }
     });
     if (location.hash && body.classList.contains('locked')) {
       var h = document.querySelector(location.hash);
-      if (h && h.closest('.guide-part')) setTimeout(toGate, 50);
+      if (h && h.closest('.guide-part')) { wanted = h; setTimeout(toGate, 50); }
     }
 
     // "until the end of <month>"
