@@ -265,6 +265,11 @@
     border-radius:10px;padding:12px 16px;margin-top:12px;font-size:0.9rem;color:var(--text);
   }
   .tip.warn{background:rgba(251,191,36,0.08);border-inline-start-color:#fbbf24;}
+  .chat-demo{max-width:520px;margin:18px auto 0;background:#0b141a;border:1px solid var(--card-border);border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;}
+  .chat-demo .bubble{max-width:85%;padding:10px 14px;border-radius:14px;font-size:0.95rem;line-height:1.6;}
+  .chat-demo .me{align-self:flex-start;background:#005c4b;color:#e9fdf6;border-top-right-radius:4px;}
+  .chat-demo .bot{align-self:flex-end;background:#202c33;color:#e9edef;border-top-left-radius:4px;}
+  .step > p{color:var(--text-dim);margin:0 0 12px;line-height:1.75;}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
   @media (max-width:800px){.grid2{grid-template-columns:1fr;}}
   .can{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:24px;}
@@ -365,6 +370,7 @@
     <nav>
       <a href="#steps">המדריך</a>
       <a href="#green">Green API</a>
+      <a href="#connect">חיבורים</a>
       <a href="#prompt">הפרומפט</a>
     </nav>
     <div class="header-actions">
@@ -409,7 +415,8 @@
         <li><span class="t-num">5</span><span>מדברים איתו</span></li>
         <li><span class="t-num">6</span><span>כלל 24 השעות של וואטסאפ</span></li>
         <li><span class="t-num">7</span><span>חלופה: חיבור דרך Green API</span></li>
-        <li><span class="t-num">8</span><span>הפרומפט המוכן ל-Claude Code</span></li>
+        <li><span class="t-num">8</span><span>חיבור ליומן, לזום, לסליקה ולקבלות</span></li>
+        <li><span class="t-num">9</span><span>הפרומפט המוכן ל-Claude Code</span></li>
       </ol>
       <div class="toc-fade"></div>
     </div>
@@ -644,7 +651,130 @@
   </div>
 </section>
 
-<section class="guide-part" id="prompt">
+<section class="guide-part" id="connect">
+  <div class="container">
+    <h2 class="section-title">מחברים את העוזר ליומן, לזום, לסליקה ולקבלות</h2>
+    <p class="section-sub">אחרי שהעוזר עובד, מוסיפים לו חיבורים אחד אחד. כל חיבור הוא פרומפט קצר ל-Claude Code, וכמה לחיצות במערכת שאליה מתחברים.</p>
+    <p class="section-sub" style="margin-top:-8px;">ככה זה נראה בסוף:</p>
+    <div class="chat-demo">
+      <div class="bubble me">קבע לי פגישה עם דני כהן ביום שלישי ב-11, בזום</div>
+      <div class="bubble bot">ביום שלישי 11:00–11:45 פנוי ✅<br>לקבוע <b>"פגישת אפיון · דני כהן"</b>, עם קישור Zoom, ולשלוח הזמנה ל-dani@example.com?</div>
+      <div class="bubble me">כן</div>
+      <div class="bubble bot">נקבע 📅 הזמנה נשלחה לדני.<br>קישור Zoom: zoom.us/j/••••••<br>אזכיר לך רבע שעה לפני.</div>
+      <div class="bubble me">ותכין לו קישור תשלום על 1,500 ש"ח, מקדמה לאתר</div>
+      <div class="bubble bot">הנה הקישור, תעביר לו 👇<br>pay.example.com/••••<br>כשהוא ישלם אודיע לך, והקבלה תישלח אליו במייל.</div>
+    </div>
+    <div class="tip warn" style="margin-top:22px;"><b>כלל הזהב של כל החיבורים:</b> העוזר <b>מציע</b>, ואתם <b>מאשרים</b>. כל דבר שיוצא ללקוח (הזמנה ליומן, קישור תשלום, קבלה) קורה רק אחרי "כן" שלכם בוואטסאפ.</div>
+    <div class="steps" style="margin-top:24px;">
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">📅</span><h3>יומן Google: העוזר קובע לכם פגישות</h3><span class="time">≈ 20 דק׳</span></div>
+        <p>העוזר רואה מתי אתם פנויים, מציע שעות, קובע, מזיז ומבטל פגישות, ושולח ללקוח הזמנה למייל.</p>
+        <ol>
+          <li>נכנסים ל-<code>console.cloud.google.com</code> עם חשבון ה-Google של היומן, ויוצרים <b>פרויקט חדש</b>.</li>
+          <li><b>APIs &amp; Services</b> ← <b>Library</b> ← מחפשים <b>Google Calendar API</b> ← <b>Enable</b>.</li>
+          <li><b>OAuth consent screen</b>: סוג <b>External</b>, ומוסיפים את המייל שלכם כ-Test user.</li>
+          <li><b>Credentials</b> ← <b>Create credentials</b> ← <b>OAuth client ID</b> ← סוג <b>Desktop app</b>. מורידים את קובץ ה-JSON לתיקייה של העוזר.</li>
+          <li>קלוד פותח לכם חלון התחברות ל-Google, ואתם מאשרים. אם מופיעה האזהרה "האפליקציה לא אומתה", זה תקין, כי זו אפליקציה שלכם. לוחצים <b>Advanced</b> ← <b>Go to</b>.</li>
+          <li>בסוף מעבירים את האפליקציה ל-<b>In production</b> (במסך ה-Audience). אחרת החיבור מתנתק אחרי 7 ימים.</li>
+        </ol>
+        <div class="tip">רוצים קישור וידאו בלי זום? העוזר יכול להוסיף לכל פגישה קישור <b>Google Meet</b> דרך אותו חיבור ליומן, בחינם ובלי הגדרה נוספת.</div>
+        <div class="window" style="margin-top:14px;margin-bottom:0;">
+          <div class="titlebar"><div class="dots"><span></span><span></span><span></span></div><div class="filetab">תוספת לפרומפט: יומן Google</div></div>
+          <div class="code-wrap">
+            <div class="code-actions"><button class="copy-btn" onclick="copyText('connect-cal', this)" type="button">העתקה</button></div>
+            <pre id="connect-cal" style="direction:rtl;text-align:right;font-family:inherit;font-size:0.9rem;max-height:none;padding-top:52px;line-height:1.85;">תוסיף לעוזר חיבור ליומן Google שלי:
+- תדריך אותי צעד אחרי צעד ב-Google Cloud: פרויקט חדש, הפעלת Google Calendar API, מסך הסכמה (OAuth) ו-OAuth Client מסוג Desktop. את קובץ ה-JSON אני שומר בתיקייה, והטוקן נשמר ב-keys.txt ובמשתני הסביבה של Render.
+- תזכיר לי להעביר את האפליקציה ב-Google ל-In production, כדי שהחיבור לא יתנתק אחרי 7 ימים.
+- העוזר יודע: לענות על &quot;מה יש לי השבוע&quot;, למצוא חלונות פנויים, לקבוע, להזיז ולבטל פגישות, ולהוסיף קישור Google Meet כשאני מבקש.
+- לפני כל קביעה, הזזה או ביטול הוא מציג לי סיכום (מי, מתי, איפה, למי נשלחת הזמנה) ומחכה ל&quot;כן&quot;. בלי &quot;כן&quot; לא קורה כלום.
+- ההזמנה ללקוח נשלחת מהיומן שלי למייל של הלקוח, רק אחרי האישור.
+- שעות העבודה שלי: ___. אורך פגישה רגיל: ___ דקות. הפסקה בין פגישות: ___ דקות.
+- סיכום הבוקר כולל גם את הפגישות של היום.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">🎥</span><h3>Zoom: קישור לפגישה נוצר לבד</h3><span class="time">≈ 10 דק׳</span></div>
+        <p>אומרים "בזום", והעוזר יוצר פגישת Zoom, מכניס את הקישור ליומן ומחזיר לכם אותו.</p>
+        <ol>
+          <li>נכנסים ל-<code>marketplace.zoom.us</code> עם חשבון ה-Zoom שלכם ← <b>Develop</b> ← <b>Build App</b>.</li>
+          <li>בוחרים <b>Server-to-Server OAuth</b> ונותנים לאפליקציה שם, למשל "העוזר שלי".</li>
+          <li>מעתיקים את <code>Account ID</code>, <code>Client ID</code> ו-<code>Client Secret</code> לקובץ <code>keys.txt</code>.</li>
+          <li>ב-<b>Scopes</b> מוסיפים רק את ההרשאות של יצירה ועדכון פגישות. קלוד יגיד לכם בדיוק אילו לסמן.</li>
+          <li><b>Activate</b>, וזהו.</li>
+        </ol>
+        <div class="tip">בחשבון Zoom חינמי פגישה מוגבלת ל-40 דקות. לפגישות אפיון ארוכות יותר צריך מנוי, או להשתמש ב-Google Meet.</div>
+        <div class="window" style="margin-top:14px;margin-bottom:0;">
+          <div class="titlebar"><div class="dots"><span></span><span></span><span></span></div><div class="filetab">תוספת לפרומפט: Zoom</div></div>
+          <div class="code-wrap">
+            <div class="code-actions"><button class="copy-btn" onclick="copyText('connect-zoom', this)" type="button">העתקה</button></div>
+            <pre id="connect-zoom" style="direction:rtl;text-align:right;font-family:inherit;font-size:0.9rem;max-height:none;padding-top:52px;line-height:1.85;">תוסיף לעוזר חיבור ל-Zoom:
+- תדריך אותי ליצור ב-marketplace.zoom.us אפליקציה מסוג Server-to-Server OAuth, עם הרשאה מינימלית ליצירה ועדכון של פגישות בלבד. את Account ID, Client ID ו-Client Secret אני שם ב-keys.txt.
+- כשאני מבקש פגישה &quot;בזום&quot;, העוזר יוצר פגישת Zoom, מכניס את הקישור לאירוע ביומן ומחזיר לי אותו בהודעה, כדי שאוכל להעביר ללקוח.
+- כשפגישה מוזזת או מבוטלת ביומן, הוא מעדכן או מוחק גם את פגישת ה-Zoom.
+- רבע שעה לפני פגישת Zoom הוא שולח לי תזכורת עם הקישור.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">💳</span><h3>סליקה וקבלות: קישור תשלום וקבלה אוטומטית</h3><span class="time">≈ 20 דק׳</span></div>
+        <p>כותבים לעוזר "קישור תשלום לדני על 1,200 ש"ח", ומקבלים קישור להעביר ללקוח. כשהלקוח משלם, מגיעה אליכם הודעה, והקבלה יוצאת אליו במייל.</p>
+        <ol>
+          <li>בוחרים מערכת שעושה גם סליקה וגם קבלות, ושיש לה API. בישראל נפוצות <b>חשבונית ירוקה (Morning)</b>, <b>iCount</b>, <b>Cardcom</b> ו-<b>Grow</b>. אם כבר יש לכם אחת מהן, עובדים איתה.</li>
+          <li>בודקים שהמסלול שלכם כולל <b>גישת API</b>. אצל חלק מהחברות זה רק במסלולים מסוימים.</li>
+          <li>במערכת עצמה מחברים את הסליקה (ספק אשראי, ביט וכו'), אם עוד לא חיברתם.</li>
+          <li>בהגדרות מחפשים <b>מפתחות API</b> (בדרך כלל תחת "כלים למפתחים" או "API"), יוצרים מפתח ומעתיקים אותו ל-<code>keys.txt</code>.</li>
+          <li>אם יש <b>סביבת בדיקות (Sandbox)</b>, מתחילים בה. עוברים לאמיתי רק אחרי ניסיון מוצלח.</li>
+        </ol>
+        <div class="tip warn"><b>חשוב:</b> קבלה וחשבונית הן מסמכי מס, ואי אפשר למחוק אותן, רק לבטל במסמך זיכוי. לכן העוזר <b>אף פעם</b> לא מפיק מסמך בלי שהוא מציג לכם את כל הפרטים ומקבל "כן". מפתח API של מערכת כספית שומרים רק ב-<code>keys.txt</code> וב-Render, ולא שולחים אותו בשום צ'אט.</div>
+        <div class="window" style="margin-top:14px;margin-bottom:0;">
+          <div class="titlebar"><div class="dots"><span></span><span></span><span></span></div><div class="filetab">תוספת לפרומפט: סליקה וקבלות</div></div>
+          <div class="code-wrap">
+            <div class="code-actions"><button class="copy-btn" onclick="copyText('connect-pay', this)" type="button">העתקה</button></div>
+            <pre id="connect-pay" style="direction:rtl;text-align:right;font-family:inherit;font-size:0.9rem;max-height:none;padding-top:52px;line-height:1.85;">תוסיף לעוזר חיבור לסליקה ולהפקת קבלות. אני עובד עם: ___ (למשל: חשבונית ירוקה / Morning, iCount, Cardcom, Grow).
+- קרא את התיעוד הרשמי והעדכני של ה-API שלהם, ותדריך אותי איפה יוצרים מפתח API. המפתחות נשמרים רק ב-keys.txt ובמשתני הסביבה של Render.
+- תתחיל בסביבת בדיקות (sandbox) אם יש כזו, ותעבור לאמיתי רק אחרי שאני מאשר שהכל עובד.
+- כשאני כותב &quot;קישור תשלום לדני על 1,200 ש&quot;ח על בניית אתר&quot;, העוזר יוצר קישור תשלום ומחזיר לי אותו בהודעה, כדי שאעביר ללקוח.
+- כשהתשלום עובר (דרך webhook אם יש, ואם אין, בבדיקה כל כמה דקות), העוזר מודיע לי &quot;דני שילם 1,200 ש&quot;ח&quot;, ומפיק קבלה שנשלחת ללקוח במייל.
+- הפקת חשבונית או קבלה ידנית (&quot;תוציא קבלה לדני על 500 ש&quot;ח, העברה בנקאית&quot;) רק אחרי שהוא מציג לי את כל הפרטים ואני עונה &quot;כן&quot;. מסמך מס אי אפשר למחוק, אז אין הפקה בלי אישור.
+- &quot;כמה נכנס החודש?&quot; מחזיר סיכום הכנסות מתוך מערכת הקבלות.
+- תשמור לוג של כל פעולה כספית: מתי, מה, ומי אישר.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">➕</span><h3>עוד חיבורים ששווה להוסיף</h3><span class="time">≈ 10 דק׳ כל אחד</span></div>
+        <ul>
+          <li><b>Gmail (קריאה בלבד):</b> "יש משהו חשוב במייל?", וסיכום הבוקר כולל את המיילים החשובים.</li>
+          <li><b>Google Sheets כרשימת לידים:</b> "תרשום ליד: רונית, מתעניינת באתר", ובסוף השבוע "מי לא חזר אליי?".</li>
+          <li><b>הודעות קוליות:</b> מקליטים לעוזר במקום להקליד, והוא מתמלל ומבצע.</li>
+          <li><b>גיבוי יומי:</b> כדי שתזכורות ולידים לא ילכו לאיבוד.</li>
+        </ul>
+        <p style="margin-top:10px;">Gmail ו-Sheets עובדים דרך אותו פרויקט Google Cloud של היומן. רק מפעילים עוד API ב-Library: <b>Gmail API</b> או <b>Google Sheets API</b>.</p>
+        <div class="window" style="margin-top:14px;margin-bottom:0;">
+          <div class="titlebar"><div class="dots"><span></span><span></span><span></span></div><div class="filetab">תוספת לפרומפט: עוד חיבורים</div></div>
+          <div class="code-wrap">
+            <div class="code-actions"><button class="copy-btn" onclick="copyText('connect-more', this)" type="button">העתקה</button></div>
+            <pre id="connect-more" style="direction:rtl;text-align:right;font-family:inherit;font-size:0.9rem;max-height:none;padding-top:52px;line-height:1.85;">תוסיף לעוזר את החיבורים הבאים (תמחק את מה שלא צריך):
+1. Gmail, בהרשאת קריאה בלבד: &quot;יש משהו חשוב במייל?&quot; מחזיר סיכום קצר של המיילים החשובים מהיום, וסיכום הבוקר כולל אותם.
+2. Google Sheets: &quot;תרשום ליד: רונית, 050..., מתעניינת באתר&quot; מוסיף שורה לגיליון הלקוחות שלי, ו&quot;מי לא חזר אליי השבוע?&quot; מחזיר רשימה לפולואפ.
+3. הודעות קוליות: כשאני שולח הקלטה, העוזר מתמלל אותה (עם שירות תמלול שתמליץ עליו, שתומך טוב בעברית) ומטפל בה כמו בהודעה כתובה.
+4. גיבוי: פעם ביום העוזר שומר עותק של מסד הנתונים, כדי שתזכורות ולידים לא ילכו לאיבוד.
+השתמש באותו פרויקט Google Cloud שכבר יצרנו ליומן, ותבקש רק את ההרשאות המינימליות.</pre>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="tip" style="margin-top:22px;"><b>איך מנתקים?</b> בכל רגע: ב-Google דרך <code>myaccount.google.com/permissions</code>, ב-Zoom מכבים את האפליקציה ב-Marketplace, ובמערכת הקבלות מוחקים את מפתח ה-API. העוזר ממשיך לעבוד, רק בלי החיבור הזה.</div>
+  </div>
+</section>
+
+<section class="guide-part" id="prompt" style="background:var(--bg2);">
   <div class="container">
     <h2 class="section-title">הפרומפט המוכן</h2>
     <p class="section-sub">מעתיקים אותו כמו שהוא ל-Claude Code, ובסוף משלימים את הפרטים שלכם.</p>
@@ -691,7 +821,7 @@
   </div>
 </section>
 
-<section class="guide-part" id="about" style="background:var(--bg2);">
+<section class="guide-part" id="about">
   <div class="container">
     <div class="about-mini">
       <img src="../../about-me.png" alt="שילה ליאטו">
