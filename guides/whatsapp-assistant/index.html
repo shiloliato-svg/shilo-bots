@@ -364,6 +364,7 @@
     <a class="logo" href="../../index.html"><div class="logo-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div> שילה ליאטו</a>
     <nav>
       <a href="#steps">המדריך</a>
+      <a href="#green">Green API</a>
       <a href="#prompt">הפרומפט</a>
     </nav>
     <div class="header-actions">
@@ -407,7 +408,8 @@
         <li><span class="t-num">4</span><span>מעלים אותו לענן</span></li>
         <li><span class="t-num">5</span><span>מדברים איתו</span></li>
         <li><span class="t-num">6</span><span>כלל 24 השעות של וואטסאפ</span></li>
-        <li><span class="t-num">7</span><span>הפרומפט המוכן ל-Claude Code</span></li>
+        <li><span class="t-num">7</span><span>חלופה: חיבור דרך Green API</span></li>
+        <li><span class="t-num">8</span><span>הפרומפט המוכן ל-Claude Code</span></li>
       </ol>
       <div class="toc-fade"></div>
     </div>
@@ -489,7 +491,7 @@
     <div class="steps">
       <div class="step">
         <div class="step-head"><span class="step-num">1</span><h3>פותחים מספר וואטסאפ לעוזר אצל מטא</h3><span class="time">≈ 15 דק׳</span></div>
-        <p>העוזר מקבל מספר וואטסאפ משלו, דרך הממשק הרשמי של מטא. ככה אין סיכון לחסימה, והמספר האישי שלכם לא נוגע בכלום.</p>
+        <p>העוזר מקבל מספר וואטסאפ משלו, דרך הממשק הרשמי של מטא. ככה אין סיכון לחסימה, והמספר האישי שלכם לא נוגע בכלום. מעדיפים להתחבר מהר עם מספר רגיל? יש <a href="#green" style="color:var(--accent);font-weight:700;">חלופה דרך Green API</a>.</p>
         <ol>
           <li>נכנסים ל-<code>developers.facebook.com</code> עם הפרופיל האישי ← <b>Create App</b> ← בוחרים שימוש של <b>WhatsApp</b>.</li>
           <li>בלוח הבקרה של האפליקציה ← <b>WhatsApp</b> ← <b>API Setup</b>. מטא נותנת <b>מספר בדיקה חינמי</b>, וזה בדיוק מה שצריך לעוזר אישי.</li>
@@ -579,6 +581,69 @@
   </div>
 </section>
 
+<section class="guide-part" id="green" style="background:var(--bg2);">
+  <div class="container">
+    <h2 class="section-title">לחילופין: חיבור דרך Green API</h2>
+    <p class="section-sub">דרך מהירה יותר להתחיל, בלי אפליקציה אצל מטא. כדאי לדעת את המחיר לפני שבוחרים בה.</p>
+    <div class="grid2">
+      <div class="can">
+        <h3>למה לבחור בה</h3>
+        <ul>
+          <li>מתחברים בסריקת קוד QR, תוך דקות</li>
+          <li>עובד עם מספר וואטסאפ רגיל</li>
+          <li>אין כלל 24 שעות ואין תבניות הודעה</li>
+          <li>אין צורך בחשבון מפתח אצל מטא</li>
+        </ul>
+      </div>
+      <div class="can no">
+        <h3>מה הסיכון</h3>
+        <ul>
+          <li>זו לא דרך רשמית של וואטסאפ, ומספר עלול להיחסם</li>
+          <li>אחרי תקופת הניסיון יש מנוי חודשי</li>
+          <li>עדכון של וואטסאפ יכול לשבור את החיבור לזמן מה</li>
+          <li>הטלפון של המספר צריך להתחבר לאינטרנט מדי פעם</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip warn" style="margin-top:18px;"><b>חשוב:</b> מחברים ל-Green API <b>מספר נפרד</b>, למשל סים זול או מספר וירטואלי שפתוח בוואטסאפ. לא את המספר האישי ולא את מספר העסק. אם המספר ייחסם, לא תאבדו שום דבר חשוב.</div>
+    <div class="steps" style="margin-top:24px;">
+      <div class="step">
+        <div class="step-head"><span class="step-num">א</span><h3>פותחים חשבון ומכשיר</h3><span class="time">≈ 5 דק׳</span></div>
+        <ol>
+          <li>נרשמים ב-<code>green-api.com</code> ונכנסים לאזור האישי (console).</li>
+          <li>יוצרים <b>Instance</b> חדש. אפשר להתחיל בתוכנית הניסיון, ולבדוק באתר את המחיר העדכני של המנוי.</li>
+          <li>מעתיקים את <code>idInstance</code> ואת <code>apiTokenInstance</code> לקובץ <code>keys.txt</code> שקלוד פותח לכם.</li>
+        </ol>
+      </div>
+      <div class="step">
+        <div class="step-head"><span class="step-num">ב</span><h3>סורקים את קוד ה-QR</h3><span class="time">≈ 2 דק׳</span></div>
+        <ol>
+          <li>בטלפון של המספר הנפרד פותחים וואטסאפ ← <b>הגדרות</b> ← <b>מכשירים מקושרים</b> ← <b>קישור מכשיר</b>.</li>
+          <li>סורקים את קוד ה-QR שמופיע ב-console של Green API.</li>
+          <li>כשהסטטוס מתחלף ל-<b>authorized</b>, המספר מחובר.</li>
+        </ol>
+      </div>
+      <div class="step">
+        <div class="step-head"><span class="step-num">ג</span><h3>מחברים את העוזר</h3><span class="time">≈ 5 דק׳</span></div>
+        <ol>
+          <li>בפרומפט של Claude Code, מחליפים את השורה הראשונה תחת "איך העוזר צריך לעבוד" בטקסט שלמטה.</li>
+          <li>אחרי שקלוד מעלה את העוזר ל-Render, מדביקים את כתובת העוזר ב-console של Green API, בהגדרות ה-<b>Webhook</b>, ומפעילים קבלה של הודעות נכנסות.</li>
+          <li>שולחים מהמספר האישי שלכם הודעה למספר של העוזר, ובודקים שהוא עונה.</li>
+        </ol>
+        <div class="window" style="margin-top:14px;margin-bottom:0;">
+          <div class="titlebar"><div class="dots"><span></span><span></span><span></span></div><div class="filetab">תוספת לפרומפט: חיבור דרך Green API</div></div>
+          <div class="code-wrap">
+            <div class="code-actions"><button class="copy-btn" onclick="copyText('green-text', this)" type="button">העתקה</button></div>
+            <pre id="green-text" style="direction:rtl;text-align:right;font-family:inherit;font-size:0.9rem;max-height:none;padding-top:52px;line-height:1.85;">- החיבור לוואטסאפ עובר דרך Green API (green-api.com), ולא דרך הממשק הרשמי של מטא. המספר של העוזר מחובר ל-Green API כמכשיר מקושר. קרא את התיעוד שלהם לשליחת הודעות ולקבלת הודעות נכנסות ב-webhook, והשתמש ב-idInstance וב-apiTokenInstance מקובץ keys.txt.
+- אין צורך בתבניות הודעה ובכלל 24 השעות, אבל תשמור על קצב שליחה נמוך ותענה רק למספר שלי, כדי לא לעורר חשד לספאם.</pre>
+          </div>
+        </div>
+        <div class="tip">אם בחרתם ב-Green API, דלגו על שלב 1 ועל שלב 6 במדריך. שאר השלבים זהים.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="guide-part" id="prompt">
   <div class="container">
     <h2 class="section-title">הפרומפט המוכן</h2>
@@ -656,7 +721,7 @@
   <div class="container">
     <p>© <span id="year"></span> שילה ליאטו · בניית בוטים ואוטומציות AI</p>
     <p>שאלות על המדריך? כתבו לי ב<a class="wa-float" href="https://wa.me/972556613023" target="_blank" rel="noopener">וואטסאפ</a></p>
-    <p class="fine">WhatsApp, Meta, Claude ו-Render הם סימנים של בעליהם. המדריך אינו קשור אליהם, ואין בו קישורי שותפים.</p>
+    <p class="fine">WhatsApp, Meta, Green API, Claude ו-Render הם סימנים של בעליהם. המדריך אינו קשור אליהם, ואין בו קישורי שותפים.</p>
   </div>
 </footer>
 
