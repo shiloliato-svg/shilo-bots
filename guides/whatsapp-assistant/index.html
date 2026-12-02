@@ -368,6 +368,7 @@
   <div class="container">
     <a class="logo" href="../../index.html"><div class="logo-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div> שילה ליאטו</a>
     <nav>
+      <a href="#skill">הסקיל</a>
       <a href="#steps">המדריך</a>
       <a href="#green">Green API</a>
       <a href="#connect">חיבורים</a>
@@ -417,6 +418,7 @@
         <li><span class="t-num">7</span><span>חלופה: חיבור דרך Green API</span></li>
         <li><span class="t-num">8</span><span>חיבור ליומן, לזום, לסליקה ולקבלות</span></li>
         <li><span class="t-num">9</span><span>הפרומפט המוכן ל-Claude Code</span></li>
+        <li><span class="t-num">10</span><span>בונוס: סקיל מוכן להתקנה ב-Claude Code</span></li>
       </ol>
       <div class="toc-fade"></div>
     </div>
@@ -485,9 +487,47 @@
       <li><b>Claude Code</b>עם מנוי Pro או Max. הוא זה שבונה את העוזר על המחשב שלכם.</li>
       <li><b>חשבון מפתח במטא</b>חינמי, דרך הפרופיל האישי בפייסבוק. משם מגיע מספר הוואטסאפ של העוזר.</li>
       <li><b>מפתח API של Claude</b>מ-console.anthropic.com, עם קרדיט קטן של כמה דולרים.</li>
-      <li><b>GitHub ו-Render</b>שני חשבונות חינמיים. שם העוזר רץ גם כשהמחשב כבוי.</li>
+      <li><b>GitHub, Render ו-Neon</b>שלושה חשבונות חינמיים. שם העוזר רץ גם כשהמחשב כבוי, והתזכורות נשמרות.</li>
       <li><b>מסמך קצר על העסק</b>שירותים, מחירים ו-3 הודעות שכתבתם ללקוחות, כדי שהטיוטות יישמעו כמוכם.</li>
     </ul>
+  </div>
+</section>
+
+<section class="guide-part" id="skill">
+  <div class="container">
+    <h2 class="section-title">קיצור דרך: הסקיל המוכן ל-Claude Code</h2>
+    <p class="section-sub">במקום להעתיק פרומפטים, מתקינים סקיל אחד. קלוד מקבל ממנו את כל הידע של המדריך, שואל אתכם מה אתם רוצים, ובונה הכל צעד אחרי צעד.</p>
+    <div class="grid2">
+      <div class="can">
+        <h3>מה יש בסקיל</h3>
+        <ul>
+          <li>בניית העוזר, דרך מטא או דרך Green API</li>
+          <li>העלאה לענן עם מסד נתונים ששומר תזכורות</li>
+          <li>חיבור ליומן Google, ל-Zoom, לסליקה ולקבלות</li>
+          <li>Gmail, Google Sheets, הודעות קוליות וגיבוי</li>
+          <li>כללי בטיחות: עונה רק לכם, ושום דבר לא יוצא בלי אישור</li>
+        </ul>
+      </div>
+      <div class="can">
+        <h3>איך מתקינים</h3>
+        <ul>
+          <li>מעתיקים את המשפט שלמטה.</li>
+          <li>מדביקים אותו ב-Claude Code, וקלוד מתקין את הסקיל לבד.</li>
+          <li>פותחים שיחה חדשה ב-Claude Code וכותבים <code>/whatsapp-assistant</code></li>
+        </ul>
+        <div style="margin-top:16px;"><a class="cta-btn" href="../../skills/whatsapp-assistant.zip" download data-skill-dl>הורדת הסקיל (zip)</a></div>
+      </div>
+    </div>
+    <div class="window" style="margin-top:20px;margin-bottom:0;">
+      <div class="titlebar"><div class="dots"><span></span><span></span><span></span></div><div class="filetab">משפט ההתקנה ל-Claude Code</div></div>
+      <div class="code-wrap">
+        <div class="code-actions"><button class="copy-btn" onclick="copyText('skill-install', this)" type="button">העתקה</button></div>
+        <pre id="skill-install" style="direction:rtl;text-align:right;font-family:inherit;font-size:0.9rem;max-height:none;padding-top:52px;line-height:1.85;">תתקין לי את הסקיל שבכתובת שלמטה: תוריד את קובץ ה-zip, תחלץ אותו לתיקיית הסקילים האישית של Claude Code, ותוודא שהסקיל whatsapp-assistant מותקן. אחר כך תגיד לי איך מפעילים אותו.
+
+<span style="display:block;direction:ltr;text-align:left;">https://shiloliatoai.com/skills/whatsapp-assistant.zip</span></pre>
+      </div>
+    </div>
+    <div class="tip">מעדיפים לבנות לבד ולהבין כל שלב? המדריך המלא ממשיך כאן למטה. הסקיל והמדריך מגיעים לאותה תוצאה.</div>
   </div>
 </section>
 
@@ -799,14 +839,14 @@
   2. לקבוע תזכורות בעברית חופשית (&quot;תזכיר לי מחר ב-10 להתקשר לדני&quot;), בשעון ישראל, ולשלוח אותן בזמן.
   3. לענות על &quot;מה יש לי היום&quot; עם רשימת התזכורות של היום.
   4. לשלוח לי כל בוקר ב-08:00 סיכום יום קצר.
-- התזכורות נשמרות במסד נתונים קטן (SQLite), כדי שלא ילכו לאיבוד אם השרת מופעל מחדש.
+- התזכורות נשמרות במסד נתונים Postgres חינמי חיצוני (למשל Neon), כי הדיסק של Render בתוכנית החינמית נמחק בכל הפעלה מחדש. תדריך אותי לפתוח אותו.
 - כלל 24 השעות של מטא: אם עברו יותר מ-24 שעות מההודעה האחרונה שלי, הודעה יזומה נשלחת דרך תבנית הודעה. תכין לי תבנית &quot;תזכורת&quot; בעברית מסוג Utility, ותסביר לי איך להגיש אותה לאישור.
 - השרת רץ ב-Render, ושעון חיצוני ב-cron-job.org מעיר אותו כל כמה דקות ומפעיל את בדיקת התזכורות.
 - את ה-Access Token הזמני של מטא תחליף ב-token קבוע של System User, ותדריך אותי איך ליצור אותו.
 
 כללים:
 - אל תבקש ממני להדביק קודים בצ&#x27;אט. פתח לי קובץ keys.txt במחשב (שלא עולה ל-GitHub), ותקרא ממנו.
-- תדריך אותי צעד אחרי צעד בכל מה שצריך ללחוץ אצל מטא, Anthropic, GitHub, Render ו-cron-job.org, ותחכה עד שאגיד שסיימתי.
+- תדריך אותי צעד אחרי צעד בכל מה שצריך ללחוץ אצל מטא, Anthropic, GitHub, Neon, Render ו-cron-job.org, ותחכה עד שאגיד שסיימתי.
 - לפני שמשהו עולה לאוויר, תריץ בדיקה מקומית ותראה לי שהעוזר עונה ושומר תזכורת.
 - כל טיוטה שהעוזר כותב היא טיוטה. הוא אף פעם לא שולח הודעות לאנשים אחרים.
 
@@ -877,6 +917,11 @@
       var p = { guide: PAGE }; for (var k in (params || {})) p[k] = params[k];
       gtag('event', name, p);
     }
+
+    var skillDl = document.querySelector('[data-skill-dl]');
+    if (skillDl) skillDl.addEventListener('click', function(){ track('skill_download', {skill:'whatsapp-assistant'}); });
+    var skillCopy = document.querySelector('button[onclick*="skill-install"]');
+    if (skillCopy) skillCopy.addEventListener('click', function(){ track('skill_install_copy', {skill:'whatsapp-assistant'}); });
 
     // always open at the top (unless the link points somewhere specific)
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
