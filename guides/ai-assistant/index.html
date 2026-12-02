@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T8X2JV7EQC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T8X2JV7EQC');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מדריך: איך בונים עוזר AI אישי לעסק | שילה ליאטו</title>
+<meta name="description" content="איך הופכים את Claude או ChatGPT לעוזר אישי שמכיר את העסק שלכם: הקמה ב-20 דקות ו-8 פרומפטים מוכנים להעתקה.">
+<!-- hidden page: reached only by link (sent to people who comment on the video), not linked from the site -->
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="shortcut icon" href="../../favicon.ico">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="מדריך: איך בונים עוזר AI אישי לעסק | שילה ליאטו">
+<meta property="og:description" content="איך הופכים את Claude או ChatGPT לעוזר אישי שמכיר את העסק שלכם: הקמה ב-20 דקות ו-8 פרומפטים מוכנים להעתקה.">
+<meta property="og:image" content="https://shiloliatoai.com/og-image.png">
+<meta property="og:url" content="https://shiloliatoai.com/guides/ai-assistant/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="מדריך: איך בונים עוזר AI אישי לעסק | שילה ליאטו">
+<meta name="twitter:description" content="איך הופכים את Claude או ChatGPT לעוזר אישי שמכיר את העסק שלכם: הקמה ב-20 דקות ו-8 פרומפטים מוכנים להעתקה.">
+<meta name="twitter:image" content="https://shiloliatoai.com/og-image.png">
+
+<style>
+  :root{
+    --bg:#071c30;
+    --bg2:#0a2540;
+    --card:#0f2f4d;
+    --card-border:#1d4569;
+    --text:#eaf4fb;
+    --text-dim:#9dc0dc;
+    --accent:#38bdf8;
+    --accent-dark:#0ea5e9;
+    --accent-glow: rgba(56,189,248,0.35);
+    --wa-green:#25D366;
+    --good:#4ade80;
+    --code-font: Consolas, "Courier New", monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;overflow-x:hidden;width:100%;touch-action:pan-y;}
+  body{
+    font-family:'Segoe UI', Arial, Helvetica, sans-serif;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;width:100%;max-width:100vw;touch-action:pan-y;
+  }
+  a{color:inherit;text-decoration:none;}
+  .container{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,28,48,0.85);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--card-border);
+  }
+  header .container{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.2rem;}
+  .logo-badge{
+    width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+    display:flex;align-items:center;justify-content:center;color:#fff;
+  }
+  .logo-badge svg{width:18px;height:18px;}
+  nav{display:flex;gap:24px;font-size:0.92rem;color:var(--text-dim);}
+  nav a:hover{color:var(--accent);}
+  .header-actions{display:flex;align-items:center;gap:10px;}
+  .cta-btn{
+    background:var(--accent);color:#ffffff;font-weight:700;
+    padding:10px 22px;border-radius:999px;font-size:0.95rem;
+    box-shadow:0 4px 20px var(--accent-glow);
+    transition:transform .15s ease, box-shadow .15s ease;
+    display:inline-block;border:none;cursor:pointer;
+  }
+  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 6px 26px var(--accent-glow);}
+  .btn-secondary{
+    border:1px solid var(--card-border);padding:10px 22px;border-radius:999px;
+    color:var(--text);font-weight:600;font-size:0.95rem;
+  }
+  .btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+
+  .hero{padding:80px 0 56px;text-align:center;position:relative;}
+  .hero::before{
+    content:"";position:absolute;top:-100px;right:50%;transform:translateX(50%);
+    width:600px;height:600px;
+    background:radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);z-index:0;
+  }
+  .hero .container{position:relative;z-index:1;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--card);border:1px solid var(--card-border);
+    color:var(--text-dim);font-size:0.85rem;padding:6px 16px;border-radius:999px;margin-bottom:22px;
+    font-family:var(--code-font);direction:ltr;
+  }
+  .eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+  .hero h1{font-size:clamp(1.9rem, 4.6vw, 3rem);font-weight:800;margin-bottom:20px;letter-spacing:-0.5px;text-wrap:balance;}
+  .hero p.lead{font-size:1.1rem;color:var(--text-dim);max-width:620px;margin:0 auto 32px;}
+  .hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+  section{padding:64px 0;}
+  .section-title{text-align:center;font-size:clamp(1.4rem,2.8vw,2rem);font-weight:800;margin-bottom:12px;}
+  .section-sub{text-align:center;color:var(--text-dim);max-width:600px;margin:0 auto 40px;}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media (max-width:860px){.grid3{grid-template-columns:1fr;}}
+  .fact-card{
+    background:var(--card);border:1px solid var(--card-border);border-radius:16px;
+    padding:24px 20px;text-align:center;
+  }
+  .fact-card .big{font-family:var(--code-font);font-size:1.4rem;color:var(--accent);direction:ltr;display:block;}
+  .fact-card .small{color:var(--text-dim);font-size:0.88rem;margin-top:8px;}
+
+  .credit{
+    text-align:center;font-size:0.85rem;color:var(--text-dim);
+    background:var(--card);border:1px solid var(--card-border);border-radius:12px;
+    padding:12px 18px;margin-bottom:32px;
+  }
+  .credit b{color:var(--text);}
+  .credit .mono{font-family:var(--code-font);direction:ltr;unicode-bidi:isolate;}
+
+  .window{
+    background:var(--card);border:1px solid var(--card-border);border-radius:16px;
+    overflow:hidden;margin-bottom:28px;
+  }
+  .titlebar{
+    display:flex;align-items:center;gap:10px;padding:12px 16px;
+    background:var(--bg2);border-bottom:1px solid var(--card-border);
+  }
+  .dots{display:flex;gap:6px;}
+  .dots span{width:10px;height:10px;border-radius:50%;display:block;}
+  .dots span:nth-child(1){background:#f87171;}
+  .dots span:nth-child(2){background:#fbbf24;}
+  .dots span:nth-child(3){background:#4ade80;}
+  .filetab{font-family:inherit;font-size:0.82rem;color:var(--text-dim);}
+  .filetab .path{font-family:var(--code-font);direction:ltr;unicode-bidi:isolate;}
+
+  .code-wrap{position:relative;}
+  .code-wrap pre{
+    margin:0;padding:20px 18px;max-height:420px;overflow:auto;
+    font-family:var(--code-font);font-size:0.78rem;line-height:1.65;
+    color:var(--text);direction:ltr;text-align:left;white-space:pre-wrap;
+  }
+  .code-actions{position:absolute;top:12px;left:14px;display:flex;gap:8px;z-index:1;}
+  .copy-btn,.dl-btn{
+    font-family:var(--code-font);font-size:0.76rem;font-weight:700;
+    border:none;border-radius:6px;padding:7px 14px;cursor:pointer;
+  }
+  .copy-btn{background:var(--accent);color:#04202f;}
+  .dl-btn{background:var(--bg2);color:var(--text);border:1px solid var(--card-border);}
+  .copy-btn[data-copied="true"]{background:var(--good);}
+  .dl-status{font-family:var(--code-font);font-size:0.72rem;color:var(--text-dim);padding:0 18px 14px;min-height:1.2em;}
+
+  .install-list{margin:0;padding:20px 18px 10px;list-style:none;display:flex;flex-direction:column;gap:16px;}
+  .install-list li{display:flex;gap:14px;align-items:flex-start;font-size:0.92rem;}
+  .install-list li > div{flex:1;}
+  .install-list code{
+    font-family:var(--code-font);background:var(--bg2);border:1px solid var(--card-border);
+    border-radius:5px;padding:1px 7px;font-size:0.85em;direction:ltr;unicode-bidi:isolate;display:inline-block;
+  }
+  .inum{
+    font-family:var(--code-font);font-weight:700;color:var(--accent);
+    background:var(--bg2);border:1px solid var(--card-border);border-radius:50%;
+    width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.82rem;
+  }
+  .install-note{margin:4px 18px 20px;font-size:0.8rem;color:var(--text-dim);border-top:1px dashed var(--card-border);padding-top:14px;}
+
+  .about-mini{
+    display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:center;
+    background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:36px;
+  }
+  @media (max-width:700px){.about-mini{grid-template-columns:1fr;text-align:center;padding:28px 22px;}}
+  .about-mini img{width:100%;height:auto;border-radius:16px;display:block;filter:drop-shadow(0 12px 26px rgba(0,0,0,0.45));}
+  .about-mini h2{font-size:1.5rem;margin-bottom:12px;}
+  .about-mini p{color:var(--text-dim);margin-bottom:14px;}
+  .about-mini .more{color:var(--accent);font-weight:700;}
+  .about-mini .more:hover{text-decoration:underline;}
+
+  .contact-wrap{
+    background:var(--card);border:1px solid var(--card-border);border-radius:24px;padding:44px;
+    display:grid;grid-template-columns:1fr 1fr;gap:44px;
+  }
+  @media (max-width:800px){.contact-wrap{grid-template-columns:1fr;padding:30px 22px;}}
+  .contact-info h2{font-size:1.5rem;margin-bottom:14px;}
+  .contact-info p{color:var(--text-dim);margin-bottom:22px;}
+  .contact-info ul{list-style:none;}
+  .contact-info li{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--text-dim);font-size:0.93rem;}
+  .contact-info li .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+
+  form{display:flex;flex-direction:column;gap:14px;}
+  form label{font-size:0.86rem;color:var(--text-dim);margin-bottom:-6px;}
+  form input, form textarea{
+    background:var(--bg2);border:1px solid var(--card-border);border-radius:10px;
+    padding:12px 14px;color:var(--text);font-family:inherit;font-size:0.94rem;outline:none;
+    transition:border-color .15s ease;
+  }
+  form input:focus, form textarea:focus{border-color:var(--accent);}
+  form textarea{resize:vertical;min-height:80px;}
+  form button{
+    background:var(--accent);color:#ffffff;font-weight:800;border:none;border-radius:999px;
+    padding:14px;font-size:1rem;cursor:pointer;transition:transform .15s ease;box-shadow:0 4px 20px var(--accent-glow);
+  }
+  form button:hover{transform:translateY(-2px);}
+  .form-note{font-size:0.78rem;color:var(--text-dim);text-align:center;}
+  .success-msg, .error-msg{display:none;padding:14px;border-radius:10px;font-size:0.9rem;text-align:center;}
+  .success-msg{background:rgba(37,211,102,0.15);color:var(--wa-green);border:1px solid var(--wa-green);}
+  .error-msg{background:rgba(220,53,69,0.12);color:#ff8a94;border:1px solid #ff8a94;}
+
+  footer{border-top:1px solid var(--card-border);padding:32px 0;text-align:center;color:var(--text-dim);font-size:0.88rem;}
+  footer a.wa-float{color:var(--wa-green);font-weight:700;}
+  footer .fine{font-size:0.78rem;margin-top:6px;opacity:0.85;}
+
+  .wa-widget{position:fixed;bottom:24px;left:24px;z-index:60;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 48px);}
+  .wa-fab{
+    width:58px;height:58px;border-radius:50%;flex-shrink:0;background:var(--wa-green);color:#fff;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,0.35);
+    transition:transform .15s ease;
+  }
+  .wa-fab svg{width:28px;height:28px;}
+  .wa-fab:hover{transform:scale(1.08);}
+  @media (max-width:768px){.wa-widget{bottom:16px;left:16px;}.wa-fab{width:50px;height:50px;}.wa-fab svg{width:24px;height:24px;}}
+
+  @media (max-width:768px){
+    header .container{padding:14px 18px;}
+    nav{display:none;}
+    .header-actions{gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+    .cta-btn, .header-actions .btn-secondary{padding:7px 10px;font-size:0.72rem;}
+    .hero{padding:52px 0 40px;}
+    section{padding:44px 0;}
+  }
+  @media (max-width:400px){
+    .logo{font-size:0.95rem;}
+    .logo span, .logo{white-space:nowrap;}
+  }
+
+  /* guide page additions */
+  .eyebrow{font-family:inherit;direction:rtl;}
+  .steps{display:flex;flex-direction:column;gap:22px;}
+  .step{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:26px 26px 22px;}
+  .step-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+  .step-num{
+    font-family:var(--code-font);font-weight:800;color:#04202f;background:var(--accent);
+    width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    box-shadow:0 4px 16px var(--accent-glow);
+  }
+  .step h3{font-size:1.18rem;}
+  .step .time{font-size:0.8rem;color:var(--text-dim);margin-inline-start:auto;white-space:nowrap;}
+  .step p{color:var(--text-dim);margin-bottom:10px;}
+  .step ol, .step ul{margin:6px 0 4px;padding-inline-start:22px;color:var(--text);font-size:0.95rem;}
+  .step li{margin-bottom:7px;}
+  .step li b{color:var(--text);}
+  .step code, .tip code, .grid2 code{
+    font-family:var(--code-font);background:var(--bg2);border:1px solid var(--card-border);
+    border-radius:5px;padding:1px 7px;font-size:0.84em;direction:ltr;unicode-bidi:isolate;display:inline-block;
+  }
+  .tip{
+    background:rgba(56,189,248,0.08);border:1px solid var(--card-border);border-inline-start:4px solid var(--accent);
+    border-radius:10px;padding:12px 16px;margin-top:12px;font-size:0.9rem;color:var(--text);
+  }
+  .tip.warn{background:rgba(251,191,36,0.08);border-inline-start-color:#fbbf24;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media (max-width:800px){.grid2{grid-template-columns:1fr;}}
+  .can{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:24px;}
+  .can h3{margin-bottom:12px;font-size:1.1rem;}
+  .can ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:0.93rem;color:var(--text-dim);}
+  .can li::before{content:"✓";color:var(--good);font-weight:800;margin-inline-end:9px;}
+  .can.no li::before{content:"✗";color:#f87171;}
+  .need{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+  .need li{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:16px;font-size:0.9rem;color:var(--text-dim);}
+  .need li b{display:block;color:var(--text);margin-bottom:4px;font-size:0.98rem;}
+  .day{font-family:var(--code-font);direction:ltr;unicode-bidi:isolate;color:var(--accent);font-weight:700;}
+  @media (max-width:768px){.step{padding:20px 18px 18px;}.step .time{display:none;}}
+  .eyebrow-ltr{font-family:var(--code-font);direction:ltr;unicode-bidi:isolate;}
+  .script-box pre{direction:rtl;text-align:right;font-family:inherit;font-size:0.95rem;max-height:none;padding-top:52px;line-height:1.9;}
+  /* ===== guide funnel (gate, services, offer) ===== */
+  .lead-top{background:var(--bg2);border-top:1px solid var(--card-border);border-bottom:1px solid var(--card-border);}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px;}
+  @media (max-width:860px){.svc-grid{grid-template-columns:1fr;gap:12px;}}
+  .svc{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:20px;display:flex;gap:14px;align-items:flex-start;}
+  .svc .ico, .case .ico{font-size:1.6rem;line-height:1;flex-shrink:0;}
+  .svc h3{font-size:1.05rem;margin-bottom:4px;}
+  .svc p{color:var(--text-dim);font-size:0.9rem;}
+  .case{display:flex;gap:14px;align-items:flex-start;background:rgba(56,189,248,0.08);border:1px solid var(--card-border);border-inline-start:4px solid var(--accent);border-radius:14px;padding:16px 18px;margin-bottom:28px;}
+  .case p{font-size:0.95rem;color:var(--text);}
+  .offer-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(251,191,36,0.12);border:1px solid #fbbf24;color:#fde68a;border-radius:999px;padding:6px 16px;font-size:0.88rem;font-weight:700;margin-bottom:16px;}
+  .contact-info ul{list-style:none;}
+  .contact-info li{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--text-dim);font-size:0.93rem;}
+  .contact-info li .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+  form select{background:var(--bg2);border:1px solid var(--card-border);border-radius:10px;padding:12px 14px;color:var(--text);font-family:inherit;font-size:0.94rem;outline:none;}
+  form select:focus{border-color:var(--accent);}
+  .wa-alt{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--wa-green);color:var(--wa-green);border-radius:999px;padding:12px;font-weight:700;font-size:0.95rem;}
+  .wa-alt:hover{background:rgba(37,211,102,0.1);}
+  .continue-wrap{text-align:center;margin-top:30px;}
+  .continue-btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--card-border);background:var(--card);color:var(--text);padding:14px 28px;border-radius:999px;font-weight:700;font-size:1rem;transition:border-color .15s ease, color .15s ease;}
+  .continue-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .continue-btn .arrow, .jump-btn .arrow{display:inline-block;animation:bob 1.6s ease-in-out infinite;}
+  .continue-btn.pulse{animation:pulse .6s ease 2;border-color:var(--accent);color:var(--accent);}
+  @keyframes pulse{50%{transform:scale(1.07);}}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(4px);}}
+  .end-cta{text-align:center;background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:36px 24px;}
+  .end-cta h2{font-size:1.4rem;margin-bottom:10px;}
+  .end-cta p{color:var(--text-dim);margin-bottom:20px;}
+  .jump-btn{position:fixed;bottom:24px;right:24px;z-index:60;background:var(--accent);color:#fff;font-weight:800;font-size:0.95rem;padding:14px 22px;border-radius:999px;box-shadow:0 6px 24px var(--accent-glow);display:flex;align-items:center;gap:8px;transition:opacity .25s ease, transform .25s ease;}
+  .jump-btn:hover{transform:translateY(-2px);}
+  .jump-btn.hide{opacity:0;pointer-events:none;transform:translateY(10px);}
+  @media (max-width:768px){.jump-btn{bottom:16px;right:16px;padding:12px 18px;font-size:0.88rem;}}
+  .teaser{padding-top:24px;}
+  .toc-wrap{position:relative;max-width:720px;margin:0 auto;}
+  .toc{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .toc li{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:14px 18px;font-weight:700;}
+  .t-num{font-family:var(--code-font);font-weight:800;color:#04202f;background:var(--accent);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.85rem;}
+  .toc-fade{display:none;}
+  body.locked .toc li:nth-child(n+4){filter:blur(3px);opacity:.55;user-select:none;}
+  body.locked .toc-fade{display:block;position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,var(--bg) 92%);pointer-events:none;}
+  .lock-note{text-align:center;color:var(--text-dim);margin-top:18px;font-weight:700;}
+  body:not(.locked) .lock-note{display:none;}
+  body.locked .guide-part, body.locked .jump-btn{display:none;}
+  .svc-grid{grid-template-columns:repeat(2,1fr);}
+  @media (max-width:700px){.svc-grid{grid-template-columns:1fr;}}
+  .next-title{font-size:1.2rem;margin-bottom:14px;}
+  .next-steps{padding-inline-start:20px;display:flex;flex-direction:column;gap:12px;color:var(--text-dim);font-size:0.95rem;}
+  .next-steps b{color:var(--text);}
+  .contact-info .next-steps li{display:list-item;margin:0;font-size:0.95rem;}
+  .next-steps li::marker{color:var(--accent);font-weight:800;}
+  .taste-title{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:800;text-align:center;line-height:1.25;margin-bottom:12px;text-wrap:balance;}
+  .taste-title em{font-style:normal;color:var(--accent);}
+  .taste-sub{text-align:center;color:var(--text-dim);font-size:1.05rem;max-width:640px;margin:0 auto 26px;}
+  .taste-sub b{color:var(--text);}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:8px;}
+  .shot{text-align:center;}
+  .phone{background:#0b0b0b;border-radius:30px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.45);border:1px solid #2a2a2a;max-width:250px;margin:0 auto 12px;}
+  .phone img{display:block;width:100%;height:auto;border-radius:23px;aspect-ratio:780/1240;object-fit:cover;object-position:top;}
+  .shot p{font-size:1.02rem;font-weight:700;color:var(--text);max-width:260px;margin:0 auto;}
+  .shot p span{display:block;font-weight:400;font-size:.88rem;color:var(--text-dim);margin-top:2px;}
+  @media (max-width:760px){.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 4px 10px;margin:0 -4px 8px;}.shot{flex:0 0 72%;scroll-snap-align:center;}}
+  .shots-note{text-align:center;font-size:.8rem;color:var(--text-dim);margin-bottom:30px;}
+  .more-services{max-width:760px;margin:0 auto 34px;text-align:center;font-size:1.08rem;color:var(--text-dim);line-height:1.9;}
+  .more-services .hl{color:var(--text);font-size:1.22em;font-weight:800;}
+  /* ===== end guide funnel ===== */
+  /* floating photo of Shilo (same as the homepage), hides when the about photo is on screen */
+  .floating-avatar{position:fixed;top:78px;left:24px;z-index:45;width:110px;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.5));opacity:0;transform:translateY(-12px) scale(0.8);transition:opacity .35s ease, transform .35s ease;pointer-events:none;}
+  .floating-avatar.show{opacity:1;transform:translateY(0) scale(1);}
+  @media (max-width:768px){.floating-avatar{top:64px;left:10px;width:64px;}}
+  .prompts{display:flex;flex-direction:column;gap:22px;}
+  .prompts .window{margin-bottom:0;}
+  .p-head{display:flex;align-items:baseline;gap:10px;margin:6px 0 10px;}
+  .p-head b{font-size:1.1rem;}
+  .p-head span{color:var(--text-dim);font-size:.9rem;}
+</style>
+</head>
+<body>
+
+<img src="../../about-me-small.png" alt="שילה ליאטו" class="floating-avatar" id="floating-avatar" width="110" height="193">
+
+<header>
+  <div class="container">
+    <a class="logo" href="../../index.html"><div class="logo-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div> שילה ליאטו</a>
+    <nav>
+      <a href="#steps">המדריך</a>
+      <a href="#prompts">הפרומפטים</a>
+    </nav>
+    <div class="header-actions">
+      <a href="../../index.html" class="btn-secondary">לעמוד הבית</a>
+      <a href="#contact" class="cta-btn">השאירו פרטים</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow"><i class="eyebrow-dot"></i> מדריך · עוזר AI אישי לעסק</span>
+    <h1>איך הפכתי את ה-AI לעוזר אישי שמכיר את העסק שלי</h1>
+    <p class="lead">מגדירים פעם אחת מי אתם, מה העסק ואיך אתם מדברים. מאותו רגע הוא כותב תשובות ללקוחות, הצעות מחיר, פולואפים ופוסטים, בסגנון שלכם, תוך שניות.</p>
+    <div class="hero-ctas">
+      <a href="#guide" class="cta-btn">למדריך המלא</a>
+      <a href="#prompts" class="btn-secondary">ל-8 הפרומפטים</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="grid3">
+      <div class="fact-card"><span class="big">~20 min</span><div class="small">הקמה חד-פעמית, ומשם הוא מכיר את העסק</div></div>
+      <div class="fact-card"><span class="big">8</span><div class="small">פרומפטים מוכנים להעתקה, למשימות של כל יום</div></div>
+      <div class="fact-card"><span class="big">₪0</span><div class="small">אפשר להתחיל בגרסה החינמית של Claude או ChatGPT</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="teaser">
+  <div class="container">
+    <h2 class="section-title">מה מחכה לכם במדריך</h2>
+    <p class="section-sub">6 שלבים ו-8 פרומפטים מוכנים. בלי ידע טכני מוקדם.</p>
+    <div class="toc-wrap">
+      <ol class="toc">
+        <li><span class="t-num">1</span><span>אוספים את ה&quot;מוח&quot; של העסק</span></li>
+        <li><span class="t-num">2</span><span>פותחים לו &quot;משרד&quot; קבוע</span></li>
+        <li><span class="t-num">3</span><span>מדביקים את הוראות העוזר</span></li>
+        <li><span class="t-num">4</span><span>בודקים אותו על לקוחות אמיתיים</span></li>
+        <li><span class="t-num">5</span><span>משתמשים בו כל יום</span></li>
+        <li><span class="t-num">6</span><span>מתקדם: מחברים מייל ויומן</span></li>
+        <li><span class="t-num">7</span><span>ספריית 8 הפרומפטים המוכנים</span></li>
+      </ol>
+      <div class="toc-fade"></div>
+    </div>
+    <p class="lock-note">🔒 המדריך המלא נפתח בלחיצה אחת, ממש כאן למטה</p>
+  </div>
+</section>
+
+<section id="contact" class="lead-top">
+  <div class="container">
+    <h2 class="taste-title">רגע לפני המדריך: העוזר האישי זה <em>רק טעימה</em> ממה שאני יכול לעשות לעסק שלכם</h2>
+    <p class="taste-sub">המדריך מחכה לכם ממש כאן למטה, במלואו ובחינם. אבל קודם, הנה מערכת אמיתית שבניתי לאחרונה <b>לחברת הצללות "צל סאן"</b>:</p>
+    <div class="shots">
+      <div class="shot"><div class="phone"><img src="../../showcase/crm-1-leads.jpg" alt="רשימת הלקוחות במערכת" loading="lazy" width="780" height="1240"></div><p>כל ליד משויך לבד לסוכן הנכון<span>לפי העיר של הלקוח, והסוכן מקבל התראה לנייד</span></p></div>
+      <div class="shot"><div class="phone"><img src="../../showcase/crm-2-dash.jpg" alt="דשבורד המערכת" loading="lazy" width="780" height="1240"></div><p>דשבורד שמראה הכל במבט אחד<span>כמה נסגר, כמה נגבה, ומי מחכה להתקנה באיחור</span></p></div>
+      <div class="shot"><div class="phone"><img src="../../showcase/crm-3-lead.jpg" alt="כרטיס לקוח במערכת" loading="lazy" width="780" height="1240"></div><p>כרטיס לקוח עם הכל בלחיצה<span>שיחה, וואטסאפ, ניווט, פולואפ וסטטוס</span></p></div>
+    </div>
+    <p class="shots-note">צילומי מסך מהמערכת עצמה, במצב הדגמה עם לקוחות לדוגמה.</p>
+    <p class="more-services">וזה לא הכל. אני בונה לעסקים <span class="hl">בוטים לוואטסאפ</span> שעונים ללקוחות תוך שניות, גם בלילה, <span class="hl">מערכות CRM</span> כמו זו, <span class="hl">דפי נחיתה</span> שמביאים פניות, ו<span class="hl">אוטומציות AI</span> שחוסכות שעות עבודה כל שבוע.</p>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <span class="offer-badge">🎁 שיחת אפיון חינם, רק עד סוף <span data-month>החודש</span></span>
+        <h3 class="next-title">מה קורה אחרי שמשאירים פרטים?</h3>
+        <ol class="next-steps">
+          <li><b>אני חוזר אליכם תוך יום עסקים</b> לשיחה קצרה של כרבע שעה.</li>
+          <li><b>שואל על העסק:</b> איך מגיעים אליכם לקוחות, ואיפה הולך לכם הכי הרבה זמן.</li>
+          <li><b>מציע מה כדאי לבנות ובכמה,</b> בלי שום התחייבות. אם זה לא מתאים, נפרדים כידידים.</li>
+        </ol>
+      </div>
+      <div>
+        <form id="lead-form" action="https://formspree.io/f/meeydzqd" method="POST">
+          <input type="hidden" name="page" value="guide-ai-assistant">
+          <label for="name">שם מלא</label>
+          <input type="text" id="name" name="name" placeholder="איך קוראים לך?" required>
+
+          <label for="phone">טלפון</label>
+          <input type="tel" id="phone" name="phone" placeholder="050-0000000" required>
+
+          <label for="interest">מה הכי מעניין אותך?</label>
+          <select id="interest" name="interest">
+            <option value="בוט לוואטסאפ">בוט שעונה ללקוחות בוואטסאפ</option>
+            <option value="CRM">מערכת CRM לניהול לקוחות</option>
+            <option value="דף נחיתה">דף נחיתה / אתר לעסק</option>
+            <option value="אוטומציות">אוטומציות לעסק</option>
+            <option value="עוד לא יודע/ת">עוד לא יודע/ת, בואו נדבר</option>
+          </select>
+
+          <button type="submit">תחזור אליי לשיחה קצרה</button>
+          <div class="success-msg" id="success-msg">תודה! קיבלתי את הפרטים ואחזור אליכם תוך יום עסקים. המדריך פתוח בשבילכם למטה 👇</div>
+          <div class="error-msg" id="error-msg">משהו השתבש בשליחה, נסו שוב או כתבו לי בוואטסאפ.</div>
+          <a class="wa-alt" data-wa="gate" href="https://wa.me/972556613023?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%99%D7%9C%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%D7%A2%D7%9C%20%D7%94%D7%A2%D7%95%D7%96%D7%A8%20%D7%94%D7%90%D7%99%D7%A9%D7%99%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93" target="_blank" rel="noopener">מעדיפים לכתוב? דברו איתי בוואטסאפ</a>
+          <p class="form-note">בלי התחייבות ובלי ספאם. הפרטים משמשים רק כדי לחזור אליכם.</p>
+        </form>
+      </div>
+    </div>
+    <div class="continue-wrap">
+      <a href="#guide" class="continue-btn" data-continue>אין לי עסק / לא עכשיו, קחו אותי למדריך <span class="arrow">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="guide-part" id="guide" style="background:var(--bg2);">
+  <div class="container">
+    <h2 class="section-title">מה צריך לפני שמתחילים</h2>
+    <p class="section-sub">בלי תוכנות מיוחדות ובלי לכתוב קוד.</p>
+    <ul class="need">
+      <li><b>חשבון Claude או ChatGPT</b>אפשר להתחיל בחינם. בתוכנית בתשלום מקבלים יותר שימוש וחיבור למייל וליומן.</li>
+      <li><b>מסמך על העסק</b>שירותים, מחירים ושאלות נפוצות. בשלב 1 יש בדיוק מה לכתוב בו.</li>
+      <li><b>3–5 הודעות שכתבתם</b>הודעות אמיתיות ללקוחות, כדי שהעוזר ידבר כמוכם.</li>
+      <li><b>20 דקות</b>פעם אחת. אחר כך כל משימה לוקחת דקה או שתיים.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="guide-part" id="steps">
+  <div class="container">
+    <h2 class="section-title">המדריך, שלב אחרי שלב</h2>
+    <p class="section-sub">את רוב העבודה עושים פעם אחת. אחרי זה זה הרגל של דקה.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-head"><span class="step-num">1</span><h3>אוספים את ה&quot;מוח&quot; של העסק</h3><span class="time">≈ 10 דק׳</span></div>
+        <p>העוזר טוב בדיוק כמו המידע שהוא מקבל. מכינים מסמך אחד (וורד, גוגל דוקס או סתם קובץ טקסט) עם:</p>
+        <ul>
+          <li><b>מי אתם:</b> שם, שם העסק, תחום, אזור ושעות פעילות.</li>
+          <li><b>השירותים:</b> מה אתם מוכרים, טווחי מחירים, ומה כלול בכל שירות.</li>
+          <li><b>שאלות נפוצות:</b> 10 השאלות שלקוחות שואלים הכי הרבה, עם התשובות שלכם.</li>
+          <li><b>מה אתם לא עושים:</b> כדי שהעוזר לא יבטיח דברים בשמכם.</li>
+          <li><b>3–5 הודעות אמיתיות</b> שכתבתם ללקוחות. מהן הוא לומד איך אתם מדברים.</li>
+        </ul>
+        <div class="tip warn">לא מכניסים למסמך מידע רגיש של לקוחות: תעודות זהות, מספרי כרטיסי אשראי או פרטים רפואיים.</div>
+      </div>
+      <div class="step">
+        <div class="step-head"><span class="step-num">2</span><h3>פותחים לו &quot;משרד&quot; קבוע</h3><span class="time">≈ 3 דק׳</span></div>
+        <p>במקום לפתוח צ'אט חדש כל פעם ולהסביר הכל מחדש, פותחים פרויקט קבוע שזוכר את העסק:</p>
+        <ul>
+          <li><b>ב-Claude:</b> בתפריט הצד ← <b>Projects</b> ← יצירת פרויקט חדש. נותנים לו שם, למשל "העוזר של העסק".</li>
+          <li><b>ב-ChatGPT:</b> בתפריט הצד ← <b>Projects</b> ← פרויקט חדש. אפשר גם לבנות GPT מותאם אישית.</li>
+          <li>מעלים לפרויקט את המסמך משלב 1, באזור הקבצים או הידע של הפרויקט.</li>
+        </ul>
+        <div class="tip">שמות הכפתורים משתנים מדי פעם בין גרסאות. אם לא מוצאים, מחפשים "Project" בתפריט.</div>
+      </div>
+      <div class="step">
+        <div class="step-head"><span class="step-num">3</span><h3>מדביקים את הוראות העוזר</h3><span class="time">≈ 2 דק׳</span></div>
+        <p>בהגדרות הפרויקט יש שדה של הוראות (Instructions). מדביקים שם את <a href="#p0" style="color:var(--accent);font-weight:700;">פרומפט ההגדרה</a> מלמטה, ומשלימים את הפרטים שלכם. מעכשיו כל שיחה בפרויקט מתחילה מההוראות האלה.</p>
+      </div>
+      <div class="step">
+        <div class="step-head"><span class="step-num">4</span><h3>בודקים אותו על לקוחות אמיתיים</h3><span class="time">≈ 5 דק׳</span></div>
+        <p>מדביקים לו 3 הודעות אמיתיות שקיבלתם מלקוחות, ובודקים את התשובות:</p>
+        <ul>
+          <li>הוא <b>המציא</b> מחיר או מועד? מוסיפים את המידע החסר למסמך.</li>
+          <li>הטון <b>לא שלכם</b>? מוסיפים עוד דוגמאות להודעות שכתבתם.</li>
+          <li>התשובה <b>ארוכה מדי</b>? כותבים לו "קצר יותר, כמו הודעת וואטסאפ", והוא לומד.</li>
+        </ul>
+      </div>
+      <div class="step">
+        <div class="step-head"><span class="step-num">5</span><h3>משתמשים בו כל יום</h3><span class="time">≈ 2 דק׳ למשימה</span></div>
+        <p>מכאן זה הרגל: מקבלים הודעה, מדביקים לעוזר, מקבלים טיוטה, מתקנים מילה או שתיים ושולחים. את <a href="#prompts" style="color:var(--accent);font-weight:700;">ספריית הפרומפטים</a> שומרים בצד, ופותחים את המתאים לכל משימה.</p>
+        <div class="tip">הכלל החשוב ביותר: <b>העוזר כותב, אתם שולחים.</b> קוראים כל טיוטה לפני שהיא יוצאת ללקוח.</div>
+      </div>
+      <div class="step">
+        <div class="step-head"><span class="step-num">6</span><h3>מתקדם: מחברים מייל ויומן</h3><span class="time">≈ 5 דק׳</span></div>
+        <p>ב-Claude וב-ChatGPT אפשר, בחלק מהתוכניות, לחבר את Gmail ואת יומן Google. אז העוזר יכול לקרוא מיילים, להציע זמנים פנויים לפגישה ולהכין טיוטות תשובה ישירות מהתיבה.</p>
+        <ul>
+          <li>מחפשים בהגדרות <b>Connectors</b> או <b>Apps</b>, ומאשרים גישה.</li>
+          <li>מתחילים בגישת קריאה בלבד, ורואים שזה עובד כמו שצריך.</li>
+        </ul>
+        <div class="tip warn">עוזר כזה עדיין לא עונה לבד ללקוחות בוואטסאפ, מסביב לשעון. בשביל זה צריך בוט ייעודי שמחובר למספר העסק.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guide-part" style="background:var(--bg2);">
+  <div class="container">
+    <h2 class="section-title">מה הוא עושה מצוין, ומה עדיין לא</h2>
+    <p class="section-sub">כדי לדעת מראש למה לצפות.</p>
+    <div class="grid2">
+      <div class="can">
+        <h3>עושה מצוין</h3>
+        <ul>
+          <li>תשובות ללקוחות בסגנון שלכם</li>
+          <li>הצעות מחיר מסודרות</li>
+          <li>הודעות פולואפ ללידים</li>
+          <li>סיכומי שיחות ופגישות</li>
+          <li>רעיונות ותסריטים לתוכן</li>
+          <li>סדר עדיפויות ליום עמוס</li>
+        </ul>
+      </div>
+      <div class="can no">
+        <h3>עדיין לא לבד</h3>
+        <ul>
+          <li>לשלוח הודעות בשמכם בלי שתאשרו</li>
+          <li>לענות בוואטסאפ מסביב לשעון</li>
+          <li>לזכור שיחה שלא סיפרתם לו עליה</li>
+          <li>לקבוע מחיר סופי במקומכם</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guide-part" id="prompts">
+  <div class="container">
+    <h2 class="section-title">ספריית הפרומפטים</h2>
+    <p class="section-sub">הראשון נכנס להוראות הפרויקט פעם אחת. את השאר מעתיקים כל פעם שצריך, וממלאים במקום ה-___.</p>
+    <div class="prompts">
+      <div id="p0">
+        <div class="p-head"><b>פרומפט ההגדרה</b><span>מדביקים בהוראות הפרויקט, פעם אחת</span></div>
+        <div class="window script-box">
+          <div class="titlebar">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="filetab">פרומפט ההגדרה</div>
+          </div>
+          <div class="code-wrap">
+            <div class="code-actions">
+              <button class="copy-btn" onclick="copyText('p0-text', this)" type="button">העתקה</button>
+            </div>
+            <pre id="p0-text">אתה העוזר האישי של [השם שלי], בעל/ת העסק [שם העסק], שעוסק ב[תחום].
+המטרה שלך: לחסוך לי זמן בכתיבה, בתשובות ללקוחות ובתכנון.
+
+כללים:
+- כתוב תמיד בעברית, בטון [חם וישיר / מקצועי ורשמי], כמו בהודעות לדוגמה שבקובץ.
+- השתמש רק במידע שבקבצים של הפרויקט. אם חסר מידע (מחיר, זמינות, מועד), כתוב [להשלים] ואל תמציא.
+- תשובות ללקוחות: קצרות, ובסוף שאלה אחת שמקדמת את השיחה.
+- לפני משימה גדולה, שאל אותי עד 3 שאלות הבהרה.
+- לעולם אל תבטיח הנחות, מועדים או מחירים שלא מופיעים בקבצים.
+- אם משהו נשמע רגיש או מסובך משפטית, תגיד לי לבדוק לפני ששולחים.</pre>
+          </div>
+        </div>
+      </div>
+      <div id="p1">
+        <div class="p-head"><b>תשובה ללקוח</b><span>כשמגיעה הודעה ולא בא לכם לנסח</span></div>
+        <div class="window script-box">
+          <div class="titlebar">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="filetab">תשובה ללקוח</div>
+          </div>
+          <div class="code-wrap">
+            <div class="code-actions">
+              <button class="copy-btn" onclick="copyText('p1-text', this)" type="button">העתקה</button>
+            </div>
+            <pre id="p1-text">לקוח כתב לי:
+&quot;___&quot;
+
+כתוב 2 גרסאות תשובה:
+1. קצרה, להודעת וואטסאפ.
+2. מפורטת יותר, למייל.
+בסוף כל גרסה, שאלה אחת שמקדמת לפגישה או לרכישה.</pre>
+          </div>
+        </div>
+      </div>
+      <div id="p2">
+        <div class="p-head"><b>פולואפ ללידים</b><span>ללידים שנעלמו לכם</span></div>
+        <div class="window script-box">
+          <div class="titlebar">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="filetab">פולואפ ללידים</div>
+          </div>
+          <div class="code-wrap">
+            <div class="code-actions">
+              <button class="copy-btn" onclick="copyText('p2-text', this)" type="button">העתקה</button>
+            </div>
+            <pre id="p2-text">אלה לידים שפנו אליי ולא חזרו אליי:
+___ (שם, על מה פנו, ומתי)
+
+כתוב לכל אחד הודעת פולואפ אישית וקצרה, שמזכירה במה הוא התעניין, בלי להישמע נואש או לחוץ.</pre>
+          </div>
+        </div>
+      </div>
+      <div id="p3">
+        <div class="p-head"><b>הצעת מחיר</b><span>מסודרת, תוך דקה</span></div>
+        <div class="window script-box">
+          <div class="titlebar">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="filetab">הצעת מחיר</div>
+          </div>
+          <div class="code-wrap">
+            <div class="code-actions">
+              <button class="copy-btn" onclick="copyText('p3-text', this)" type="button">העתקה</button>
+            </div>
+            <pre id="p3-text">תכין הצעת מחיר מסודרת ל___ עבור ___.
+השתמש בטווחי המחירים מהקבצים.
+כלול: מה כלול בשירות, לוח זמנים, תנאי תשלום, ותוקף ההצעה.
+בסוף, משפט סגירה קצר שמזמין לאשר.</pre>
+          </div>
+        </div>
+      </div>
+      <div id="p4">
+        <div class="p-head"><b>סיכום שיחה או פגישה</b><span>מתמלול או מנקודות שרשמתם</span></div>
+        <div class="window script-box">
+          <div class="titlebar">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="filetab">סיכום שיחה או פגישה</div>
+          </div>
+          <div class="code-wrap">
+            <div class="code-actions">
+              <button class="copy-btn" onclick="copyText('p4-text', this)" type="button">העתקה</button>
+            </div>
+            <pre id="p4-text">הנה תמלול או נקודות גולמיות משיחה עם לקוח:
+___
+
+תוציא בצורה מסודרת:
+- מה הלקוח צריך
+- החששות וההתנגדויות שלו
+- מה סיכמנו
+- מה הצעד הבא שלי, ועד מתי</pre>
+          </div>
+        </div>
+      </div>
+      <div id="p5">
+        <div class="p-head"><b>תכנון היום</b><span>כשיש יותר מדי על הראש</span></div>
+        <div class="window script-box">
+          <div class="titlebar">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="filetab">תכנון היום</div>
+          </div>
+          <div class="code-wrap">
+            <div class="code-actions">
+              <button class="copy-btn" onclick="copyText('p5-text', this)" type="button">העתקה</button>
+            </div>
+            <pre id="p5-text">אלה המשימות שלי להיום:
+___
+
+סדר אותן לפי מה שמביא הכי הרבה כסף או מונע בעיה.
+תעריך זמן לכל משימה, ותגיד מה אפשר לדחות למחר בלי נזק.</pre>
+          </div>
+        </div>
+      </div>
+      <div id="p6">
+        <div class="p-head"><b>רעיונות לתוכן</b><span>לשבוע שלם של רילס</span></div>
+        <div class="window script-box">
+          <div class="titlebar">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="filetab">רעיונות לתוכן</div>
+          </div>
+          <div class="code-wrap">
+            <div class="code-actions">
+              <button class="copy-btn" onclick="copyText('p6-text', this)" type="button">העתקה</button>
+            </div>
+            <pre id="p6-text">תן לי 5 רעיונות לרילס לשבוע הקרוב, לקהל של ___.
+לכל רעיון:
+- הוק לשנייה הראשונה
+- 3 נקודות לתוכן
+- קריאה לפעולה אחת בסוף</pre>
+          </div>
+        </div>
+      </div>
+      <div id="p7">
+        <div class="p-head"><b>תגובה לביקורת</b><span>גם כשהביקורת לא הוגנת</span></div>
+        <div class="window script-box">
+          <div class="titlebar">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="filetab">תגובה לביקורת</div>
+          </div>
+          <div class="code-wrap">
+            <div class="code-actions">
+              <button class="copy-btn" onclick="copyText('p7-text', this)" type="button">העתקה</button>
+            </div>
+            <pre id="p7-text">קיבלתי ביקורת:
+&quot;___&quot;
+
+כתוב תגובה פומבית מכבדת שמראה אכפתיות, בלי להתווכח ובלי להאשים, ושמזמינה להמשיך את השיחה בפרטי.</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guide-part" id="about" style="background:var(--bg2);">
+  <div class="container">
+    <div class="about-mini">
+      <img src="../../about-me.png" alt="שילה ליאטו">
+      <div>
+        <h2>היי, אני שילה</h2>
+        <p>אני בונה בוטים לוואטסאפ, מערכות CRM ואוטומציות AI לעסקים קטנים. העוזר מהמדריך הזה הוא הצעד הראשון: הוא כותב בשבילכם. כשתרצו שמשהו גם יעבוד לבד, יענה ללקוחות ויעקוב אחרי לידים, זה כבר בוט או מערכת שבונים לעסק.</p>
+        <p>רוצים לראות מה אפשר לבנות אצלכם? <a href="#contact" style="color:var(--accent);font-weight:700;">השאירו פרטים</a>.</p>
+        <a class="more" href="../../index.html">לכל מה שאני בונה, בעמוד הבית ←</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guide-part">
+  <div class="container">
+    <div class="end-cta">
+      <h2>סיימתם את המדריך? בואו נראה מה AI יכול לעשות לעסק שלכם</h2>
+      <p>שיחת אפיון חינם, רק עד סוף <span data-month>החודש</span>. מענה תוך יום עסקים.</p>
+      <a href="#contact" class="cta-btn">השאירו פרטים</a>
+    </div>
+  </div>
+</section>
+
+<a href="#contact" class="jump-btn" id="jump-btn">השאירו פרטים <span class="arrow">↓</span></a>
+
+<footer>
+  <div class="container">
+    <p>© <span id="year"></span> שילה ליאטו · בניית בוטים ואוטומציות AI</p>
+    <p>שאלות על המדריך? כתבו לי ב<a class="wa-float" href="https://wa.me/972556613023" target="_blank" rel="noopener">וואטסאפ</a></p>
+    <p class="fine">Claude, ChatGPT, Gmail ויומן Google הם סימנים של בעליהם. המדריך אינו קשור אליהם, ואין בו קישורי שותפים.</p>
+  </div>
+</footer>
+
+<div class="wa-widget">
+  <a class="wa-fab" href="https://wa.me/972556613023" target="_blank" rel="noopener" title="דברו איתי בוואטסאפ">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.94 9.94 0 0 0 4.84 1.23h.01c5.5 0 9.96-4.46 9.96-9.96 0-2.66-1.03-5.16-2.92-7.04A9.9 9.9 0 0 0 12.04 2zm5.8 14.24c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.16-4.94-4.35-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36l.55.01c.18.01.42-.07.65.5.24.58.81 2 .88 2.14.07.14.12.31.02.5-.1.19-.15.31-.3.48-.14.17-.3.38-.43.51-.14.14-.29.29-.13.57.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.83.91-1.12.19-.29.38-.24.63-.14.26.1 1.65.78 1.94.92.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>
+  </a>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ===== guide funnel ===== */
+  (function(){
+    var PAGE = 'guide-ai-assistant';
+    var KEY = 'guide_unlocked_' + PAGE;
+    var body = document.body;
+    var contact = document.getElementById('contact');
+    var guide = document.getElementById('guide');
+    var continueBtn = document.querySelector('[data-continue]');
+    function track(name, params){
+      if (typeof gtag !== 'function') return;
+      var p = { guide: PAGE }; for (var k in (params || {})) p[k] = params[k];
+      gtag('event', name, p);
+    }
+
+    // always open at the top (unless the link points somewhere specific)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash) window.scrollTo(0, 0);
+
+    // the guide stays hidden until the visitor clicks "continue" or leaves details; remembered per browser
+    var unlocked = false;
+    try { unlocked = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (!unlocked) { body.classList.add('locked'); track('guide_gate_view'); }
+    function unlock(method){
+      if (!body.classList.contains('locked')) return;
+      body.classList.remove('locked');
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      track('guide_continue', { method: method });
+    }
+    continueBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      unlock('button');
+      guide.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // while locked, any link into the guide leads to the gate and nudges the continue button
+    function toGate(){
+      contact.scrollIntoView({ behavior: 'smooth' });
+      continueBtn.classList.remove('pulse'); void continueBtn.offsetWidth; continueBtn.classList.add('pulse');
+    }
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || a === continueBtn || !body.classList.contains('locked')) return;
+      var t = document.querySelector(a.getAttribute('href'));
+      if (t && (t === guide || t.closest('.guide-part'))) { e.preventDefault(); toGate(); }
+    });
+    if (location.hash && body.classList.contains('locked')) {
+      var h = document.querySelector(location.hash);
+      if (h && h.closest('.guide-part')) setTimeout(toGate, 50);
+    }
+
+    // "until the end of <month>"
+    var months = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+    document.querySelectorAll('[data-month]').forEach(function(el){ el.textContent = months[new Date().getMonth()]; });
+
+    // lead form: stay on the page, open the guide, count the lead
+    var form = document.getElementById('lead-form');
+    var okMsg = document.getElementById('success-msg');
+    var errMsg = document.getElementById('error-msg');
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      okMsg.style.display = 'none'; errMsg.style.display = 'none';
+      var btn = form.querySelector('button'); btn.disabled = true;
+      try {
+        var res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+        if (res.ok) {
+          track('generate_lead', { interest: form.interest.value });
+          form.reset(); okMsg.style.display = 'block';
+          unlock('lead');
+          return;
+        }
+        errMsg.style.display = 'block';
+      } catch (err) { errMsg.style.display = 'block'; }
+      btn.disabled = false;
+    });
+
+    // WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+      a.addEventListener('click', function(){ track('whatsapp_click', { location: a.getAttribute('data-wa') || 'floating' }); });
+    });
+
+    // floating "leave details" button: hidden while the form is on screen, arrow points to it
+    var jumpBtn = document.getElementById('jump-btn');
+    var jumpArrow = jumpBtn.querySelector('.arrow');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries){
+        jumpBtn.classList.toggle('hide', entries[0].isIntersecting);
+      }, { threshold: 0.15 }).observe(contact);
+    }
+    window.addEventListener('scroll', function(){
+      jumpArrow.textContent = contact.getBoundingClientRect().top < 0 ? '↑' : '↓';
+    }, { passive: true });
+  })();
+  /* ===== end guide funnel ===== */
+
+  function copyText(id, btn){
+    var text = document.getElementById(id).innerText;
+    var done = function(){
+      btn.textContent = 'הועתק!';
+      btn.setAttribute('data-copied','true');
+      setTimeout(function(){ btn.textContent = 'העתקה'; btn.removeAttribute('data-copied'); }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+    } else { fallbackCopy(text, done); }
+  }
+  function fallbackCopy(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta); done();
+  }
+
+  /* floating photo: visible until the real photo in #about takes over */
+  (function(){
+    var av = document.getElementById('floating-avatar'), about = document.getElementById('about');
+    var aboutIn = false, gateIn = false, narrow = window.matchMedia('(max-width: 768px)');
+    // on phones the photo would cover the text of the lead section, so it steps aside there
+    function upd(){ av.classList.toggle('show', !aboutIn && !(gateIn && narrow.matches)); }
+    upd();
+    if ('IntersectionObserver' in window) {
+      if (about) new IntersectionObserver(function(es){ aboutIn = es[0].isIntersecting; upd(); }, { threshold: 0, rootMargin: '-40% 0px -40% 0px' }).observe(about);
+      new IntersectionObserver(function(es){ gateIn = es[0].isIntersecting; upd(); }, { threshold: 0 }).observe(document.getElementById('contact'));
+    }
+  })();
+</script>
+
+</body>
+</html>
