@@ -12,12 +12,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>שיעורים אחד על אחד בקלוד קוד | שילה ליאטו</title>
-<meta name="description" content="שיעור פרטי אונליין על המחשב שלך: מתקינים את Claude Code, עורכים סרטונים, בונים אתר ואוטומציות. ₪250 + מע״מ לשעה. קובעים ישר ביומן.">
+<meta name="description" content="שיעור פרטי בזום על המחשב שלך: מתקינים את Claude Code, עורכים סרטונים, בונים אתר ואוטומציות. ₪250 + מע״מ לשעה. קובעים ישר ביומן.">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="shortcut icon" href="../favicon.ico">
 <meta property="og:type" content="website">
 <meta property="og:title" content="שיעורים אחד על אחד בקלוד קוד | שילה ליאטו">
-<meta property="og:description" content="שיעור פרטי אונליין על המחשב שלך. ₪250 + מע״מ לשעה. קובעים ישר ביומן.">
+<meta property="og:description" content="שיעור פרטי בזום על המחשב שלך. ₪250 + מע״מ לשעה. קובעים ישר ביומן.">
 <meta property="og:image" content="https://shiloliatoai.com/og-image.png">
 <meta property="og:url" content="https://shiloliatoai.com/lessons/">
 <meta name="twitter:card" content="summary_large_image">
@@ -130,8 +130,40 @@
   .price-box ul{list-style:none;margin:22px 0 26px;text-align:right;display:inline-block;}
   .price-box li{padding:5px 0;color:var(--text);}
   .price-box li::before{content:"✓";color:var(--good);font-weight:800;margin-left:10px;}
-  .booking-wrap{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--card-border);}
-  .booking-wrap iframe{width:100%;height:760px;border:0;display:block;}
+  .booker{max-width:820px;margin:0 auto;background:var(--card);border:1px solid var(--card-border);border-radius:22px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.25);}
+  .bk-step{margin-bottom:26px;}
+  .bk-step[hidden]{display:none;}
+  .bk-label{font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+  .bk-label span{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;}
+  .bk-hours,.bk-times{display:flex;flex-wrap:wrap;gap:10px;}
+  .bk-days{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;}
+  .booker button.chip,.bk-hours button{background:var(--bg2);border:1px solid var(--card-border);color:var(--text);border-radius:14px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s,transform .1s;}
+  .booker button.chip:hover,.bk-hours button:hover{border-color:var(--accent);}
+  .booker button.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 16px var(--accent-glow);}
+  .bk-days button.chip{flex:0 0 auto;min-width:78px;text-align:center;line-height:1.3;padding:10px 12px;}
+  .bk-days button.chip b{display:block;font-size:1.15rem;}
+  .bk-days button.chip small{color:inherit;opacity:.8;font-weight:600;}
+  .bk-times button.chip{font-family:var(--code-font);min-width:84px;}
+  .bk-msg{color:var(--text-dim);padding:8px 0;}
+  .bk-summary{background:var(--bg2);border:1px solid var(--accent);border-radius:14px;padding:12px 16px;margin-bottom:16px;color:var(--text);}
+  .bk-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .bk-fields label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.92rem;}
+  .bk-fields small{color:var(--text-dim);font-weight:500;}
+  .bk-fields input,.bk-fields textarea{background:var(--bg2);border:1px solid var(--card-border);border-radius:12px;padding:11px 14px;color:var(--text);font:inherit;font-weight:400;}
+  .bk-fields input:focus,.bk-fields textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);}
+  .bk-fields input[dir=ltr]{text-align:right;}
+  .bk-wide{grid-column:1/-1;}
+  .bk-hp{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none;}
+  #bk-form{position:relative;}
+  .bk-error{color:#f87171;font-weight:700;min-height:1.2em;margin:12px 0 4px;}
+  .bk-submit{width:100%;font-size:1.05rem;padding:14px;}
+  .bk-submit[disabled]{opacity:.6;cursor:wait;transform:none;}
+  .bk-fine{color:var(--text-dim);font-size:.82rem;text-align:center;margin-top:10px;}
+  .bk-done{text-align:center;padding:20px 0;}
+  .bk-done .ok{width:64px;height:64px;border-radius:50%;background:var(--good);color:#06301a;font-size:2rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+  .bk-done h3{font-size:1.4rem;margin-bottom:8px;}
+  .bk-done p{color:var(--text-dim);margin-bottom:6px;}
+  @media (max-width:640px){.booker{padding:20px 16px;}.bk-fields{grid-template-columns:1fr;}}
   .in-person{text-align:center;color:var(--text-dim);margin-top:18px;}
   .in-person a{color:var(--wa-green);font-weight:700;}
   .booking-fallback{text-align:center;background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:36px 24px;}
@@ -167,8 +199,7 @@
     .hero{padding:56px 0 44px;}
     .hero-ctas a{width:100%;text-align:center;}
     section{padding:48px 0;}
-    .booking-wrap iframe{height:900px;}
-  }
+    }
 </style>
 </head>
 <body>
@@ -193,7 +224,7 @@
   <div class="container">
     <span class="eyebrow"><i class="eyebrow-dot"></i> 1:1 · Claude Code</span>
     <h1>שיעור פרטי בקלוד קוד, על המחשב שלך</h1>
-    <p class="lead">בלי קורס מוקלט ובלי לנחש לבד. נפגשים אונליין (Google Meet), אתם משתפים מסך, ואנחנו עובדים ביחד על מה שאתם צריכים: התקנה, עריכת סרטונים, אתר, אוטומציות. יוצאים מהשיעור עם דבר שעובד.</p>
+    <p class="lead">בלי קורס מוקלט ובלי לנחש לבד. נפגשים בזום, אתם משתפים מסך, ואנחנו עובדים ביחד על מה שאתם צריכים: התקנה, עריכת סרטונים, אתר, אוטומציות. יוצאים מהשיעור עם דבר שעובד.</p>
     <div class="hero-ctas">
       <a href="#book" class="cta-btn">בחירת שעה ביומן</a>
       <a href="#learn" class="btn-secondary">מה לומדים?</a>
@@ -219,10 +250,10 @@
 <section id="how">
   <div class="container">
     <h2 class="section-title">איך זה עובד</h2>
-    <p class="section-sub">אונליין מכל מקום, או פנים אל פנים ברחובות.</p>
+    <p class="section-sub">בזום מכל מקום, או פנים אל פנים ברחובות.</p>
     <div class="steps">
-      <div class="step"><h3>בוחרים שעה</h3><p>ביומן למטה רואים רק שעות פנויות. בוחרים ומשאירים פרטים.</p></div>
-      <div class="step"><h3>מקבלים זימון</h3><p>אישור עם קישור לשיחה נשלח ישר למייל וליומן שלכם.</p></div>
+      <div class="step"><h3>בוחרים שעה</h3><p>למטה רואים רק שעות פנויות ביומן שלי. בוחרים ומשאירים פרטים.</p></div>
+      <div class="step"><h3>מקבלים זימון</h3><p>קישור לזום מגיע מיד בוואטסאפ, ותזכורת חצי שעה לפני.</p></div>
       <div class="step"><h3>עובדים ביחד</h3><p>אתם משתפים מסך, ואני מדריך צעד אחר צעד על המחשב שלכם.</p></div>
       <div class="step"><h3>נשאר אצלכם</h3><p>כל מה שבנינו נשאר אצלכם, ואפשר לקבל הקלטה של השיעור.</p></div>
     </div>
@@ -238,7 +269,7 @@
       <ul>
         <li>מפגש של שעה (מינימום שעה)</li>
         <li>אפשר לקבוע יותר משעה ברצף</li>
-        <li>אונליין, או פרונטלי ברחובות</li>
+        <li>בזום, או פרונטלי ברחובות</li>
         <li>תשלום בסוף המפגש, כולל חשבונית</li>
       </ul>
       <div><a href="#book" class="cta-btn">לקביעת שיעור</a></div>
@@ -249,8 +280,41 @@
 <section id="book">
   <div class="container">
     <h2 class="section-title">בחירת שעה</h2>
-    <p class="section-sub">בחרו יום ושעה לשיעור אונליין. קישור ל-Google Meet יגיע אליכם בזימון. רוצים יותר משעה? כתבו את זה בהערות.</p>
-    <div id="booking"></div>
+    <p class="section-sub">בוחרים כמה שעות, יום ושעה, ומשאירים פרטים. הקישור לזום נשלח אליכם בוואטסאפ.</p>
+    <div id="booking" class="booker">
+      <div class="bk-step">
+        <div class="bk-label"><span>1</span> כמה זמן?</div>
+        <div class="bk-hours" role="radiogroup">
+          <button type="button" data-h="1" class="on">שעה</button>
+          <button type="button" data-h="2">שעתיים</button>
+          <button type="button" data-h="3">3 שעות</button>
+        </div>
+      </div>
+      <div class="bk-step">
+        <div class="bk-label"><span>2</span> באיזה יום?</div>
+        <div class="bk-days" id="bk-days"><div class="bk-msg">טוען שעות פנויות מהיומן…</div></div>
+      </div>
+      <div class="bk-step" id="bk-times-step" hidden>
+        <div class="bk-label"><span>3</span> באיזו שעה?</div>
+        <div class="bk-times" id="bk-times"></div>
+      </div>
+      <form class="bk-step" id="bk-form" hidden novalidate>
+        <div class="bk-label"><span>4</span> הפרטים שלכם</div>
+        <div class="bk-summary" id="bk-summary"></div>
+        <div class="bk-fields">
+          <label>שם מלא<input name="name" autocomplete="name" required></label>
+          <label>טלפון (וואטסאפ)<input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></label>
+          <label>מייל <small>(לא חובה, לזימון ביומן)</small><input name="email" type="email" autocomplete="email" dir="ltr"></label>
+          <label class="bk-wide">מה תרצו ללמוד? <small>(לא חובה)</small><textarea name="notes" rows="2" maxlength="400"></textarea></label>
+          <input name="website" class="bk-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+        <div class="bk-error" id="bk-error" role="alert"></div>
+        <button type="submit" class="cta-btn bk-submit" id="bk-submit">קביעת השיעור</button>
+        <p class="bk-fine">₪250 + מע״מ לשעה, התשלום בסוף המפגש. ביטול או הזזה עד 24 שעות לפני.</p>
+      </form>
+      <div class="bk-done" id="bk-done" hidden></div>
+    </div>
+    <p class="in-person" id="in-person"></p>
   </div>
 </section>
 
@@ -294,18 +358,94 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* דף ההזמנות של Google Calendar (Appointment schedule) - שיעורי אונליין.
-     כל עוד ריק - מוצג כפתור וואטסאפ */
-  var BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1-s1FrcVr0WHmWY9vDaH23fNXBgted0dubdHKs67ZHPnNJmR4NbMe_zuLxbQOh8Ckv2VkhKEgP';
-  var WA = document.querySelector('.wa-fab').href;
-  var WA_INPERSON = WA.split('?')[0] + '?text=' + encodeURIComponent('היי שילה, אשמח לתאם שיעור 1:1 פרונטלי ברחובות');
-  var box = document.getElementById('booking');
-  var inPerson = '<p class="in-person">מעדיפים שיעור פרונטלי ברחובות? <a href="' + WA_INPERSON + '" target="_blank" rel="noopener">כתבו לי בוואטסאפ</a> ונתאם.</p>';
-  if (BOOKING_URL) {
-    box.innerHTML = '<div class="booking-wrap"><iframe src="' + BOOKING_URL + (BOOKING_URL.indexOf('?') > -1 ? '&' : '?') + 'gv=true" title="בחירת שעה לשיעור" loading="lazy"></iframe></div>' + inPerson;
-  } else {
-    box.innerHTML = '<div class="booking-fallback"><p>היומן יעלה כאן בקרוב. בינתיים, כתבו לי ונקבע שעה.</p><a class="wa-btn" href="' + WA + '" target="_blank" rel="noopener">לתיאום בוואטסאפ</a></div>';
-  }
+  /* ===== בחירת שעה: היומן של שילה דרך ה-CRM ===== */
+  (function(){
+    var API = 'https://crm-shilo-ai.vercel.app/api/lessons';
+    var WA = document.querySelector('.wa-fab').href;
+    var waText = function(t){ return WA.split('?')[0] + '?text=' + encodeURIComponent(t); };
+    document.getElementById('in-person').innerHTML = 'מעדיפים שיעור פרונטלי ברחובות? <a href="' + waText('היי שילה, אשמח לתאם שיעור 1:1 פרונטלי ברחובות') + '" target="_blank" rel="noopener">כתבו לי בוואטסאפ</a> ונתאם.';
+
+    var $ = function(id){ return document.getElementById(id); };
+    var state = {hours: 1, day: null, time: null, slots: {}};
+    var WD = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+    var HOURS = {1: 'שעה', 2: 'שעתיים', 3: '3 שעות'};
+    var dayInfo = function(d){ var x = new Date(d + 'T12:00:00Z'); return {wd: WD[x.getUTCDay()], dm: x.getUTCDate() + '.' + (x.getUTCMonth() + 1)}; };
+    var endTime = function(t){ return String(+t.slice(0,2) + state.hours).padStart(2,'0') + ':00'; };
+
+    function fallback(msg){
+      $('bk-days').innerHTML = '<div class="bk-msg">' + msg + ' <a style="color:var(--wa-green);font-weight:700" href="' + waText('היי שילה, אשמח לתאם שיעור אחד על אחד בקלוד קוד') + '" target="_blank" rel="noopener">כתבו לי בוואטסאפ</a> ונקבע.</div>';
+    }
+
+    function load(){
+      state.day = state.time = null;
+      $('bk-times-step').hidden = true; $('bk-form').hidden = true;
+      $('bk-days').innerHTML = '<div class="bk-msg">טוען שעות פנויות מהיומן…</div>';
+      fetch(API + '?hours=' + state.hours).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){
+        state.slots = d.slots || {};
+        var days = Object.keys(state.slots).sort();
+        if (!days.length) return fallback('אין כרגע שעות פנויות בשלושת השבועות הקרובים.');
+        $('bk-days').innerHTML = days.map(function(day){
+          var i = dayInfo(day);
+          return '<button type="button" class="chip" data-day="' + day + '"><small>יום ' + i.wd + '</small><b>' + i.dm + '</b></button>';
+        }).join('');
+      }).catch(function(){ fallback('לא הצלחתי לטעון את היומן.'); });
+    }
+
+    document.querySelector('.bk-hours').addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b || b.classList.contains('on')) return;
+      this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      state.hours = +b.dataset.h; load();
+    });
+    $('bk-days').addEventListener('click', function(e){
+      var b = e.target.closest('button.chip'); if (!b) return;
+      this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      state.day = b.dataset.day; state.time = null; $('bk-form').hidden = true;
+      $('bk-times').innerHTML = state.slots[state.day].map(function(t){ return '<button type="button" class="chip" data-t="' + t + '">' + t + '</button>'; }).join('');
+      $('bk-times-step').hidden = false;
+      $('bk-times-step').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    });
+    $('bk-times').addEventListener('click', function(e){
+      var b = e.target.closest('button.chip'); if (!b) return;
+      this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      state.time = b.dataset.t;
+      var i = dayInfo(state.day);
+      $('bk-summary').innerHTML = '📅 יום ' + i.wd + ', ' + i.dm + ' · <span dir="ltr">' + state.time + '–' + endTime(state.time) + '</span> · ' + HOURS[state.hours] + ' · זום';
+      $('bk-error').textContent = '';
+      $('bk-form').hidden = false;
+      $('bk-form').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    });
+
+    $('bk-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      var f = e.target, err = $('bk-error'), btn = $('bk-submit');
+      if (!f.name.value.trim()) return err.textContent = 'נא למלא שם';
+      if (f.phone.value.replace(/\D/g,'').length < 9) return err.textContent = 'נא למלא מספר טלפון תקין';
+      err.textContent = ''; btn.disabled = true; btn.textContent = 'קובע את השיעור…';
+      fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({
+        name: f.name.value, phone: f.phone.value, email: f.email.value, notes: f.notes.value, website: f.website.value,
+        day: state.day, time: state.time, hours: state.hours
+      })}).then(function(r){ return r.json().then(function(d){ return {ok: r.ok, status: r.status, d: d}; }); }).then(function(res){
+        if (!res.ok) {
+          err.textContent = res.d.error || 'משהו השתבש, נסו שוב.';
+          btn.disabled = false; btn.textContent = 'קביעת השיעור';
+          if (res.status === 409) load();
+          return;
+        }
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', {page: 'lessons', lesson_hours: state.hours});
+        document.querySelectorAll('.booker > .bk-step').forEach(function(x){ x.hidden = true; });
+        var done = $('bk-done'); done.hidden = false;
+        done.innerHTML = '<div class="ok">✓</div><h3>השיעור נקבע!</h3><p>' + res.d.day + ' בשעה ' + res.d.time + ' (' + HOURS[state.hours] + ')</p>' +
+          '<p>' + (res.d.messageSent ? 'שלחתי לכם עכשיו בוואטסאפ את הקישור לזום, ותגיע תזכורת חצי שעה לפני.' : 'הקישור לזום: <a style="color:var(--accent)" href="' + res.d.joinUrl + '" target="_blank" rel="noopener">' + res.d.joinUrl + '</a>') + '</p>' +
+          '<p>להכין: מחשב עם זום, ואם יש, מנוי Claude Pro וסרטון או פרויקט לעבוד עליו.</p>';
+        done.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }).catch(function(){
+        err.textContent = 'אין חיבור כרגע. נסו שוב בעוד רגע.';
+        btn.disabled = false; btn.textContent = 'קביעת השיעור';
+      });
+    });
+
+    load();
+  })();
 
   document.addEventListener('click', function(e){
     var a = e.target.closest('a');
