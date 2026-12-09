@@ -30,17 +30,20 @@
 <meta name="twitter:description" content="איך גרמתי לקלוד להעלות לבד פוסטים, ריילים וסטוריז לאינסטגרם בשעות קבועות: מדריך צעד אחרי צעד ופרומפט מוכן להעתקה.">
 <meta name="twitter:image" content="https://shiloliatoai.com/og-image.png">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#071c30;
-    --bg2:#0a2540;
-    --card:#0f2f4d;
-    --card-border:#1d4569;
-    --text:#eaf4fb;
-    --text-dim:#9dc0dc;
-    --accent:#38bdf8;
-    --accent-dark:#0ea5e9;
-    --accent-glow: rgba(56,189,248,0.35);
+    --bg:#05060F;
+    --bg2:#080B18;
+    --card:#0C1122;
+    --card-border:#16304A;
+    --text:#EAF6FF;
+    --text-dim:#8FA3BF;
+    --accent:#00E5FF;
+    --accent-dark:#00B8D4;
+    --accent-glow: rgba(0,229,255,0.35);
     --wa-green:#25D366;
     --good:#4ade80;
     --code-font: Consolas, "Courier New", monospace;
@@ -59,7 +62,7 @@
 
   header{
     position:sticky;top:0;z-index:50;
-    background:rgba(7,28,48,0.85);backdrop-filter:blur(10px);
+    background:rgba(5,6,15,0.85);backdrop-filter:blur(10px);
     border-bottom:1px solid var(--card-border);
   }
   header .container{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
@@ -153,7 +156,7 @@
     font-family:var(--code-font);font-size:0.76rem;font-weight:700;
     border:none;border-radius:6px;padding:7px 14px;cursor:pointer;
   }
-  .copy-btn{background:var(--accent);color:#04202f;}
+  .copy-btn{background:var(--accent);color:#02141A;}
   .dl-btn{background:var(--bg2);color:var(--text);border:1px solid var(--card-border);}
   .copy-btn[data-copied="true"]{background:var(--good);}
   .dl-status{font-family:var(--code-font);font-size:0.72rem;color:var(--text-dim);padding:0 18px 14px;min-height:1.2em;}
@@ -246,7 +249,7 @@
   .step{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:26px 26px 22px;}
   .step-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
   .step-num{
-    font-family:var(--code-font);font-weight:800;color:#04202f;background:var(--accent);
+    font-family:var(--code-font);font-weight:800;color:#02141A;background:var(--accent);
     width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
     box-shadow:0 4px 16px var(--accent-glow);
   }
@@ -261,7 +264,7 @@
     border-radius:5px;padding:1px 7px;font-size:0.84em;direction:ltr;unicode-bidi:isolate;display:inline-block;
   }
   .tip{
-    background:rgba(56,189,248,0.08);border:1px solid var(--card-border);border-inline-start:4px solid var(--accent);
+    background:rgba(0,229,255,0.08);border:1px solid var(--card-border);border-inline-start:4px solid var(--accent);
     border-radius:10px;padding:12px 16px;margin-top:12px;font-size:0.9rem;color:var(--text);
   }
   .tip.warn{background:rgba(251,191,36,0.08);border-inline-start-color:#fbbf24;}
@@ -285,7 +288,7 @@
   .svc .ico, .case .ico{font-size:1.6rem;line-height:1;flex-shrink:0;}
   .svc h3{font-size:1.05rem;margin-bottom:4px;}
   .svc p{color:var(--text-dim);font-size:0.9rem;}
-  .case{display:flex;gap:14px;align-items:flex-start;background:rgba(56,189,248,0.08);border:1px solid var(--card-border);border-inline-start:4px solid var(--accent);border-radius:14px;padding:16px 18px;margin-bottom:28px;}
+  .case{display:flex;gap:14px;align-items:flex-start;background:rgba(0,229,255,0.08);border:1px solid var(--card-border);border-inline-start:4px solid var(--accent);border-radius:14px;padding:16px 18px;margin-bottom:28px;}
   .case p{font-size:0.95rem;color:var(--text);}
   .offer-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(251,191,36,0.12);border:1px solid #fbbf24;color:#fde68a;border-radius:999px;padding:6px 16px;font-size:0.88rem;font-weight:700;margin-bottom:16px;}
   .contact-info ul{list-style:none;}
@@ -313,7 +316,7 @@
   .toc-wrap{position:relative;max-width:720px;margin:0 auto;}
   .toc{list-style:none;display:flex;flex-direction:column;gap:10px;}
   .toc li{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:14px 18px;font-weight:700;}
-  .t-num{font-family:var(--code-font);font-weight:800;color:#04202f;background:var(--accent);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.85rem;}
+  .t-num{font-family:var(--code-font);font-weight:800;color:#02141A;background:var(--accent);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.85rem;}
   .toc-fade{display:none;}
   body.locked .toc li:nth-child(n+4){filter:blur(3px);opacity:.55;user-select:none;}
   body.locked .toc-fade{display:block;position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,var(--bg) 92%);pointer-events:none;}
@@ -347,6 +350,7 @@
   .floating-avatar.show{opacity:1;transform:translateY(0) scale(1);}
   @media (max-width:768px){.floating-avatar{top:64px;left:10px;width:64px;}}
 </style>
+<link rel="stylesheet" href="../../assets/neon.css">
 </head>
 <body>
 
@@ -783,5 +787,6 @@
   })();
 </script>
 
+<script src="../../assets/neon.js" defer></script>
 </body>
 </html>

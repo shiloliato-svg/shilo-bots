@@ -19,17 +19,20 @@
 <meta name="twitter:description" content="מערכת CRM שנבנית בדיוק סביב איך שהעסק שלכם עובד.">
 <meta name="twitter:image" content="https://shiloliatoai.com/og-image.png">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#071c30;
-    --bg2:#0a2540;
-    --card:#0f2f4d;
-    --card-border:#1d4569;
-    --text:#eaf4fb;
-    --text-dim:#9dc0dc;
-    --accent:#38bdf8;
-    --accent-dark:#0ea5e9;
-    --accent-glow: rgba(56,189,248,0.35);
+    --bg:#05060F;
+    --bg2:#080B18;
+    --card:#0C1122;
+    --card-border:#16304A;
+    --text:#EAF6FF;
+    --text-dim:#8FA3BF;
+    --accent:#00E5FF;
+    --accent-dark:#00B8D4;
+    --accent-glow: rgba(0,229,255,0.35);
     --wa-green:#25D366;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
@@ -46,7 +49,7 @@
 
   header{
     position:sticky;top:0;z-index:50;
-    background:rgba(7,28,48,0.85);backdrop-filter:blur(10px);
+    background:rgba(5,6,15,0.85);backdrop-filter:blur(10px);
     border-bottom:1px solid var(--card-border);
   }
   header .container{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
@@ -116,7 +119,7 @@
   .card:hover{transform:translateY(-4px);border-color:var(--accent);}
   .card .icon{
     margin-bottom:14px;width:46px;height:46px;border-radius:12px;
-    background:rgba(56,189,248,0.15);
+    background:rgba(0,229,255,0.15);
     display:flex;align-items:center;justify-content:center;color:var(--accent);
   }
   .card .icon svg{width:22px;height:22px;}
@@ -234,11 +237,11 @@
   }
   .shape-2{
     top:1000px;left:2%;right:auto;width:340px;height:340px;
-    background:radial-gradient(circle, rgba(56,189,248,0.28) 0%, transparent 70%);
+    background:radial-gradient(circle, rgba(0,229,255,0.28) 0%, transparent 70%);
   }
   .shape-3{
     top:2000px;right:0;left:auto;width:500px;height:500px;
-    background:radial-gradient(circle, rgba(14,165,233,0.22) 0%, transparent 70%);
+    background:radial-gradient(circle, rgba(0,184,212,0.22) 0%, transparent 70%);
   }
   .shape-4{
     top:2900px;left:8%;right:auto;width:300px;height:300px;
@@ -265,6 +268,7 @@
     .parallax-shape{transform:none !important;}
   }
 </style>
+<link rel="stylesheet" href="../assets/neon.css">
 </head>
 <body>
 
@@ -525,5 +529,6 @@
   }, { threshold: 0, rootMargin: '-40% 0px -40% 0px' }).observe(aboutEl);
 </script>
 
+<script src="../assets/neon.js" defer></script>
 </body>
 </html>

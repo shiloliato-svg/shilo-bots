@@ -1,0 +1,72 @@
+/* ==========================================================
+   Shilo Liato — shared neon theme (same look as the homepage)
+   Loaded after each page's own <style>, so it wins.
+   ========================================================== */
+:root{
+  --bg:#05060F; --bg2:#080B18; --card:#0C1122; --card-border:rgba(0,229,255,.16);
+  --text:#EAF6FF; --text-dim:#8FA3BF; --dim:#8FA3BF; --line:rgba(0,229,255,.16);
+  --accent:#00E5FF; --accent-dark:#00B8D4; --accent-glow:rgba(0,229,255,.35);
+  --nx-ink:#02141A; --nx-violet:#6C5CFF; --nx-surface2:#111830;
+  --nx-display:'Secular One','Rubik',system-ui,sans-serif;
+  --nx-body:'Rubik',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --nx-ease:cubic-bezier(.22,1,.36,1);
+}
+body{font-family:var(--nx-body) !important;background:var(--bg) !important;-webkit-font-smoothing:antialiased;}
+::selection{background:var(--accent);color:var(--nx-ink);}
+h1,h2,.section-title,.hero h1{font-family:var(--nx-display);font-weight:400;letter-spacing:.2px;line-height:1.25;}
+h3{font-weight:700;}
+
+/* background grid + glows (elements added by neon.js) */
+.nx-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(rgba(0,229,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.05) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 80%);
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 80%);}
+.nx-glow{position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.55;}
+.nx-glow.g1{width:520px;height:520px;background:rgba(0,229,255,.2);top:-160px;right:-120px;}
+.nx-glow.g2{width:460px;height:460px;background:rgba(108,92,255,.16);top:45%;left:-180px;}
+.nx-progress{position:fixed;top:0;right:0;left:0;height:3px;z-index:999;transform-origin:right;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--nx-violet),var(--accent));box-shadow:0 0 12px var(--accent-glow);}
+section,.hero{background-color:transparent !important;}
+section[style*="--bg2"]{background:linear-gradient(180deg,transparent,rgba(12,17,34,.55) 20%,rgba(12,17,34,.55) 80%,transparent) !important;}
+
+/* header: glass bar that tightens on scroll */
+header{background:transparent !important;border-bottom:1px solid transparent !important;transition:background .4s,border-color .4s,box-shadow .4s,transform .45s var(--nx-ease);}
+header.nx-scrolled{background:rgba(8,11,24,.72) !important;backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom-color:var(--line) !important;box-shadow:0 10px 40px rgba(0,0,0,.45);}
+header.nx-hide{transform:translateY(-110%);}
+.logo{font-family:var(--nx-display);font-weight:400 !important;letter-spacing:.2px;}
+.logo-badge{background:linear-gradient(135deg,var(--accent),#7CF4FF) !important;color:var(--nx-ink) !important;box-shadow:0 0 18px var(--accent-glow);}
+nav a{transition:color .2s;}
+nav a:hover{color:var(--accent) !important;}
+
+/* buttons */
+.cta-btn,.btn-primary,.bk-submit,button[type=submit]{background:var(--accent) !important;color:var(--nx-ink) !important;
+  box-shadow:0 8px 28px rgba(0,229,255,.28) !important;position:relative;overflow:hidden;}
+.cta-btn:hover,.btn-primary:hover,.bk-submit:hover,button[type=submit]:hover{box-shadow:0 0 0 6px rgba(0,229,255,.12),0 12px 36px rgba(0,229,255,.4) !important;}
+.cta-btn::after,.btn-primary::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(120%);transition:transform .7s var(--nx-ease);}
+.cta-btn:hover::after,.btn-primary:hover::after{transform:translateX(-120%);}
+.btn-secondary{border-color:rgba(0,229,255,.38) !important;background:rgba(0,229,255,.03);}
+.copy-btn{color:var(--nx-ink) !important;}
+
+/* cards & panels */
+.card,.fact-card,.window,.about-mini,.credit,.booker,.price-card,.faq details,details,.step,.feature,.panel,.box,.tile{
+  background:linear-gradient(180deg,var(--card),var(--bg2)) !important;border-color:var(--line) !important;}
+.card,.fact-card,.window,.about-mini,.price-card,.step,.feature,.tile{transition:border-color .3s,transform .4s var(--nx-ease),box-shadow .4s;}
+.card:hover,.fact-card:hover,.price-card:hover,.step:hover,.feature:hover,.tile:hover{border-color:rgba(0,229,255,.38) !important;transform:translateY(-4px);box-shadow:0 18px 50px rgba(0,0,0,.35),0 0 30px rgba(0,229,255,.06);}
+.titlebar{background:rgba(5,6,15,.6) !important;}
+.eyebrow{border-color:rgba(0,229,255,.38) !important;background:rgba(0,229,255,.06) !important;color:var(--accent) !important;}
+.eyebrow-dot{box-shadow:0 0 0 0 rgba(0,229,255,.6);animation:nxPulse 2s infinite;}
+@keyframes nxPulse{0%{box-shadow:0 0 0 0 rgba(0,229,255,.6);}70%{box-shadow:0 0 0 10px rgba(0,229,255,0);}100%{box-shadow:0 0 0 0 rgba(0,229,255,0);}}
+.hero::before{background:radial-gradient(circle,rgba(0,229,255,.22) 0%,transparent 70%) !important;}
+input,select,textarea{background:rgba(5,6,15,.6) !important;border-color:var(--line) !important;color:var(--text) !important;font-family:inherit;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent) !important;box-shadow:0 0 0 3px rgba(0,229,255,.15);}
+code,pre{font-family:Consolas,"Courier New",monospace;}
+footer{background:transparent !important;border-top:1px solid var(--line) !important;}
+
+/* scroll reveal (classes added by neon.js) */
+.nx-r{opacity:0;transform:translateY(34px);transition:opacity .9s var(--nx-ease),transform .9s var(--nx-ease),filter .9s var(--nx-ease);}
+.nx-r.nx-blur{filter:blur(10px);}
+.nx-r.nx-in{opacity:1;transform:none;filter:none;}
+@media (prefers-reduced-motion:reduce){.nx-r{opacity:1;transform:none;filter:none;transition:none;}.eyebrow-dot{animation:none;}}

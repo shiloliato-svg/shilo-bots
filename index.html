@@ -189,7 +189,17 @@
   @keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
 
   /* phone mockup */
-  .phone-wrap{position:relative;display:flex;justify-content:center;perspective:1200px;opacity:0;animation:fadeUp 1s .35s var(--ease) forwards;}
+  .phone-tabs{position:relative;z-index:4;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(8,11,24,.75);border:1px solid var(--line-strong);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.4);}
+  .ptab{position:relative;overflow:hidden;display:flex;align-items:center;gap:6px;font:inherit;font-size:.82rem;font-weight:600;color:var(--dim);background:transparent;border:0;border-radius:999px;padding:8px 13px;cursor:pointer;transition:color .25s, background .25s;}
+  .ptab:hover{color:var(--text);background:rgba(0,229,255,.06);}
+  .ptab.on{color:var(--accent-ink);background:var(--accent);box-shadow:0 0 18px rgba(0,229,255,.45);}
+  .ptab .pi{font-size:.95rem;line-height:1;}
+  .ptab .pbar{position:absolute;bottom:0;right:0;height:3px;width:0;background:rgba(5,6,15,.55);}
+  .ptab.on.run .pbar{animation:pbar var(--d,5s) linear forwards;}
+  @keyframes pbar{to{width:100%;}}
+  .phone-screen{cursor:grab;touch-action:pan-y;}
+  @media (max-width:420px){.ptab{padding:8px 10px;font-size:.76rem;gap:4px;}}
+  .phone-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;justify-content:center;perspective:1200px;opacity:0;animation:fadeUp 1s .35s var(--ease) forwards;}
   .phone{
     position:relative;width:310px;max-width:100%;border-radius:40px;padding:12px;
     background:linear-gradient(160deg,#1A2240,#0A0E1C);border:1px solid rgba(255,255,255,.08);
@@ -239,7 +249,7 @@
   .crm-list p{flex:1;line-height:1.25;} .crm-list p b{display:block;font-size:.8rem;} .crm-list p small{font-size:.66rem;color:var(--dim);}
   .crm-list .st{font-style:normal;font-size:.64rem;font-weight:700;padding:3px 8px;border-radius:999px;}
   .st.g{background:rgba(37,211,102,.15);color:#5BE38E;} .st.y{background:rgba(251,191,36,.15);color:#FBBF24;} .st.c{background:rgba(0,229,255,.15);color:var(--accent);}
-  .scr[data-scr=video]{background:#05060F;padding:14px;gap:10px;}
+  .scr[data-scr=video],.scr[data-scr=kitchen]{background:#05060F;padding:14px;gap:10px;}
   .vid{position:relative;flex:1;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#123049,#05060F 75%);}
   .vid img{position:absolute;bottom:0;right:50%;transform:translateX(50%);height:88%;width:auto;max-width:none;filter:drop-shadow(0 0 30px rgba(0,229,255,.25));}
   .vid .rec{position:absolute;top:12px;right:12px;font-size:.65rem;font-weight:700;letter-spacing:1px;display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:6px;}
@@ -633,7 +643,7 @@
             </div>
             <div class="vid-tools"><span>✂️ חיתוך שקטים</span><span>💬 כתוביות</span><span>✨ אנימציות</span></div>
           </div>
-          <div class="scr" data-scr="video">
+          <div class="scr" data-scr="kitchen">
             <div class="vid" style="--d:15s">
               <video muted playsinline loop preload="none" poster="showcase/hero-kitchen.jpg" src="showcase/hero-kitchen.mp4"></video>
               <div class="vid-tag">✨ נוצר ב-Higgsfield</div>
@@ -641,8 +651,13 @@
             </div>
             <div class="vid-tools"><span>🏠 לפני ואחרי</span><span>🎥 תנועת מצלמה</span></div>
           </div>
-          <div class="scr-dots"><i class="on"></i><i></i><i></i><i></i></div>
         </div>
+      </div>
+      <div class="phone-tabs" id="phone-tabs" role="tablist" aria-label="מה רואים בטלפון">
+        <button type="button" class="ptab on" role="tab"><span class="pi">💬</span>בוט<i class="pbar"></i></button>
+        <button type="button" class="ptab" role="tab"><span class="pi">📊</span>CRM<i class="pbar"></i></button>
+        <button type="button" class="ptab" role="tab"><span class="pi">🎬</span>עריכה<i class="pbar"></i></button>
+        <button type="button" class="ptab" role="tab"><span class="pi">✨</span>Higgsfield<i class="pbar"></i></button>
       </div>
       <div class="float-chip chip-a"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span> חוסך <b>שעות</b> בשבוע</div>
       <div class="float-chip chip-b"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg></span> הכל <b>אוטומטי</b></div>
@@ -1074,38 +1089,72 @@
     setTimeout(tick, 2600);
   })();
 
-  /* ===== hero: chat plays out ===== */
+  /* ===== hero phone: screens + controls =====
+     PHONE_SCREENS: order = order of the screens in the HTML. "sec" = how long each one stays (seconds). */
+  const PHONE_SCREENS = [
+    { name: 'בוט',        sec: 5.5 },
+    { name: 'CRM',        sec: 4 },
+    { name: 'עריכה',      sec: 8,  speed: 1.5 },
+    { name: 'Higgsfield', sec: 9,  speed: 1.6 }
+  ];
   (function(){
     const msgs = document.querySelectorAll('#wa-body .msg');
     const typing = document.getElementById('typing');
     const status = document.getElementById('wa-status');
     const body = document.getElementById('wa-body');
-    if (reduceMotion) { msgs.forEach(m => m.classList.add('show')); return; }
-    function play(){
+    const scrs = document.querySelectorAll('.phone-screen .scr');
+    const tabs = document.querySelectorAll('#phone-tabs .ptab');
+    let cur = 0, timer = null, chatTimers = [];
+
+    function playChat(){
+      chatTimers.forEach(clearTimeout); chatTimers = [];
+      typing.classList.remove('show'); status.textContent = 'מחובר';
+      if (reduceMotion) { msgs.forEach(m => m.classList.add('show')); return; }
       msgs.forEach(m => m.classList.remove('show'));
-      let t = 700;
-      msgs.forEach((m, i) => {
+      let t = 300;
+      msgs.forEach(m => {
         const fromBot = m.classList.contains('out');
         if (fromBot) {
-          setTimeout(() => { body.insertBefore(typing, m); typing.classList.add('show'); status.textContent = 'מקליד/ה…'; }, t);
-          t += 1300;
+          chatTimers.push(setTimeout(() => { body.insertBefore(typing, m); typing.classList.add('show'); status.textContent = 'מקליד/ה…'; }, t));
+          t += 650;
         }
-        setTimeout(() => { typing.classList.remove('show'); status.textContent = 'מחובר'; m.classList.add('show'); }, t);
-        t += fromBot ? 1100 : 1400;
+        chatTimers.push(setTimeout(() => { typing.classList.remove('show'); status.textContent = 'מחובר'; m.classList.add('show'); }, t));
+        t += fromBot ? 600 : 750;
       });
-      setTimeout(() => showScreen(1), t + 2200);
-      setTimeout(() => showScreen(2), t + 7200);
-      setTimeout(() => showScreen(3), t + 19700);
-      setTimeout(() => { showScreen(0); setTimeout(play, 400); }, t + 34700);
     }
-    const scrs = document.querySelectorAll('.scr'), dots = document.querySelectorAll('.scr-dots i');
-    function showScreen(n){
-      scrs.forEach((sc, i) => { sc.classList.toggle('out', sc.classList.contains('on') && i !== n); sc.classList.toggle('on', i === n); });
-      dots.forEach((d, i) => d.classList.toggle('on', i === n));
-      scrs.forEach((sc, i) => { const v = sc.querySelector('video'); if (!v) return; if (i === n) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); });
+
+    function show(n, auto){
+      n = (n + scrs.length) % scrs.length;
+      const prev = cur; cur = n;
+      scrs.forEach((sc, i) => { sc.classList.toggle('out', i === prev && i !== n); sc.classList.toggle('on', i === n); });
       setTimeout(() => scrs.forEach(sc => sc.classList.remove('out')), 650);
+      const cfg = PHONE_SCREENS[n] || { sec: 6 };
+      tabs.forEach((tb, i) => {
+        tb.classList.toggle('on', i === n); tb.setAttribute('aria-selected', i === n);
+        tb.classList.remove('run'); tb.style.setProperty('--d', (PHONE_SCREENS[i] || cfg).sec + 's');
+      });
+      void tabs[n].offsetWidth; if (!reduceMotion) tabs[n].classList.add('run');
+      scrs.forEach((sc, i) => {
+        const v = sc.querySelector('video'); if (!v) return;
+        if (i === n) { v.currentTime = 0; v.playbackRate = cfg.speed || 1; v.play().catch(() => {}); } else v.pause();
+        const tl = sc.querySelector('.vid'); if (tl) tl.style.setProperty('--d', cfg.sec + 's');
+      });
+      if (scrs[n].dataset.scr === 'chat') playChat();
+      clearTimeout(timer);
+      if (!reduceMotion) timer = setTimeout(() => show(cur + 1, true), cfg.sec * 1000);
     }
-    play();
+
+    tabs.forEach((tb, i) => tb.addEventListener('click', () => show(i)));
+    // swipe / tap on the phone itself
+    const screen = document.querySelector('.phone-screen');
+    let x0 = null;
+    screen.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    screen.addEventListener('pointerup', e => {
+      if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));   // swipe
+      else show(cur + 1);                                       // tap = next
+    });
+    show(0);
   })();
 
   /* ===== hero: phone tilts with the mouse; cards light up under the cursor ===== */

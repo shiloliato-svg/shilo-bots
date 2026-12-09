@@ -21,18 +21,21 @@
 <meta property="og:image" content="https://shiloliatoai.com/og-image.png">
 <meta property="og:url" content="https://shiloliatoai.com/lessons/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
 <style>
 
   :root{
-    --bg:#071c30;
-    --bg2:#0a2540;
-    --card:#0f2f4d;
-    --card-border:#1d4569;
-    --text:#eaf4fb;
-    --text-dim:#9dc0dc;
-    --accent:#38bdf8;
-    --accent-dark:#0ea5e9;
-    --accent-glow: rgba(56,189,248,0.35);
+    --bg:#05060F;
+    --bg2:#080B18;
+    --card:#0C1122;
+    --card-border:#16304A;
+    --text:#EAF6FF;
+    --text-dim:#8FA3BF;
+    --accent:#00E5FF;
+    --accent-dark:#00B8D4;
+    --accent-glow: rgba(0,229,255,0.35);
     --wa-green:#25D366;
     --good:#4ade80;
     --code-font: Consolas, "Courier New", monospace;
@@ -51,7 +54,7 @@
 
   header{
     position:sticky;top:0;z-index:50;
-    background:rgba(7,28,48,0.85);backdrop-filter:blur(10px);
+    background:rgba(5,6,15,0.85);backdrop-filter:blur(10px);
     border-bottom:1px solid var(--card-border);
   }
   header .container{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
@@ -207,6 +210,7 @@
     section{padding:48px 0;}
     }
 </style>
+<link rel="stylesheet" href="../assets/neon.css">
 </head>
 <body>
 
@@ -495,5 +499,6 @@
     else if (a.getAttribute('href') === '#book') gtag('event', 'lesson_book_click', {page: 'lessons'});
   });
 </script>
+<script src="../assets/neon.js" defer></script>
 </body>
 </html>
