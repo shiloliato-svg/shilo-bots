@@ -149,8 +149,14 @@
   .bk-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
   .bk-fields label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.92rem;}
   .bk-fields small{color:var(--text-dim);font-weight:500;}
+  .bk-fields select{background:var(--bg2);border:1px solid var(--card-border);border-radius:12px;padding:11px 14px;color:var(--text);font:inherit;font-weight:400;}
+  .bk-prep{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.45);border-radius:14px;padding:14px 18px;}
+  .bk-prep b{display:block;margin-bottom:6px;}
+  .bk-prep ul,.bk-done ul{margin:0;padding-inline-start:20px;color:var(--text);}
+  .bk-prep li,.bk-done li{margin:3px 0;}
+  .bk-done ul{display:inline-block;text-align:right;margin-top:6px;}
   .bk-fields input,.bk-fields textarea{background:var(--bg2);border:1px solid var(--card-border);border-radius:12px;padding:11px 14px;color:var(--text);font:inherit;font-weight:400;}
-  .bk-fields input:focus,.bk-fields textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);}
+  .bk-fields select:focus,.bk-fields input:focus,.bk-fields textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);}
   .bk-fields input[dir=ltr]{text-align:right;}
   .bk-wide{grid-column:1/-1;}
   .bk-hp{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none;}
@@ -305,7 +311,18 @@
           <label>שם מלא<input name="name" autocomplete="name" required></label>
           <label>טלפון (וואטסאפ)<input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></label>
           <label>מייל <small>(לא חובה, לזימון ביומן)</small><input name="email" type="email" autocomplete="email" dir="ltr"></label>
-          <label class="bk-wide">מה תרצו ללמוד? <small>(לא חובה)</small><textarea name="notes" rows="2" maxlength="400"></textarea></label>
+          <label>תחום העיסוק שלכם<input name="business" maxlength="120" placeholder="למשל: קוסמטיקאית, נדל״ן, חנות בגדים" required></label>
+          <label class="bk-wide">נושא השיעור<select name="subject" required>
+            <option value="">בחרו נושא…</option>
+            <option value="setup">התקנה והגדרה מאפס</option>
+            <option value="video">עריכת סרטונים עם קלוד</option>
+            <option value="website">בניית אתר או דף נחיתה</option>
+            <option value="automation">אוטומציות ובוטים לעסק</option>
+            <option value="skills">סקילים ופרומפטים</option>
+            <option value="other">פרויקט אחר</option>
+          </select></label>
+          <div class="bk-prep bk-wide" id="bk-prep" hidden></div>
+          <label class="bk-wide">משהו שחשוב שאדע לפני השיעור? <small>(לא חובה)</small><textarea name="notes" rows="2" maxlength="400"></textarea></label>
           <input name="website" class="bk-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         </div>
         <div class="bk-error" id="bk-error" role="alert"></div>
@@ -322,7 +339,7 @@
   <div class="container faq" style="max-width:780px;">
     <h2 class="section-title">שאלות נפוצות</h2>
     <details><summary>אני בכלל לא טכני/ת. זה מתאים לי?</summary><p>בדיוק בשביל זה זה אחד על אחד. מתחילים מהשלב שבו אתם נמצאים, גם אם עוד לא הורדתם את קלוד.</p></details>
-    <details><summary>מה צריך להכין לפני השיעור?</summary><p>מחשב (מק או ווינדוס) וחיבור לאינטרנט. אם יש לכם סרטון או פרויקט לעבוד עליו, תביאו אותו.</p></details>
+    <details><summary>מה צריך להכין לפני השיעור?</summary><p>בכל שיעור: חיבור טוב לאינטרנט, מחשב תקין שרץ חלק, ומצלמה ומיקרופון פעילים. כשקובעים בוחרים נושא, ומיד רואים מה להכין בשבילו. למשל, לשיעור עריכת סרטונים מביאים סרטון עסקי אמיתי של חצי דקה לפחות. הרשימה נשלחת אליכם גם בוואטסאפ.</p></details>
     <details><summary>צריך מנוי בתשלום לקלוד?</summary><p>לרוב הדברים שאנחנו עושים בשיעור צריך מנוי Claude Pro. אם עוד אין לכם, נסדר את זה ביחד בתחילת השיעור.</p></details>
     <details><summary>איך משלמים?</summary><p>בסוף המפגש, בביט, פייבוקס או העברה בנקאית. ₪250 + מע״מ לכל שעה, ותקבלו חשבונית.</p></details>
     <details><summary>אפשר לבטל או להזיז?</summary><p>כן, פשוט כתבו לי בוואטסאפ לפחות 24 שעות לפני השיעור.</p></details>
@@ -415,14 +432,36 @@
       $('bk-form').scrollIntoView({behavior: 'smooth', block: 'nearest'});
     });
 
+    var COMMON_PREP = ['חיבור טוב ויציב לאינטרנט', 'מחשב תקין שרץ חלק (מק או ווינדוס)', 'מצלמה ומיקרופון פעילים'];
+    var PREP = {
+      setup: ['חשבון Claude (מומלץ מנוי Pro)', 'הרשאת מנהל במחשב, כדי שנוכל להתקין תוכנות'],
+      video: ['סרטון עסקי אמיתי של חצי דקה לפחות, שצילמתם בעצמכם (רצוי אנכי, עם סאונד ברור)', 'הסרטון שמור על המחשב לפני השיעור', 'חשבון Claude עם מנוי Pro'],
+      website: ['לוגו, טקסטים ותמונות של העסק', 'דוגמה לאתר אחד או שניים שאתם אוהבים', 'חשבון Claude עם מנוי Pro'],
+      automation: ['תיאור קצר של משימה שחוזרת על עצמה בעסק ושתרצו לחסוך', "גישה לחשבונות שנחבר (מייל, גוגל, וואטסאפ וכו')"],
+      skills: ['2-3 דוגמאות למשימות שאתם עושים עם קלוד שוב ושוב', 'חשבון Claude (מומלץ מנוי Pro)'],
+      other: ['תיאור קצר של הפרויקט או הבעיה, וכל קובץ רלוונטי']
+    };
+    var esc = function(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+    var prepHtml = function(items){ return '<ul>' + items.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+    document.querySelector('#bk-form select[name=subject]').addEventListener('change', function(){
+      var box = $('bk-prep');
+      $('bk-error').textContent = '';
+      if (!this.value) { box.hidden = true; return; }
+      box.innerHTML = '<b>מה להכין לשיעור:</b>' + prepHtml(COMMON_PREP.concat(PREP[this.value]));
+      box.hidden = false;
+    });
+
     $('bk-form').addEventListener('submit', function(e){
       e.preventDefault();
       var f = e.target, err = $('bk-error'), btn = $('bk-submit');
       if (!f.name.value.trim()) return err.textContent = 'נא למלא שם';
       if (f.phone.value.replace(/\D/g,'').length < 9) return err.textContent = 'נא למלא מספר טלפון תקין';
+      if (!f.business.value.trim()) return err.textContent = 'נא לכתוב את תחום העיסוק שלכם';
+      if (!f.subject.value) return err.textContent = 'נא לבחור את נושא השיעור';
       err.textContent = ''; btn.disabled = true; btn.textContent = 'קובע את השיעור…';
       fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({
         name: f.name.value, phone: f.phone.value, email: f.email.value, notes: f.notes.value, website: f.website.value,
+        business: f.business.value, subject: f.subject.value,
         day: state.day, time: state.time, hours: state.hours
       })}).then(function(r){ return r.json().then(function(d){ return {ok: r.ok, status: r.status, d: d}; }); }).then(function(res){
         if (!res.ok) {
@@ -436,7 +475,7 @@
         var done = $('bk-done'); done.hidden = false;
         done.innerHTML = '<div class="ok">✓</div><h3>השיעור נקבע!</h3><p>' + res.d.day + ' בשעה ' + res.d.time + ' (' + HOURS[state.hours] + ')</p>' +
           '<p>' + (res.d.messageSent ? 'שלחתי לכם עכשיו בוואטסאפ את הקישור לזום, ותגיע תזכורת חצי שעה לפני.' : 'הקישור לזום: <a style="color:var(--accent)" href="' + res.d.joinUrl + '" target="_blank" rel="noopener">' + res.d.joinUrl + '</a>') + '</p>' +
-          '<p>להכין: מחשב עם זום, ואם יש, מנוי Claude Pro וסרטון או פרויקט לעבוד עליו.</p>';
+          '<p><b style="color:var(--text)">מה להכין לשיעור:</b><br>' + prepHtml(res.d.prep || COMMON_PREP) + '</p>';
         done.scrollIntoView({behavior: 'smooth', block: 'center'});
       }).catch(function(){
         err.textContent = 'אין חיבור כרגע. נסו שוב בעוד רגע.';
