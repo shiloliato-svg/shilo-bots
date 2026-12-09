@@ -267,6 +267,36 @@
     .reveal{opacity:1 !important;transform:none !important;transition:none !important;}
     .parallax-shape{transform:none !important;}
   }
+
+  /* ---- examples ---- */
+  .ex-phones{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start;}
+  .ex-item{text-align:center;}
+  .ex-phone{position:relative;margin:0 auto 18px;max-width:270px;padding:10px;border-radius:36px;background:linear-gradient(160deg,#1b2340,#0a0e1c);
+    border:1px solid rgba(0,229,255,.25);box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 40px rgba(0,229,255,.08);transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s;}
+  .ex-phone:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 50px rgba(0,229,255,.18);}
+  .ex-phone .scrn{border-radius:28px;overflow:hidden;height:480px;background:#f3f3f3;}
+  .ex-phone img{width:100%;display:block;transition:transform 6s ease-in-out;}
+  .ex-phone:hover img{transform:translateY(calc(-100% + 480px));}
+  .ex-item h3{font-size:1.1rem;margin-bottom:6px;}
+  .ex-item p{color:var(--text-dim);font-size:.92rem;max-width:300px;margin:0 auto;}
+  .ex-note{text-align:center;color:var(--text-dim);font-size:.85rem;margin-top:26px;}
+  .ex-uses{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px;}
+  .ex-use{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:22px 20px;}
+  .ex-use .em{font-size:1.6rem;display:block;margin-bottom:10px;}
+  .ex-use h4{font-size:1rem;margin-bottom:8px;}
+  .ex-use ul{list-style:none;color:var(--text-dim);font-size:.88rem;display:flex;flex-direction:column;gap:5px;}
+  .ex-use li::before{content:"✓ ";color:var(--accent);font-weight:700;}
+  @media (max-width:900px){.ex-phones{grid-template-columns:1fr;gap:44px;}.ex-uses{grid-template-columns:1fr 1fr;}}
+  @media (max-width:520px){.ex-uses{grid-template-columns:1fr;}}
+
+  .learn-crm{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;margin-top:56px;padding:34px 38px;border-radius:24px;
+    background:radial-gradient(circle at 90% 0%,rgba(0,229,255,.16),transparent 55%),linear-gradient(135deg,#0C1122,#080B18);border:1px solid rgba(0,229,255,.38);box-shadow:0 0 40px rgba(0,229,255,.08);}
+  .learn-crm .tag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--accent);margin-bottom:8px;}
+  .learn-crm h3{font-family:'Secular One','Rubik',sans-serif;font-weight:400;font-size:1.6rem;margin-bottom:8px;}
+  .learn-crm p{color:var(--text-dim);max-width:620px;}
+  .learn-crm .cta-btn{white-space:nowrap;}
+  @media (max-width:760px){.learn-crm{grid-template-columns:1fr;text-align:center;padding:28px 22px;}.learn-crm p{margin:0 auto;}}
+  @media (max-width:700px){.floating-avatar{display:none !important;}}
 </style>
 <link rel="stylesheet" href="../assets/neon.css">
 </head>
@@ -285,6 +315,7 @@
     <nav>
       <a href="#video">הדמו</a>
       <a href="#features">יכולות</a>
+      <a href="#examples">דוגמאות</a>
       <a href="#how">איך זה עובד</a>
       <a href="#about">עליי</a>
       <a href="#contact">צור קשר</a>
@@ -346,6 +377,47 @@
         <h3>חיבור לוואטסאפ</h3>
         <p>הודעות, תזכורות ותיאום פגישות ישירות מהוואטסאפ העסקי.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="examples">
+  <div class="container">
+    <h2 class="section-title">דוגמאות מתוך מערכת אמיתית</h2>
+    <p class="section-sub">CRM שבניתי לחברת הצללות "צל סאן" - כך זה נראה בטלפון של הסוכנים. העבירו את העכבר על מסך (או געו בו בטלפון) כדי לגלול בו.</p>
+    <div class="ex-phones">
+      <div class="ex-item">
+        <div class="ex-phone"><div class="scrn"><img src="../showcase/crm-1-leads.jpg" alt="רשימת לידים ב-CRM" loading="lazy"></div></div>
+        <h3>כל הלידים במסך אחד</h3>
+        <p>סטטוס, סוכן מטפל ופולואפ לכל ליד. כפתור אחד לשיחה או לוואטסאפ.</p>
+      </div>
+      <div class="ex-item">
+        <div class="ex-phone"><div class="scrn"><img src="../showcase/crm-2-dash.jpg" alt="דשבורד מנהל ב-CRM" loading="lazy"></div></div>
+        <h3>דשבורד למנהל</h3>
+        <p>לידים חדשים, עסקאות, גבייה ויתרות - מתעדכן בזמן אמת, בלי אקסלים.</p>
+      </div>
+      <div class="ex-item">
+        <div class="ex-phone"><div class="scrn"><img src="../showcase/crm-3-lead.jpg" alt="כרטיס לקוח ב-CRM" loading="lazy"></div></div>
+        <h3>כרטיס לקוח מלא</h3>
+        <p>עדכון אחרי שיחה, פולואפ בלחיצה, סטטוסים וניווט ב-Waze ישר ללקוח.</p>
+      </div>
+    </div>
+    <p class="ex-note">* הנתונים במסכים הם נתוני הדגמה.</p>
+
+    <div class="learn-crm">
+      <div>
+        <span class="tag">🎓 מעדיפים לבנות לבד?</span>
+        <h3>לומדים לבנות CRM בעצמכם, בשיעור אישי</h3>
+        <p>בשיעור 1:1 בזום אני מראה לכם איך לבנות עם קלוד CRM שמותאם לעסק שלכם - ואיך לשנות ולשפר אותו לבד אחר כך. ₪250 + מע״מ לשעה.</p>
+      </div>
+      <a class="cta-btn" href="../lessons/?subject=crm#book">לקביעת שיעור ←</a>
+    </div>
+
+    <div class="ex-uses">
+      <div class="ex-use"><span class="em">🏗️</span><h4>קבלנים ואנשי מקצוע</h4><ul><li>הצעות מחיר ומעקב</li><li>שיבוץ התקנות</li><li>ניווט ללקוח</li></ul></div>
+      <div class="ex-use"><span class="em">🏠</span><h4>נדל״ן</h4><ul><li>קונים ונכסים במקום אחד</li><li>תזכורות לסיורים</li><li>התאמת נכס ללקוח</li></ul></div>
+      <div class="ex-use"><span class="em">💆‍♀️</span><h4>קליניקות וטיפולים</h4><ul><li>תורים ותזכורות בוואטסאפ</li><li>היסטוריית טיפולים</li><li>חידוש סדרות</li></ul></div>
+      <div class="ex-use"><span class="em">🛍️</span><h4>חנויות ומכירות</h4><ul><li>הזמנות ותשלומים</li><li>לקוחות חוזרים</li><li>דוח הכנסות שבועי</li></ul></div>
     </div>
   </div>
 </section>
@@ -530,5 +602,6 @@
 </script>
 
 <script src="../assets/neon.js" defer></script>
+<script src="../assets/sitenav.js"></script>
 </body>
 </html>

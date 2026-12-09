@@ -70,3 +70,7 @@ footer{background:transparent !important;border-top:1px solid var(--line) !impor
 .nx-r.nx-blur{filter:blur(10px);}
 .nx-r.nx-in{opacity:1;transform:none;filter:none;}
 @media (prefers-reduced-motion:reduce){.nx-r{opacity:1;transform:none;filter:none;transition:none;}.eyebrow-dot{animation:none;}}
+
+/* mobile polish */
+.cta-btn,.btn-secondary{display:inline-flex !important;align-items:center;justify-content:center;text-align:center;}
+@media (max-width:700px){.floating-avatar{display:none !important;}}

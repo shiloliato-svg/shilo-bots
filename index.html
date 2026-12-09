@@ -541,6 +541,36 @@
     [data-reveal]{opacity:1;transform:none;filter:none;clip-path:none;}
     .hero h1 .line > span{transform:none;}
   }
+  @media (max-width:380px){
+    header .bar{padding-left:12px;padding-right:12px;gap:8px;}
+    .logo{font-size:1.05rem;gap:7px;} .logo-badge{width:32px;height:32px;}
+    .header-actions{gap:5px;} .header-actions .btn-primary{padding:8px 11px;font-size:.78rem;}
+    .sn-btn{width:36px !important;height:36px !important;}
+    .ptab{padding:8px 9px;} .ptab .pi{display:none;}
+    .float-chip{transform:scale(.88);}
+  }
+
+  /* ---- less "template", shorter on phones ---- */
+  .kicker{letter-spacing:0;text-transform:none;font-weight:500;font-size:.9rem;}
+  .num-bg{display:none !important;}
+  .read-more{display:none;}
+  @media (max-width:700px){
+    section{padding-top:64px !important;padding-bottom:64px !important;}
+    .section-head{margin-bottom:28px !important;}
+    #usecases,#lessons-promo,.scroll-hint{display:none !important;}
+    .bento,.projects{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -24px;padding:4px 24px 18px;scrollbar-width:none;}
+    .bento::-webkit-scrollbar,.projects::-webkit-scrollbar{display:none;}
+    .bento > *,.projects > *{flex:0 0 84%;scroll-snap-align:center;}
+    .proj{grid-template-columns:1fr !important;}
+    .proj .shot{height:200px !important;}
+    .swipe-hint{display:block;text-align:center;color:var(--dim);font-size:.82rem;margin-top:4px;}
+    .about-text p.more{display:none;}
+    .about-text.open p.more{display:block;}
+    .about-text.open .read-more{display:none;}
+    .read-more{display:inline-flex;font:inherit;font-weight:700;color:var(--accent);background:none;border:1px solid var(--line-strong);border-radius:999px;padding:10px 20px;cursor:pointer;margin-top:4px;}
+    .about-photo .frame{max-width:240px;margin:0 auto;}
+  }
+  .swipe-hint{display:none;}
 </style>
 </head>
 <body>
@@ -593,7 +623,7 @@
         <span class="line"><span>בשביל העסק שלכם</span></span>
         <span class="line sm"><span><span class="rotator" id="rotator">בוטים לוואטסאפ</span><span class="rotator"><i class="caret"></i></span></span></span>
       </h1>
-      <p class="lead">בוטים שעונים ללקוחות, אוטומציות שחוסכות שעות, מערכות CRM, תוכן ב-AI ושיעורים אישיים. אני לא מוכר כלי אחד - אני בונה לעסק שלכם את מה שבאמת יעבוד בשבילו.</p>
+      <p class="lead">בוטים שעונים ללקוחות, אוטומציות שחוסכות שעות, מערכות CRM, תוכן ב-AI ושיעורים אישיים. מתחילים משיחה קצרה על העסק, ואני בונה רק את מה שבאמת יעזור לכם.</p>
       <div class="hero-ctas">
         <a href="#contact" class="btn btn-primary">שיחת אפיון חינם <span class="arrow">←</span></a>
         <a href="lessons/" class="btn btn-ghost btn-learn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg> רוצים ללמוד לעשות לבד?</a>
@@ -670,8 +700,8 @@
   <div class="container">
     <div class="section-head">
       <span class="kicker" data-reveal="up">לקוחות ממליצים</span>
-      <h2 class="section-title" data-reveal="blur">עסקים אמיתיים. תוצאות אמיתיות.</h2>
-      <p class="section-sub" data-reveal="up">מה שעסקים אמרו לי אחרי שהבוט נכנס לעבודה.</p>
+      <h2 class="section-title" data-reveal="blur">מה לקוחות אומרים</h2>
+      <p class="section-sub" data-reveal="up">כמה הודעות שקיבלתי אחרי שהבוט התחיל לעבוד אצלם.</p>
     </div>
   </div>
   <div class="testimonials-track-wrap">
@@ -724,16 +754,17 @@
   <div class="container">
     <div class="section-head">
       <span class="kicker" data-reveal="up">השירותים שלי</span>
-      <h2 class="section-title" data-reveal="blur">כל מה שהעסק שלכם צריך מ-AI, במקום אחד</h2>
-      <p class="section-sub" data-reveal="up">לא כלי אחד ולא תבנית גנרית. מאפיינים ביחד מה יחסוך לכם הכי הרבה, ובונים את זה עד הסוף.</p>
+      <h2 class="section-title" data-reveal="blur">מה אני עושה</h2>
+      <p class="section-sub" data-reveal="up">כל עסק מקבל משהו אחר. בשיחה הראשונה מבינים איפה הולך לכם הכי הרבה זמן, ומשם מתחילים.</p>
     </div>
     <div class="bento">
       <div class="card wide svc" data-reveal="up"><span class="num-bg">01</span><span class="flag">השירות המוביל</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div><h3>בוטים חכמים לוואטסאפ</h3><p>עונים ללקוחות 24/7 בעברית טבעית, מסננים לידים, קובעים פגישות ושולחים תזכורות - בטון של העסק שלכם.</p><ul><li>מענה תוך שניות, גם בלילה</li><li>תיאום פגישות ישירות ליומן</li><li>העברה אליכם כשצריך מגע אנושי</li></ul><a class="more" href="#contact">לבוט משלכם ←</a></div>
       <div class="card svc" data-reveal="up"><span class="num-bg">02</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h3>אוטומציות וסוכני AI</h3><p>משימות שחוזרות על עצמן עוברות לאוטומט: הודעות, לידים, דוחות, קבצים וחיבורים בין מערכות.</p><a class="more" href="#contact">מה אפשר לחסוך? ←</a></div>
       <div class="card svc" data-reveal="up"><span class="num-bg">03</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div><h3>מערכות CRM</h3><p>כל הלקוחות, הלידים, הפגישות והתשלומים במקום אחד - מותאם בדיוק לאיך שהעסק שלכם עובד.</p><a class="more" href="crm/index.html">לדוגמה ←</a></div>
       <div class="card svc" data-reveal="up"><span class="num-bg">04</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg></div><h3>סרטונים ותמונות ב-AI</h3><p>תוכן שעוצר את הגלילה: עריכת סרטונים, וידאו AI ב-Higgsfield, תמונות מוצר וקריינות - בלי סטודיו.</p><a class="more" href="#contact">לתוכן משלכם ←</a></div>
-      <div class="card svc" data-reveal="up"><span class="num-bg">05</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div><h3>שיעורים 1:1 - קלוד ו-Higgsfield</h3><p>רוצים לעשות את זה לבד? שיעור אישי בקלוד קוד או ב-Higgsfield, על המחשב שלכם. ₪250 + מע״מ לשעה.</p><a class="more" href="lessons/">לבחירת שעה ←</a></div>
+      <div class="card svc" data-reveal="up"><span class="num-bg">05</span><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div><h3>שיעורים 1:1 - קלוד ו-Higgsfield</h3><p>רוצים לעשות את זה לבד? שיעור אישי על המחשב שלכם: קלוד קוד, בניית CRM או Higgsfield. ₪250 + מע״מ לשעה.</p><a class="more" href="lessons/">לבחירת שעה ←</a></div>
     </div>
+    <p class="swipe-hint">החליקו לצד לעוד ←</p>
   </div>
 </section>
 
@@ -741,8 +772,8 @@
   <div class="container">
     <div class="section-head">
       <span class="kicker" data-reveal="up">פרויקטים</span>
-      <h2 class="section-title" data-reveal="blur">מערכות שבניתי ועובדות כל יום</h2>
-      <p class="section-sub" data-reveal="up">לא הדגמות על הנייר - מערכות אמיתיות שרצות בעסקים, כולל בעסקים שלי.</p>
+      <h2 class="section-title" data-reveal="blur">מערכות שבניתי</h2>
+      <p class="section-sub" data-reveal="up">חלק רצות אצל לקוחות, וחלק בעסקים שלי.</p>
     </div>
     <div class="projects">
       <article class="proj" data-reveal="up">
@@ -766,6 +797,7 @@
         <div class="info"><span class="ptag">העסק שלי · סוכן AI</span><h3>העוזר האישי שלי בוואטסאפ</h3><p>עונה ללידים על המספר שלי, אוסף פרטים, קובע שיחות זום ומעדכן את ה-CRM - בזמן שאני עובד.</p><a class="more" href="https://wa.me/972556613023" target="_blank" rel="noopener">לנסות אותו ←</a></div>
       </article>
     </div>
+    <p class="swipe-hint">החליקו לצד לעוד ←</p>
   </div>
 </section>
 
@@ -773,8 +805,8 @@
   <div class="container">
     <div class="section-head">
       <span class="kicker" data-reveal="up">איך זה עובד</span>
-      <h2 class="section-title" data-reveal="blur">משיחה אחת למערכת שעובדת בשבילכם</h2>
-      <p class="section-sub" data-reveal="up">תהליך פשוט, ברור ובלי כאבי ראש טכניים.</p>
+      <h2 class="section-title" data-reveal="blur">איך עובדים איתי</h2>
+      <p class="section-sub" data-reveal="up">בלי חוזים ארוכים ובלי מונחים טכניים.</p>
     </div>
     <div class="timeline" id="timeline">
       <div class="rail"><i id="rail-fill"></i></div>
@@ -800,7 +832,7 @@
   <div class="container">
     <div class="section-head">
       <span class="kicker" data-reveal="up">וידאו</span>
-      <h2 class="section-title" data-reveal="blur">ראו את הבוט בפעולה</h2>
+      <h2 class="section-title" data-reveal="blur">ככה זה נראה בוואטסאפ</h2>
       <p class="section-sub" data-reveal="up">הקלטת מסך אמיתית מתוך שיחה עם אחד הבוטים שבניתי.</p>
     </div>
     <div class="demo-stage">
@@ -819,7 +851,7 @@
       <div>
         <span class="kicker">חדש · שיעורים 1:1</span>
         <h2>רוצים ללמוד לעשות את זה בעצמכם?</h2>
-        <p>שיעור פרטי בזום על Claude Code, על המחשב שלכם: עריכת סרטונים, בניית אתר, אוטומציות וסקילים. יוצאים מהשיעור עם משהו שעובד.</p>
+        <p>שיעור פרטי בזום על Claude Code, על המחשב שלכם: עריכת סרטונים, וידאו AI ב-Higgsfield, בניית אתר, בניית CRM, אוטומציות וסקילים. יוצאים מהשיעור עם משהו שעובד.</p>
       </div>
       <div class="price">
         <b>₪250</b>
@@ -843,14 +875,15 @@
         <p>המסע שלי לעולם ה-AI והאוטומציה לא התחיל מחברת הייטק, אלא מסיפור אישי.</p>
         <p>אמא שלי, אודליה, הקימה את "<a class="star-link" href="https://star-stories.co.il/" target="_blank" rel="noopener">סיפורי כוכבים</a>" מתוך אהבה אמיתית לאנשים ולרצון להעניק להם מתנה אישית ומשמעותית. היא בנתה עסק שמבוסס על חיבור בין אנשים, אסטרולוגיה ומתנות עם ערך רגשי.</p>
         <p>ב-6 בפברואר 2023 החיים שלי השתנו ברגע אחד, כשאמא שלי נהרגה בתאונת דרכים.</p>
-        <p>באותה תקופה גם התגייסתי לצה"ל. למרות התקופה המורכבת, בחרתי להמשיך לשרת שירות מלא, ובמקביל היה לי ברור שאני לא נותן לחלום שאמא שלי בנתה להיעלם.</p>
-        <p>לקחתי על עצמי את "סיפורי כוכבים" והתחלתי ללמוד כל דבר שיכול לעזור לי לנהל ולפתח את העסק. בהתחלה חיפשתי דרך פשוטה לחסוך זמן ולייעל תהליכים, וכך בניתי את צ'אטבוט ה-AI הראשון שלי עבור העסק.</p>
-        <p>מה שהתחיל כפתרון קטן לעסק אחד, הפך מהר מאוד לתשוקה אמיתית. גיליתי שאפשר להשתמש בבינה מלאכותית כדי לפתור בעיות אמיתיות, לחסוך שעות של עבודה ידנית וליצור חוויית שירות טובה יותר.</p>
-        <p>מאותו רגע כבר לא הסתכלתי אחורה.</p>
-        <p>התחלתי ללמוד לעומק את עולם האוטומציות, סוכני ה-AI והמערכות החכמות. כל פרויקט לימד אותי משהו חדש, וכל מערכת שבניתי פתחה בפניי אפשרויות נוספות. עם הזמן, מה שהתחיל מתוך צורך אישי הפך לעסק שמסייע לעסקים נוספים לעבוד בצורה חכמה, מהירה ויעילה יותר.</p>
-        <p>היום אני מפתח אוטומציות מתקדמות, צ'אטבוטים, סוכני AI וחיבורים בין מערכות, מתוך אותה מטרה שהייתה לי ביום הראשון - להשתמש בטכנולוגיה כדי לפתור בעיות אמיתיות ולייצר ערך.</p>
-        <p>אני מאמין שכל עסק יכול לחסוך זמן, כסף ועבודה ידנית באמצעות AI, כל עוד בונים את הפתרון הנכון עבורו.</p>
-        <p>הסיפור שלי התחיל מספר אחד שאמא שלי יצרה באהבה. היום הוא ממשיך דרך טכנולוגיה, חדשנות והרצון לעזור לעסקים לצמוח - ואני בטוח שזו רק ההתחלה.</p>
+        <p class="more">באותה תקופה גם התגייסתי לצה"ל. למרות התקופה המורכבת, בחרתי להמשיך לשרת שירות מלא, ובמקביל היה לי ברור שאני לא נותן לחלום שאמא שלי בנתה להיעלם.</p>
+        <p class="more">לקחתי על עצמי את "סיפורי כוכבים" והתחלתי ללמוד כל דבר שיכול לעזור לי לנהל ולפתח את העסק. בהתחלה חיפשתי דרך פשוטה לחסוך זמן ולייעל תהליכים, וכך בניתי את צ'אטבוט ה-AI הראשון שלי עבור העסק.</p>
+        <p class="more">מה שהתחיל כפתרון קטן לעסק אחד, הפך מהר מאוד לתשוקה אמיתית. גיליתי שאפשר להשתמש בבינה מלאכותית כדי לפתור בעיות אמיתיות, לחסוך שעות של עבודה ידנית וליצור חוויית שירות טובה יותר.</p>
+        <p class="more">מאותו רגע כבר לא הסתכלתי אחורה.</p>
+        <p class="more">התחלתי ללמוד לעומק את עולם האוטומציות, סוכני ה-AI והמערכות החכמות. כל פרויקט לימד אותי משהו חדש, וכל מערכת שבניתי פתחה בפניי אפשרויות נוספות. עם הזמן, מה שהתחיל מתוך צורך אישי הפך לעסק שמסייע לעסקים נוספים לעבוד בצורה חכמה, מהירה ויעילה יותר.</p>
+        <p class="more">היום אני מפתח אוטומציות מתקדמות, צ'אטבוטים, סוכני AI וחיבורים בין מערכות, מתוך אותה מטרה שהייתה לי ביום הראשון - להשתמש בטכנולוגיה כדי לפתור בעיות אמיתיות ולייצר ערך.</p>
+        <p class="more">אני מאמין שכל עסק יכול לחסוך זמן, כסף ועבודה ידנית באמצעות AI, כל עוד בונים את הפתרון הנכון עבורו.</p>
+        <p class="more">הסיפור שלי התחיל מספר אחד שאמא שלי יצרה באהבה. היום הוא ממשיך דרך טכנולוגיה, חדשנות והרצון לעזור לעסקים לצמוח - ואני בטוח שזו רק ההתחלה.</p>
+              <button type="button" class="read-more" onclick="this.closest('.about-text').classList.add('open')">להמשך הסיפור ↓</button>
       </div>
     </div>
   </div>
@@ -1204,5 +1237,6 @@
     else if (a.getAttribute('href') === 'lessons/') gtag('event', 'lessons_click', { page: 'home' });
   });
 </script>
+<script src="assets/sitenav.js"></script>
 </body>
 </html>
