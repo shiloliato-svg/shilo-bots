@@ -445,15 +445,23 @@
 
 <section id="contact" class="lead-top">
   <div class="container">
-    <h2 class="taste-title">רגע לפני המדריך: האפליקציה הזו נבנתה <em>לחבורה אחת</em>, ואתם יכולים לבנות לעצמכם</h2>
-    <p class="taste-sub">המדריך מחכה לכם ממש כאן למטה, במלואו ובחינם. אם תרצו עזרה בהקמה, השאירו פרטים.</p>
+    <h2 class="taste-title">רגע לפני המדריך: אני בונה <em>מערכות אמיתיות</em> לעסקים, לא רק אפליקציות לחברים</h2>
+    <p class="taste-sub">המדריך מחכה לכם ממש כאן למטה, במלואו ובחינם. קודם, הנה מערכת שבניתי לאחרונה <b>לחברת הצללות "צל סאן"</b>:</p>
+    <div class="shots">
+      <div class="shot"><div class="phone"><img src="../../showcase/crm-1-leads.jpg" alt="רשימת הלקוחות במערכת" loading="lazy" width="780" height="1240"></div><p>כל ליד משויך לבד לסוכן הנכון<span>לפי העיר של הלקוח, והסוכן מקבל התראה לנייד</span></p></div>
+      <div class="shot"><div class="phone"><img src="../../showcase/crm-2-dash.jpg" alt="דשבורד המערכת" loading="lazy" width="780" height="1240"></div><p>דשבורד שמראה הכל במבט אחד<span>כמה נסגר, כמה נגבה, ומי מחכה להתקנה באיחור</span></p></div>
+      <div class="shot"><div class="phone"><img src="../../showcase/crm-3-lead.jpg" alt="כרטיס לקוח במערכת" loading="lazy" width="780" height="1240"></div><p>כרטיס לקוח עם הכל בלחיצה<span>שיחה, וואטסאפ, ניווט, פולואפ וסטטוס</span></p></div>
+    </div>
+    <p class="shots-note">צילומי מסך מהמערכת עצמה, במצב הדגמה עם לקוחות לדוגמה.</p>
+    <p class="more-services">וזה לא הכל. אני בונה לעסקים <span class="hl">בוטים לוואטסאפ</span> שעונים ללקוחות תוך שניות, גם בלילה, <span class="hl">מערכות CRM</span> כמו זו, <span class="hl">דפי נחיתה</span> שמביאים פניות, ו<span class="hl">אוטומציות AI</span> שחוסכות שעות עבודה כל שבוע.</p>
     <div class="contact-wrap">
       <div class="contact-info">
+        <span class="offer-badge">🎁 שיחת אפיון חינם, רק עד סוף <span data-month>החודש</span></span>
         <h3 class="next-title">מה קורה אחרי שמשאירים פרטים?</h3>
         <ol class="next-steps">
-          <li><b>אני חוזר אליכם תוך יום עסקים</b> לשיחה קצרה.</li>
-          <li><b>עוזר לכם להקים</b> את האתר והמסד נתונים, צעד אחרי צעד.</li>
-          <li><b>בלי התחייבות.</b> אם אתם רוצים לעשות לבד, המדריך כאן.</li>
+          <li><b>אני חוזר אליכם תוך יום עסקים</b> לשיחה קצרה של כרבע שעה.</li>
+          <li><b>שואל על העסק:</b> איך מגיעים אליכם לקוחות, ואיפה הולך לכם הכי הרבה זמן.</li>
+          <li><b>מציע מה כדאי לבנות ובכמה,</b> בלי שום התחייבות. אם זה לא מתאים, נפרדים כידידים.</li>
         </ol>
       </div>
       <div>
@@ -462,25 +470,27 @@
           <label for="name">שם מלא</label>
           <input type="text" id="name" name="name" placeholder="איך קוראים לך?" required>
 
-          <label for="phone">טלפון או Gmail</label>
-          <input type="text" id="phone" name="phone" placeholder="050-0000000 או name@gmail.com" required>
+          <label for="phone">טלפון</label>
+          <input type="tel" id="phone" name="phone" placeholder="050-0000000" required>
 
-          <label for="interest">מה אתם רוצים?</label>
+          <label for="interest">מה הכי מעניין אותך?</label>
           <select id="interest" name="interest">
-            <option value="הקמה לחבורה">הקמה של אפליקציה לחבורה שלי</option>
-            <option value="עזרה בהקמה">עזרה בהקמה, שיחה קצרה</option>
+            <option value="בוט לוואטסאפ">בוט שעונה ללקוחות בוואטסאפ</option>
+            <option value="CRM">מערכת CRM לניהול לקוחות</option>
+            <option value="דף נחיתה">דף נחיתה / אתר לעסק</option>
+            <option value="אוטומציות">אוטומציות לעסק</option>
             <option value="עוד לא יודע/ת">עוד לא יודע/ת, בואו נדבר</option>
           </select>
 
           <button type="submit">תחזור אליי לשיחה קצרה</button>
           <div class="success-msg" id="success-msg">תודה! קיבלתי את הפרטים ואחזור אליכם תוך יום עסקים. המדריך פתוח בשבילכם למטה 👇</div>
-          <div class="error-msg" id="error-msg">משהו השתבש בשליחה, נסו שוב.</div>
+          <div class="error-msg" id="error-msg">משהו השתבש בשליחה, נסו שוב או כתבו לי בוואטסאפ.</div>
           <p class="form-note">בלי התחייבות ובלי ספאם. הפרטים משמשים רק כדי לחזור אליכם.</p>
         </form>
       </div>
     </div>
     <div class="continue-wrap">
-      <a href="#guide" class="continue-btn" data-continue>קחו אותי למדריך ולסקיל <span class="arrow">↓</span></a>
+      <a href="#guide" class="continue-btn" data-continue>אין לי עסק / לא עכשיו, קחו אותי למדריך ולסקיל <span class="arrow">↓</span></a>
     </div>
   </div>
 </section>
