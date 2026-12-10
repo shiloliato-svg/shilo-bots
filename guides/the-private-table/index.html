@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>סקיל: בנה אפליקציית פוקר משלך</title>
+<style>
+  body { font-family: "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; line-height: 1.75; max-width: 760px; margin: 0 auto; padding: 28px 18px 70px; color: #1d1d1f; background: #fff; }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  h2 { font-size: 19px; margin-top: 30px; }
+  ol li, ul li { margin-bottom: 8px; }
+  .box { background: #f4f6fa; border-radius: 12px; padding: 14px 18px; margin: 16px 0; }
+  .muted { color: #6b6b70; font-size: 15px; }
+  a.dl { display: inline-block; background: #1d1d1f; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 10px; margin-top: 10px; font-weight: 700; }
+  code { direction: ltr; unicode-bidi: isolate; background: #eef0f5; padding: 1px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>סקיל: בנה אפליקציית פוקר משלך</h1>
+<p class="muted">הסקיל מכיל את כל ההוראות והקוד של THE PRIVATE TABLE. אחרי שמתקינים אותו ב-Claude, אפשר לבקש ממנו לבנות את האפליקציה לחברים שלך.</p>
+
+<a class="dl" href="../../skills/the-private-table.zip" download>⬇ הורדת הסקיל (zip)</a>
+
+<h2>איך מתקינים</h2>
+<ol>
+  <li>הורד את הקובץ <code>the-private-table.zip</code> ופתח אותו. תקבל תיקייה בשם <code>the-private-table</code>.</li>
+  <li>ב-Claude (Claude Code או Claude.ai) העלה את התיקייה כסקיל. ב-Claude Code שים אותה בתיקייה <code>~/.claude/skills/</code>.</li>
+  <li>כתוב ל-Claude: "בנה לי אפליקציית מועדון פוקר לפי הסקיל the-private-table".</li>
+</ol>
+
+<h2>מה תצטרך</h2>
+<ul>
+  <li>חשבון Supabase חינמי (מסד הנתונים וההתחברות).</li>
+  <li>חשבון Vercel חינמי (פריסה לאתר).</li>
+  <li>אופציונלי: Google Cloud, לכניסה עם Gmail.</li>
+</ul>
+
+<div class="box">
+  <b>שים לב:</b> הסקיל לא מכיל מפתחות, סיסמאות או נתונים של אף אחד. כל מה שצריך להזין (כתובות ומפתחות) תזין בעצמך בפרויקט שלך.
+</div>
+
+<h2>מה יש בתוך הסקיל</h2>
+<ul>
+  <li><code>SKILL.md</code>: השלבים לבנייה, להתקנה ולפריסה.</li>
+  <li><code>reference/rules.md</code>: הכללים העסקיים (ערב, פדיון, יתרות, סגירה).</li>
+  <li><code>source/</code>: הקוד המלא של האפליקציה, קובצי ה-SQL, והבדיקות.</li>
+</ul>
+</body>
+</html>
