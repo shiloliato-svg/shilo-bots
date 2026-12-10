@@ -1,50 +1,200 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T8X2JV7EQC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T8X2JV7EQC');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סקיל: בנה אפליקציית ניהול פוקר משלך | שילה ליאטו</title>
+<meta name="description" content="סקיל ל-Claude שבונה אפליקציית ניהול ערבי פוקר פרטיים, עם Supabase ו-Vercel. מורידים, מתקינים, ומבקשים מ-Claude לבנות.">
+<!-- hidden page: reached only by link, not linked from the site -->
 <meta name="robots" content="noindex, nofollow">
-<title>סקיל: בנה אפליקציית פוקר משלך</title>
+
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="shortcut icon" href="../../favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
 <style>
-  body { font-family: "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; line-height: 1.75; max-width: 760px; margin: 0 auto; padding: 28px 18px 70px; color: #1d1d1f; background: #fff; }
-  h1 { font-size: 28px; margin-bottom: 6px; }
-  h2 { font-size: 19px; margin-top: 30px; }
-  ol li, ul li { margin-bottom: 8px; }
-  .box { background: #f4f6fa; border-radius: 12px; padding: 14px 18px; margin: 16px 0; }
-  .muted { color: #6b6b70; font-size: 15px; }
-  a.dl { display: inline-block; background: #1d1d1f; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 10px; margin-top: 10px; font-weight: 700; }
-  code { direction: ltr; unicode-bidi: isolate; background: #eef0f5; padding: 1px 6px; border-radius: 6px; }
+  :root{
+    --bg:#05060F;
+    --bg2:#080B18;
+    --card:#0C1122;
+    --card-border:#16304A;
+    --text:#EAF6FF;
+    --text-dim:#8FA3BF;
+    --accent:#00E5FF;
+    --accent-dark:#00B8D4;
+    --accent-glow: rgba(0,229,255,0.35);
+    --code-font: Consolas, "Courier New", monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;overflow-x:hidden;width:100%;}
+  body{
+    font-family:'Rubik', 'Segoe UI', Arial, Helvetica, sans-serif;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+    color:var(--text);
+    line-height:1.7;
+    min-height:100vh;
+    overflow-x:hidden;width:100%;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .container{max-width:860px;margin:0 auto;padding:0 24px;}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(5,6,15,0.85);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--card-border);
+  }
+  header .container{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;color:var(--text);}
+  .logo-badge{
+    width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+    box-shadow:0 0 18px var(--accent-glow);
+  }
+  .back{color:var(--text-dim);font-size:0.92rem;}
+  .back:hover{color:var(--accent);}
+
+  .hero{padding:56px 0 24px;text-align:center;}
+  .eyebrow{
+    display:inline-block;font-size:0.85rem;color:var(--accent);
+    border:1px solid var(--card-border);border-radius:999px;padding:4px 14px;margin-bottom:18px;
+  }
+  h1{font-family:'Secular One', 'Rubik', sans-serif;font-size:2.3rem;line-height:1.25;margin-bottom:14px;}
+  .lead{color:var(--text-dim);font-size:1.08rem;max-width:620px;margin:0 auto;}
+
+  .cta-row{text-align:center;margin:28px 0 8px;}
+  .cta-btn{
+    display:inline-block;background:var(--accent);color:#05060F;font-weight:800;
+    padding:14px 30px;border-radius:12px;font-size:1.05rem;
+    box-shadow:0 0 24px var(--accent-glow);
+  }
+  .cta-btn:hover{text-decoration:none;filter:brightness(1.08);}
+  .cta-note{color:var(--text-dim);font-size:0.88rem;margin-top:10px;}
+
+  section{padding:34px 0 8px;}
+  h2{font-size:1.4rem;margin-bottom:14px;color:var(--text);}
+  .card{
+    background:var(--card);border:1px solid var(--card-border);border-radius:16px;
+    padding:20px 24px;margin-bottom:14px;
+  }
+  .steps{list-style:none;counter-reset:step;}
+  .steps li{
+    counter-increment:step;position:relative;padding:14px 16px 14px 56px;margin-bottom:10px;
+    background:var(--card);border:1px solid var(--card-border);border-radius:14px;color:var(--text);
+  }
+  .steps li::before{
+    content:counter(step);position:absolute;right:16px;top:14px;
+    width:28px;height:28px;border-radius:50%;background:var(--accent);color:#05060F;
+    font-weight:800;display:flex;align-items:center;justify-content:center;font-size:0.9rem;
+  }
+  ul.bullets{padding-right:20px;color:var(--text-dim);}
+  ul.bullets li{margin-bottom:8px;}
+  code{direction:ltr;unicode-bidi:isolate;font-family:var(--code-font);background:#0a1a2e;color:var(--accent);padding:2px 7px;border-radius:6px;font-size:0.92em;}
+
+  .tip{
+    background:rgba(0,229,255,0.06);border:1px solid var(--accent);border-radius:14px;
+    padding:16px 20px;color:var(--text);margin:18px 0;
+  }
+  .prompt-box{
+    background:#0a1a2e;border:1px solid var(--card-border);border-radius:14px;
+    padding:16px 18px;white-space:pre-wrap;line-height:1.8;color:var(--text);font-size:0.97rem;
+  }
+  .copy-btn{
+    margin-top:12px;background:transparent;color:var(--accent);border:1px solid var(--accent);
+    font:inherit;font-weight:700;padding:10px 20px;border-radius:10px;cursor:pointer;
+  }
+  .copy-btn:hover{background:rgba(0,229,255,0.1);}
+
+  footer{text-align:center;color:var(--text-dim);font-size:0.88rem;padding:40px 0 50px;}
 </style>
 </head>
 <body>
-<h1>סקיל: בנה אפליקציית פוקר משלך</h1>
-<p class="muted">הסקיל מכיל את כל ההוראות והקוד של THE PRIVATE TABLE. אחרי שמתקינים אותו ב-Claude, אפשר לבקש ממנו לבנות את האפליקציה לחברים שלך.</p>
 
-<a class="dl" href="../../skills/the-private-table.zip" download>⬇ הורדת הסקיל (zip)</a>
+<header>
+  <div class="container">
+    <a class="logo" href="../../index.html">
+      <span class="logo-badge"></span>
+      שילה ליאטו
+    </a>
+    <a class="back" href="../../index.html">← לאתר הראשי</a>
+  </div>
+</header>
 
-<h2>איך מתקינים</h2>
-<ol>
-  <li>הורד את הקובץ <code>the-private-table.zip</code> ופתח אותו. תקבל תיקייה בשם <code>the-private-table</code>.</li>
-  <li>ב-Claude (Claude Code או Claude.ai) העלה את התיקייה כסקיל. ב-Claude Code שים אותה בתיקייה <code>~/.claude/skills/</code>.</li>
-  <li>כתוב ל-Claude: "בנה לי אפליקציית מועדון פוקר לפי הסקיל the-private-table".</li>
-</ol>
+<main class="container">
 
-<h2>מה תצטרך</h2>
-<ul>
-  <li>חשבון Supabase חינמי (מסד הנתונים וההתחברות).</li>
-  <li>חשבון Vercel חינמי (פריסה לאתר).</li>
-  <li>אופציונלי: Google Cloud, לכניסה עם Gmail.</li>
-</ul>
+  <div class="hero">
+    <span class="eyebrow">סקיל להורדה</span>
+    <h1>בנה אפליקציית ניהול פוקר משלך</h1>
+    <p class="lead">סקיל ל-Claude שמכיל את כל ההוראות והקוד של אפליקציית ניהול ערבי הפוקר. מורידים, מתקינים, ומבקשים מ-Claude לבנות אותה לחברים שלך.</p>
+    <div class="cta-row">
+      <a class="cta-btn" href="../../skills/the-private-table.zip" download>⬇ הורדת הסקיל (zip)</a>
+      <div class="cta-note">קובץ zip, כ-400KB</div>
+    </div>
+  </div>
 
-<div class="box">
-  <b>שים לב:</b> הסקיל לא מכיל מפתחות, סיסמאות או נתונים של אף אחד. כל מה שצריך להזין (כתובות ומפתחות) תזין בעצמך בפרויקט שלך.
-</div>
+  <section>
+    <h2>איך מתקינים</h2>
+    <ol class="steps">
+      <li>הורד את הקובץ <code>the-private-table.zip</code> ופתח אותו. תקבל תיקייה בשם <code>the-private-table</code>.</li>
+      <li>ב-Claude Code שים את התיקייה ב-<code>~/.claude/skills/</code>. ב-Claude.ai העלה אותה כסקיל.</li>
+      <li>כתוב ל-Claude: "בנה לי אפליקציית מועדון פוקר לפי הסקיל the-private-table".</li>
+    </ol>
+  </section>
 
-<h2>מה יש בתוך הסקיל</h2>
-<ul>
-  <li><code>SKILL.md</code>: השלבים לבנייה, להתקנה ולפריסה.</li>
-  <li><code>reference/rules.md</code>: הכללים העסקיים (ערב, פדיון, יתרות, סגירה).</li>
-  <li><code>source/</code>: הקוד המלא של האפליקציה, קובצי ה-SQL, והבדיקות.</li>
-</ul>
+  <section>
+    <h2>מה צריך</h2>
+    <div class="card">
+      <ul class="bullets">
+        <li>חשבון <b>Supabase</b> חינמי (מסד הנתונים וההתחברות).</li>
+        <li>חשבון <b>Vercel</b> חינמי (פריסה לאתר).</li>
+        <li>אופציונלי: <b>Google Cloud</b>, לכניסה עם Gmail.</li>
+      </ul>
+    </div>
+    <div class="tip">
+      הסקיל לא מכיל מפתחות, סיסמאות או נתונים של אף אחד. כל הכתובות והמפתחות מוזנים בפרויקט שלך.
+    </div>
+  </section>
+
+  <section>
+    <h2>מה בתוך הסקיל</h2>
+    <div class="card">
+      <ul class="bullets">
+        <li><code>SKILL.md</code>: השלבים לבנייה, להתקנה ולפריסה.</li>
+        <li><code>reference/rules.md</code>: הכללים העסקיים (ערב, פדיון, יתרות, סגירה).</li>
+        <li><code>source/</code>: הקוד המלא של האפליקציה, קובצי ה-SQL והבדיקות.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>או בקש מ-Claude לבנות סקיל משלך</h2>
+    <p style="color:var(--text-dim);margin-bottom:12px;">אם אתה רוצה סקיל שמסביר לחברים איך נכנסים לאפליקציה שלך, העתק את ההנחיה הבאה ל-Claude:</p>
+    <div class="prompt-box" id="prompt">צור לי סקיל ל-Claude בשם "כניסה ל-THE PRIVATE TABLE" (קובץ SKILL.md עם הוראות ברורות בעברית).
+הסקיל צריך להסביר לחברים שלי איך נכנסים לאתר:
+- הכתובת: https://the-private-table-sandy.vercel.app
+- כניסה עם Google: לוחצים על "כניסה עם Google" ובוחרים את חשבון ה-Gmail שמעודכן אצל המנהל.
+- אם לא נכנסים: לשלוח למנהל את כתובת ה-Gmail כדי שיוסיף אותה לכרטיס השחקן.
+- כניסה עם שם משתמש וסיסמה: לפי השם שרשום במועדון, בפעם הראשונה נרשמים עם סיסמה חדשה.
+הסקיל לא צריך לכלול סיסמאות, מפתחות או מידע אישי על אחרים.</div>
+    <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('prompt').innerText).then(()=>this.textContent='הועתק ✓')">העתק את ההנחיה</button>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">שילה ליאטו · shiloliatoai.com</div>
+</footer>
+
 </body>
 </html>
