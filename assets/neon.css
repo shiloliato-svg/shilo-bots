@@ -74,3 +74,13 @@ footer{background:transparent !important;border-top:1px solid var(--line) !impor
 /* mobile polish */
 .cta-btn,.btn-secondary{display:inline-flex !important;align-items:center;justify-content:center;text-align:center;}
 @media (max-width:700px){.floating-avatar{display:none !important;}}
+
+/* lessons option in the guides' gate */
+.lessons-alt{max-width:760px;margin:30px auto 0;padding:22px 24px;border-radius:20px;text-align:center;
+  border:1px solid rgba(108,92,255,.45);background:linear-gradient(135deg,rgba(108,92,255,.12),rgba(0,229,255,.06));}
+.lessons-alt p{color:var(--text-dim);margin:0 0 14px;font-size:1.02rem;line-height:1.7;}
+.lessons-alt p b{color:var(--text);}
+.lessons-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:999px;font-weight:800;
+  color:#fff !important;background:linear-gradient(135deg,var(--nx-violet),var(--accent-dark));box-shadow:0 8px 26px rgba(108,92,255,.35);
+  transition:transform .25s var(--nx-ease),box-shadow .25s;}
+.lessons-btn:hover{transform:translateY(-2px);box-shadow:0 0 0 6px rgba(108,92,255,.14),0 12px 32px rgba(108,92,255,.45);}

@@ -13,7 +13,8 @@
       ['🧑‍💻', 'תאום דיגיטלי', 'guides/ai-twin/'],
       ['🎙️', 'שיבוט קול', 'guides/ai-voice/'],
       ['📸', 'אינסטגרם על אוטומט', 'guides/instagram-autopilot/'],
-      ['🛍️', 'תמונות מוצר עם AI', 'guides/product-photos/']
+      ['🛍️', 'תמונות מוצר עם AI', 'guides/product-photos/'],
+      ['✨', 'ערכת התחלה ל-Claude Duet', 'guides/claude-duet/']
     ]},
     { group: 'סקילים', items: [
       ['🧪', 'בדיקת אתרים (webapp-testing)', 'skills/webapp-testing/']

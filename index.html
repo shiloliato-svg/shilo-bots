@@ -130,6 +130,8 @@
   .btn-ghost{color:var(--text);border:1px solid var(--line-strong);background:rgba(0,229,255,.03);}
   .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
   .btn-sm{padding:9px 18px;font-size:.88rem;}
+  .btn-lessons{color:#fff;background:linear-gradient(135deg,#6C5CFF,#00B8D4);box-shadow:0 8px 24px rgba(108,92,255,.35);}
+  .btn-lessons:hover{transform:translateY(-2px);box-shadow:0 0 0 6px rgba(108,92,255,.14),0 12px 32px rgba(108,92,255,.45);}
   .btn .arrow{transition:transform .25s var(--ease);}
   .btn:hover .arrow{transform:translateX(-4px);}
 
@@ -541,7 +543,15 @@
     [data-reveal]{opacity:1;transform:none;filter:none;clip-path:none;}
     .hero h1 .line > span{transform:none;}
   }
+  @media (max-width:600px){
+    .header-actions .btn-lessons{padding:9px 12px;font-size:.8rem;gap:5px;}
+  }
+  @media (max-width:480px){
+    .logo-name{display:none;}
+  }
   @media (max-width:380px){
+    .header-actions .btn-lessons{padding:8px 10px;font-size:.76rem;}
+    .header-actions .btn-lessons .bl-ic{display:none;}
     header .bar{padding-left:12px;padding-right:12px;gap:8px;}
     .logo{font-size:1.05rem;gap:7px;} .logo-badge{width:32px;height:32px;}
     .header-actions{gap:5px;} .header-actions .btn-primary{padding:8px 11px;font-size:.78rem;}
@@ -594,7 +604,7 @@
       <a href="crm/index.html">מערכת CRM</a>
     </nav>
     <div class="header-actions">
-      <a href="lessons/" class="btn btn-ghost btn-sm">שיעורים 1:1</a>
+      <a href="lessons/" class="btn btn-lessons btn-sm"><span class="bl-ic" aria-hidden="true">🎓</span> שיעורים 1:1</a>
       <a href="#contact" class="btn btn-primary btn-sm">שיחת אפיון חינם</a>
       <button class="menu-btn" id="menu-btn" aria-label="פתיחת תפריט" aria-expanded="false"><span></span></button>
     </div>
@@ -609,6 +619,7 @@
   <a href="#about">עליי</a>
   <a href="lessons/">שיעורים 1:1</a>
   <a href="crm/index.html">מערכת CRM</a>
+  <a href="lessons/" class="btn btn-lessons">🎓 שיעורים פרטיים 1:1</a>
   <a href="#contact" class="btn btn-primary">השאירו פרטים</a>
 </div>
 
