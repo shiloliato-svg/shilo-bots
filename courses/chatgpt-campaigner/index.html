@@ -72,7 +72,7 @@
 }
 </script>
 </head>
-<body>
+<body class="sales">
 <a class="skip" href="#main">דלג לתוכן</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -163,7 +163,7 @@
       <p>לפעמים אתם תלויים באיש מקצוע אפילו בשביל שינוי תקציב קטן, הקמת מודעה חדשה או הבנה של מה שקורה בחשבון הפרסום שלכם.</p>
       <p class="turn">אבל היום אפשר לעבוד אחרת.</p>
     </div>
-    <div class="grid3">
+    <div class="grid3 pain-list" data-play>
       <div class="card"><span class="ico"><svg><use href="#i-sliders"/></svg></span><h3>מערכת פרסום שנראית מסובכת</h3><p>עשרות מסכים, הגדרות ומונחים שקשה לדעת מאיפה להתחיל.</p></div>
       <div class="card"><span class="ico"><svg><use href="#i-users"/></svg></span><h3>תלות באנשי מקצוע</h3><p>גם שינוי קטן דורש לחכות למישהו אחר.</p></div>
       <div class="card"><span class="ico"><svg><use href="#i-wallet"/></svg></span><h3>עלויות ניהול חודשיות</h3><p>תשלום קבוע על ניהול, נוסף על תקציב הפרסום עצמו.</p></div>
@@ -182,14 +182,9 @@
       <p>בקורס תלמדו איך להפוך את ChatGPT לכלי עבודה שמחובר לחשבון הפרסום שלכם, מבין את העסק שלכם ועוזר לכם לבצע פעולות באמצעות שיחה פשוטה.</p>
       <p>במקום לחפש איפה נמצאת כל הגדרה, תוכלו לבקש מהצ׳אט לבצע פעולות נתמכות, להסביר נתונים ולהציע דרכים לשיפור.</p>
     </div>
-    <div class="bubbles" aria-label="דוגמאות לבקשות">
-      <span class="bubble">תראה לי כמה כסף הוצאתי על פרסום השבוע.</span>
-      <span class="bubble">איזה קמפיין מביא לי את התוצאות הטובות ביותר?</span>
-      <span class="bubble">תבנה לי קמפיין חדש בתקציב של 100 שקל ביום.</span>
-      <span class="bubble">תכתוב לי טקסט שיווקי למודעה.</span>
-      <span class="bubble">תנתח את ביצועי הפרסום שלי.</span>
-      <span class="bubble">תסביר לי מה כדאי לשפר.</span>
-      <span class="bubble">תציג לי את השינויים לפני שאתה מבצע אותם.</span>
+    <div class="marquee" role="group" aria-label="דוגמאות לבקשות">
+      <div class="track"><span class="bubble">תראה לי כמה כסף הוצאתי על פרסום השבוע.</span><span class="bubble">איזה קמפיין מביא לי את התוצאות הטובות ביותר?</span><span class="bubble">תבנה לי קמפיין חדש בתקציב של 100 שקל ביום.</span><span class="bubble">תכתוב לי טקסט שיווקי למודעה.</span></div>
+      <div class="track rev"><span class="bubble">תנתח את ביצועי הפרסום שלי.</span><span class="bubble">תסביר לי מה כדאי לשפר.</span><span class="bubble">תציג לי את השינויים לפני שאתה מבצע אותם.</span></div>
     </div>
   </div>
 </section>
@@ -199,7 +194,7 @@
   <div class="wrap">
     <h2 class="section-title">מה תרוויחו מהקורס?</h2>
     <p class="section-sub">שיטת עבודה שנשארת איתכם, לא עוד כלי שצריך לנחש איך להשתמש בו.</p>
-    <div class="grid3">
+    <div class="grid3 gain-grid">
       <div class="feature"><span class="ico"><svg><use href="#i-coins"/></svg></span><h3>חיסכון בעלויות ניהול הפרסום</h3><p>אפשרות לבצע בעצמכם פעולות שבעבר דרשו עזרה מקצועית.</p></div>
       <div class="feature"><span class="ico"><svg><use href="#i-gauge"/></svg></span><h3>שליטה מלאה</h3><p>להבין מה קורה בחשבון הפרסום שלכם.</p></div>
       <div class="feature"><span class="ico"><svg><use href="#i-zap"/></svg></span><h3>חיסכון בזמן</h3><p>לקבל נתונים והמלצות באמצעות שיחה.</p></div>
@@ -218,7 +213,7 @@
   <div class="wrap">
     <h2 class="section-title">ניהול ידני מול עבודה עם ChatGPT</h2>
     <p class="section-sub">אותה מערכת פרסום, דרך עבודה אחרת.</p>
-    <div class="compare">
+    <div class="compare" data-play>
       <div class="panel manual">
         <h3>ניהול ידני</h3>
         <ul>
@@ -287,7 +282,7 @@
     <div class="bonus-grid">
       <div>
         <h3 style="margin-bottom:14px;">הספרייה כוללת:</h3>
-        <ul class="checks">
+        <ul class="checks" data-play>
           <li>בדיקת חיבור לחשבון הפרסום.</li>
           <li>הכרת העסק.</li>
           <li>ניתוח קמפיינים.</li>
@@ -330,7 +325,7 @@
 <section id="price" style="background:var(--bg2);">
   <div class="wrap">
     <h2 class="section-title">כל מה שאתם צריכים כדי להתחיל, במחיר חד־פעמי.</h2>
-    <div class="price-card">
+    <div class="price-card" data-play>
       <div class="big" data-price>83 ₪</div>
       <div class="vat">כולל מע״מ.</div>
       <ul class="checks">
@@ -398,7 +393,7 @@
 
 <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
   <span class="p"><span data-price>83 ₪</span><small>כולל מע״מ · חד־פעמי</small></span>
-  <a href="checkout/" class="cta-btn" data-cta="sticky" tabindex="-1">אני רוצה את הקמפיינר האישי שלי</a>
+  <a href="checkout/" class="cta-btn" data-cta="sticky" tabindex="-1"><span class="long">אני רוצה את הקמפיינר האישי שלי</span><span class="short">אני רוצה להצטרף</span></a>
 </div>
 
 <script src="../../assets/course.js"></script>
@@ -463,6 +458,7 @@
   if (matchMedia('(max-width:760px)').matches) document.body.style.paddingBottom = '84px';
 })();
 </script>
+<script src="../../assets/sales-motion.js" defer></script>
 <script src="../../assets/neon.js" defer></script>
 <script src="../../assets/sitenav.js"></script>
 </body>
