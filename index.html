@@ -619,6 +619,7 @@
   <a href="#about">עליי</a>
   <a href="lessons/">שיעורים 1:1</a>
   <a href="crm/index.html">מערכת CRM</a>
+  <a href="courses/chatgpt-campaigner/">📣 קורס: ChatGPT כקמפיינר</a>
   <a href="lessons/" class="btn btn-lessons">🎓 שיעורים פרטיים 1:1</a>
   <a href="#contact" class="btn btn-primary">השאירו פרטים</a>
 </div>
@@ -851,6 +852,23 @@
         <video class="demo-video" controls playsinline muted preload="metadata" poster="demo-video-poster.jpg">
           <source src="demo-video.mp4" type="video/mp4">
         </video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="course-promo">
+  <div class="container">
+    <div class="promo" data-reveal="scale">
+      <div>
+        <span class="kicker">חדש · קורס דיגיטלי</span>
+        <h2>איך להפוך את ChatGPT לקמפיינר שלכם</h2>
+        <p>ארבעה פרקים מעשיים: מחברים את ChatGPT לחשבון הפרסום בפייסבוק ובאינסטגרם, מנתחים נתונים ומקימים קמפיינים בשיחה פשוטה בעברית. כולל ספריית פרומפטים מוכנים ותמיכה בוואטסאפ.</p>
+      </div>
+      <div class="price">
+        <b><span style="font-family:Rubik,Arial,sans-serif;font-size:.78em">₪</span>83</b>
+        <small>כולל מע״מ · תשלום חד־פעמי</small>
+        <a href="courses/chatgpt-campaigner/" class="btn btn-primary">לפרטים על הקורס <span class="arrow">←</span></a>
       </div>
     </div>
   </div>
@@ -1246,6 +1264,7 @@
     if (!a || typeof gtag !== 'function') return;
     if (a.href.indexOf('wa.me') > -1) gtag('event', 'whatsapp_click', { page: 'home' });
     else if (a.getAttribute('href') === 'lessons/') gtag('event', 'lessons_click', { page: 'home' });
+    else if (a.getAttribute('href') === 'courses/chatgpt-campaigner/') gtag('event', 'course_click', { page: 'home' });
   });
 </script>
 <script src="assets/sitenav.js"></script>

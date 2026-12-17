@@ -4,6 +4,7 @@
   var PAGES = [
     { group: 'ראשי', items: [
       ['🏠', 'עמוד הבית', ''],
+      ['📣', 'קורס: ChatGPT כקמפיינר', 'courses/chatgpt-campaigner/'],
       ['🎓', 'שיעורים 1:1', 'lessons/'],
       ['📊', 'מערכת CRM', 'crm/']
     ]},
