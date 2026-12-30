@@ -6,8 +6,8 @@
   var CONFIG = {
     // The CRM's public course API (same server as the lessons booking).
     API: local ? 'http://localhost:3000/api/courses' : 'https://crm-shilo-ai.vercel.app/api/courses',
-    // Meta Pixel id. Empty = no pixel at all. Fill in only after deciding on the cookie notice.
-    PIXEL_ID: '',
+    // Meta Pixel id (public). Empty = no pixel at all. Loads only after the visitor agrees in the cookie notice.
+    PIXEL_ID: '1849164979397257',
     WHATSAPP: '972556613023'
   };
 
