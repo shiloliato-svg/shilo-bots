@@ -1,0 +1,8 @@
+/* Cookie notice for pages that don't load course.css (home page and guides). Same look as on the course pages. */
+.consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:400;max-width:720px;margin:0 auto;padding:16px 18px;border-radius:20px;background:rgba(8,11,24,.97);border:1px solid rgba(0,229,255,.38);box-shadow:0 20px 60px rgba(0,0,0,.6);display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:.92rem;line-height:1.55;direction:rtl;text-align:right;}
+.consent p{flex:1;min-width:220px;margin:0;color:#C9D6E8;font-size:inherit;}
+.consent p a{color:inherit;text-decoration:underline;}
+.consent .actions{display:flex;gap:8px;}
+.consent button{font:inherit;font-size:.95rem;cursor:pointer;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;}
+.consent .cta-btn{background:#00E5FF;color:#02141A;font-weight:800;padding:11px 22px;border:0;}
+.consent .btn-secondary{background:transparent;color:#EAF6FF;font-weight:600;padding:10px 20px;border:1px solid rgba(0,229,255,.38);}

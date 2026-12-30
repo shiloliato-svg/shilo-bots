@@ -122,7 +122,7 @@
     bar.className = 'consent';
     bar.setAttribute('role', 'dialog');
     bar.setAttribute('aria-label', 'הסכמה לעוגיות');
-    bar.innerHTML = '<p>האתר משתמש בעוגיות של Meta (פייסבוק ואינסטגרם) למדידת פרסום. אפשר לאשר או לסרב, וזה לא משפיע על הרכישה. <a href="/legal/privacy/">מדיניות הפרטיות</a></p>'
+    bar.innerHTML = '<p>האתר משתמש בעוגיות של Meta (פייסבוק ואינסטגרם) למדידת פרסום. אפשר לאשר או לסרב, וזה לא משפיע על ' + (/^\/(courses|learn)\//.test(location.pathname) ? 'הרכישה' : 'השימוש באתר') + '. <a href="/legal/privacy/">מדיניות הפרטיות</a></p>'
       + '<div class="actions"><button type="button" class="cta-btn" data-c="yes">אישור</button><button type="button" class="btn-secondary" data-c="no">לא, תודה</button></div>';
     bar.addEventListener('click', function (e) {
       var c = e.target.getAttribute && e.target.getAttribute('data-c');
