@@ -356,6 +356,10 @@
   .p-head{display:flex;align-items:baseline;gap:10px;margin:6px 0 10px;}
   .p-head b{font-size:1.1rem;}
   .p-head span{color:var(--text-dim);font-size:.9rem;}
+  .muse-hi{position:relative;width:190px;height:190px;margin:0 auto 26px;}
+  .muse-hi video,.muse-hi img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#f6f5f3;border:3px solid var(--accent);box-shadow:0 0 0 8px rgba(0,229,255,.10),0 14px 44px var(--accent-glow);}
+  .muse-hi span{position:absolute;top:4px;right:-34px;background:#fff;color:#0A1024;font-weight:800;font-size:1rem;padding:7px 15px;border-radius:16px 16px 16px 4px;box-shadow:0 6px 18px rgba(0,0,0,.35);}
+  @media (max-width:768px){.muse-hi{width:160px;height:160px;margin-bottom:22px;}.muse-hi span{right:-30px;font-size:.92rem;}}
 </style>
 <link rel="stylesheet" href="../../assets/neon.css">
 </head>
@@ -380,6 +384,10 @@
 
 <section class="hero">
   <div class="container">
+    <div class="muse-hi">
+      <video src="muse-wave.mp4" poster="muse-wave.jpg" width="480" height="480" autoplay muted loop playsinline aria-label="מיוז, הדמות של מטא, מנופף לשלום"></video>
+      <span>היי! 👋</span>
+    </div>
     <span class="eyebrow"><i class="eyebrow-dot"></i> מדריך · מיוז (Muse) של מטא</span>
     <h1>מיוז: הסוכן של מטא שעובד בשבילכם גם כשהטלפון בכיס</h1>
     <p class="lead">מיוז הגיע לישראל בדצמבר 2026, בעברית ובחינם. במדריך הזה תלמדו להפעיל אותו נכון, תכבו שני מתגים שכדאי לכבות לפני הכל, ותקבלו בקשות מוכנות להעתקה.</p>
@@ -728,7 +736,7 @@
   <div class="container">
     <p>© <span id="year"></span> שילה ליאטו · בניית בוטים ואוטומציות AI</p>
     <p>שאלות על המדריך? כתבו לי ב<a class="wa-float" href="https://wa.me/972556613023" target="_blank" rel="noopener">וואטסאפ</a></p>
-    <p class="fine">Muse, Meta, WhatsApp, Facebook ו-Instagram הם סימנים של בעליהם. המדריך אינו קשור אליהם, ואין בו קישורי שותפים.</p>
+    <p class="fine">Muse, Meta, WhatsApp, Facebook ו-Instagram הם סימנים של בעליהם. המדריך אינו קשור אליהם, ואין בו קישורי שותפים. דמות מיוז בראש העמוד: Meta (muse.ai).</p>
   </div>
 </footer>
 
@@ -853,6 +861,8 @@
     try { document.execCommand('copy'); } catch(e){}
     document.body.removeChild(ta); done();
   }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { var mv = document.querySelector('.muse-hi video'); mv.removeAttribute('autoplay'); mv.pause(); mv.currentTime = 0; mv.load(); }
 
   /* floating photo: visible until the real photo in #about takes over */
   (function(){
