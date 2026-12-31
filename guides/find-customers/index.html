@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T8X2JV7EQC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T8X2JV7EQC');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הסקיל שמוצא לכם לקוחות עם Claude | שילה ליאטו</title>
+<meta name="description" content="סקיל חינמי ל-Claude: כותבים מה אתם מוכרים, ומקבלים דף אחד עם מה שכואב ללקוחות, איפה לחפש אותם והודעות מוכנות. כולל התקנה צעד אחר צעד.">
+<!-- hidden page: reached only by link (sent to people who comment on the video), not linked from the site -->
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="shortcut icon" href="../../favicon.ico">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="הסקיל שמוצא לכם לקוחות עם Claude | שילה ליאטו">
+<meta property="og:description" content="סקיל חינמי ל-Claude: כותבים מה אתם מוכרים, ומקבלים דף אחד עם מה שכואב ללקוחות, איפה לחפש אותם והודעות מוכנות. כולל התקנה צעד אחר צעד.">
+<meta property="og:image" content="https://shiloliatoai.com/og-image.png">
+<meta property="og:url" content="https://shiloliatoai.com/guides/find-customers/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="הסקיל שמוצא לכם לקוחות עם Claude | שילה ליאטו">
+<meta name="twitter:description" content="סקיל חינמי ל-Claude: כותבים מה אתם מוכרים, ומקבלים דף אחד עם מה שכואב ללקוחות, איפה לחפש אותם והודעות מוכנות. כולל התקנה צעד אחר צעד.">
+<meta name="twitter:image" content="https://shiloliatoai.com/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05060F;
+    --bg2:#080B18;
+    --card:#0C1122;
+    --card-border:#16304A;
+    --text:#EAF6FF;
+    --text-dim:#8FA3BF;
+    --accent:#00E5FF;
+    --accent-dark:#00B8D4;
+    --accent-glow: rgba(0,229,255,0.35);
+    --wa-green:#25D366;
+    --good:#4ade80;
+    --code-font: Consolas, "Courier New", monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;overflow-x:hidden;width:100%;touch-action:pan-y;}
+  body{
+    font-family:'Segoe UI', Arial, Helvetica, sans-serif;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;width:100%;max-width:100vw;touch-action:pan-y;
+  }
+  a{color:inherit;text-decoration:none;}
+  .container{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(5,6,15,0.85);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--card-border);
+  }
+  header .container{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.2rem;}
+  .logo-badge{
+    width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+    display:flex;align-items:center;justify-content:center;color:#fff;
+  }
+  .logo-badge svg{width:18px;height:18px;}
+  nav{display:flex;gap:24px;font-size:0.92rem;color:var(--text-dim);}
+  nav a:hover{color:var(--accent);}
+  .header-actions{display:flex;align-items:center;gap:10px;}
+  .cta-btn{
+    background:var(--accent);color:#ffffff;font-weight:700;
+    padding:10px 22px;border-radius:999px;font-size:0.95rem;
+    box-shadow:0 4px 20px var(--accent-glow);
+    transition:transform .15s ease, box-shadow .15s ease;
+    display:inline-block;border:none;cursor:pointer;
+  }
+  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 6px 26px var(--accent-glow);}
+  .btn-secondary{
+    border:1px solid var(--card-border);padding:10px 22px;border-radius:999px;
+    color:var(--text);font-weight:600;font-size:0.95rem;
+  }
+  .btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+
+  .hero{padding:80px 0 56px;text-align:center;position:relative;}
+  .hero::before{
+    content:"";position:absolute;top:-100px;right:50%;transform:translateX(50%);
+    width:600px;height:600px;
+    background:radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);z-index:0;
+  }
+  .hero .container{position:relative;z-index:1;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--card);border:1px solid var(--card-border);
+    color:var(--text-dim);font-size:0.85rem;padding:6px 16px;border-radius:999px;margin-bottom:22px;
+    font-family:var(--code-font);direction:ltr;
+  }
+  .eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+  .hero h1{font-size:clamp(1.9rem, 4.6vw, 3rem);font-weight:800;margin-bottom:20px;letter-spacing:-0.5px;text-wrap:balance;}
+  .hero p.lead{font-size:1.1rem;color:var(--text-dim);max-width:620px;margin:0 auto 32px;}
+  .hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+  section{padding:64px 0;}
+  .section-title{text-align:center;font-size:clamp(1.4rem,2.8vw,2rem);font-weight:800;margin-bottom:12px;}
+  .section-sub{text-align:center;color:var(--text-dim);max-width:600px;margin:0 auto 40px;}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media (max-width:860px){.grid3{grid-template-columns:1fr;}}
+  .fact-card{
+    background:var(--card);border:1px solid var(--card-border);border-radius:16px;
+    padding:24px 20px;text-align:center;
+  }
+  .fact-card .big{font-family:var(--code-font);font-size:1.4rem;color:var(--accent);direction:ltr;display:block;}
+  .fact-card .small{color:var(--text-dim);font-size:0.88rem;margin-top:8px;}
+
+  .credit{
+    text-align:center;font-size:0.85rem;color:var(--text-dim);
+    background:var(--card);border:1px solid var(--card-border);border-radius:12px;
+    padding:12px 18px;margin-bottom:32px;
+  }
+  .credit b{color:var(--text);}
+  .credit .mono{font-family:var(--code-font);direction:ltr;unicode-bidi:isolate;}
+
+  .window{
+    background:var(--card);border:1px solid var(--card-border);border-radius:16px;
+    overflow:hidden;margin-bottom:28px;
+  }
+  .titlebar{
+    display:flex;align-items:center;gap:10px;padding:12px 16px;
+    background:var(--bg2);border-bottom:1px solid var(--card-border);
+  }
+  .dots{display:flex;gap:6px;}
+  .dots span{width:10px;height:10px;border-radius:50%;display:block;}
+  .dots span:nth-child(1){background:#f87171;}
+  .dots span:nth-child(2){background:#fbbf24;}
+  .dots span:nth-child(3){background:#4ade80;}
+  .filetab{font-family:inherit;font-size:0.82rem;color:var(--text-dim);}
+  .filetab .path{font-family:var(--code-font);direction:ltr;unicode-bidi:isolate;}
+
+  .code-wrap{position:relative;}
+  .code-wrap pre{
+    margin:0;padding:20px 18px;max-height:420px;overflow:auto;
+    font-family:var(--code-font);font-size:0.78rem;line-height:1.65;
+    color:var(--text);direction:ltr;text-align:left;white-space:pre-wrap;
+  }
+  .code-actions{position:absolute;top:12px;left:14px;display:flex;gap:8px;z-index:1;}
+  .copy-btn,.dl-btn{
+    font-family:var(--code-font);font-size:0.76rem;font-weight:700;
+    border:none;border-radius:6px;padding:7px 14px;cursor:pointer;
+  }
+  .copy-btn{background:var(--accent);color:#02141A;}
+  .dl-btn{background:var(--bg2);color:var(--text);border:1px solid var(--card-border);}
+  .copy-btn[data-copied="true"]{background:var(--good);}
+  .dl-status{font-family:var(--code-font);font-size:0.72rem;color:var(--text-dim);padding:0 18px 14px;min-height:1.2em;}
+
+  .install-list{margin:0;padding:20px 18px 10px;list-style:none;display:flex;flex-direction:column;gap:16px;}
+  .install-list li{display:flex;gap:14px;align-items:flex-start;font-size:0.92rem;}
+  .install-list li > div{flex:1;}
+  .install-list code{
+    font-family:var(--code-font);background:var(--bg2);border:1px solid var(--card-border);
+    border-radius:5px;padding:1px 7px;font-size:0.85em;direction:ltr;unicode-bidi:isolate;display:inline-block;
+  }
+  .inum{
+    font-family:var(--code-font);font-weight:700;color:var(--accent);
+    background:var(--bg2);border:1px solid var(--card-border);border-radius:50%;
+    width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.82rem;
+  }
+  .install-note{margin:4px 18px 20px;font-size:0.8rem;color:var(--text-dim);border-top:1px dashed var(--card-border);padding-top:14px;}
+
+  .about-mini{
+    display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:center;
+    background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:36px;
+  }
+  @media (max-width:700px){.about-mini{grid-template-columns:1fr;text-align:center;padding:28px 22px;}}
+  .about-mini img{width:100%;height:auto;border-radius:16px;display:block;filter:drop-shadow(0 12px 26px rgba(0,0,0,0.45));}
+  .about-mini h2{font-size:1.5rem;margin-bottom:12px;}
+  .about-mini p{color:var(--text-dim);margin-bottom:14px;}
+  .about-mini .more{color:var(--accent);font-weight:700;}
+  .about-mini .more:hover{text-decoration:underline;}
+
+  .contact-wrap{
+    background:var(--card);border:1px solid var(--card-border);border-radius:24px;padding:44px;
+    display:grid;grid-template-columns:1fr 1fr;gap:44px;
+  }
+  @media (max-width:800px){.contact-wrap{grid-template-columns:1fr;padding:30px 22px;}}
+  .contact-info h2{font-size:1.5rem;margin-bottom:14px;}
+  .contact-info p{color:var(--text-dim);margin-bottom:22px;}
+  .contact-info ul{list-style:none;}
+  .contact-info li{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--text-dim);font-size:0.93rem;}
+  .contact-info li .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+
+  form{display:flex;flex-direction:column;gap:14px;}
+  form label{font-size:0.86rem;color:var(--text-dim);margin-bottom:-6px;}
+  form input, form textarea{
+    background:var(--bg2);border:1px solid var(--card-border);border-radius:10px;
+    padding:12px 14px;color:var(--text);font-family:inherit;font-size:0.94rem;outline:none;
+    transition:border-color .15s ease;
+  }
+  form input:focus, form textarea:focus{border-color:var(--accent);}
+  form textarea{resize:vertical;min-height:80px;}
+  form button{
+    background:var(--accent);color:#ffffff;font-weight:800;border:none;border-radius:999px;
+    padding:14px;font-size:1rem;cursor:pointer;transition:transform .15s ease;box-shadow:0 4px 20px var(--accent-glow);
+  }
+  form button:hover{transform:translateY(-2px);}
+  .form-note{font-size:0.78rem;color:var(--text-dim);text-align:center;}
+  .success-msg, .error-msg{display:none;padding:14px;border-radius:10px;font-size:0.9rem;text-align:center;}
+  .success-msg{background:rgba(37,211,102,0.15);color:var(--wa-green);border:1px solid var(--wa-green);}
+  .error-msg{background:rgba(220,53,69,0.12);color:#ff8a94;border:1px solid #ff8a94;}
+
+  footer{border-top:1px solid var(--card-border);padding:32px 0;text-align:center;color:var(--text-dim);font-size:0.88rem;}
+  footer a.wa-float{color:var(--wa-green);font-weight:700;}
+  footer .fine{font-size:0.78rem;margin-top:6px;opacity:0.85;}
+
+  .wa-widget{position:fixed;bottom:24px;left:24px;z-index:60;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 48px);}
+  .wa-fab{
+    width:58px;height:58px;border-radius:50%;flex-shrink:0;background:var(--wa-green);color:#fff;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,0.35);
+    transition:transform .15s ease;
+  }
+  .wa-fab svg{width:28px;height:28px;}
+  .wa-fab:hover{transform:scale(1.08);}
+  @media (max-width:768px){.wa-widget{bottom:16px;left:16px;}.wa-fab{width:50px;height:50px;}.wa-fab svg{width:24px;height:24px;}}
+
+  @media (max-width:768px){
+    header .container{padding:14px 18px;}
+    nav{display:none;}
+    .header-actions{gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+    .cta-btn, .header-actions .btn-secondary{padding:7px 10px;font-size:0.72rem;}
+    .hero{padding:52px 0 40px;}
+    section{padding:44px 0;}
+  }
+  @media (max-width:400px){
+    .logo{font-size:0.95rem;}
+    .logo span, .logo{white-space:nowrap;}
+  }
+
+  /* guide page additions */
+  .eyebrow{font-family:inherit;direction:rtl;}
+  .steps{display:flex;flex-direction:column;gap:22px;}
+  .step{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:26px 26px 22px;}
+  .step-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+  .step-num{
+    font-family:var(--code-font);font-weight:800;color:#02141A;background:var(--accent);
+    width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    box-shadow:0 4px 16px var(--accent-glow);
+  }
+  .step h3{font-size:1.18rem;}
+  .step .time{font-size:0.8rem;color:var(--text-dim);margin-inline-start:auto;white-space:nowrap;}
+  .step p{color:var(--text-dim);margin-bottom:10px;}
+  .step ol, .step ul{margin:6px 0 4px;padding-inline-start:22px;color:var(--text);font-size:0.95rem;}
+  .step li{margin-bottom:7px;}
+  .step li b{color:var(--text);}
+  .step code, .tip code, .grid2 code{
+    font-family:var(--code-font);background:var(--bg2);border:1px solid var(--card-border);
+    border-radius:5px;padding:1px 7px;font-size:0.84em;direction:ltr;unicode-bidi:isolate;display:inline-block;
+  }
+  .tip{
+    background:rgba(0,229,255,0.08);border:1px solid var(--card-border);border-inline-start:4px solid var(--accent);
+    border-radius:10px;padding:12px 16px;margin-top:12px;font-size:0.9rem;color:var(--text);
+  }
+  .tip.warn{background:rgba(251,191,36,0.08);border-inline-start-color:#fbbf24;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media (max-width:800px){.grid2{grid-template-columns:1fr;}}
+  .can{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:24px;}
+  .can h3{margin-bottom:12px;font-size:1.1rem;}
+  .can ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:0.93rem;color:var(--text-dim);}
+  .can li::before{content:"✓";color:var(--good);font-weight:800;margin-inline-end:9px;}
+  .can.no li::before{content:"✗";color:#f87171;}
+  .need{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+  .need li{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:16px;font-size:0.9rem;color:var(--text-dim);}
+  .need li b{display:block;color:var(--text);margin-bottom:4px;font-size:0.98rem;}
+  .day{font-family:var(--code-font);direction:ltr;unicode-bidi:isolate;color:var(--accent);font-weight:700;}
+  @media (max-width:768px){.step{padding:20px 18px 18px;}.step .time{display:none;}}
+  .eyebrow-ltr{font-family:var(--code-font);direction:ltr;unicode-bidi:isolate;}
+  .script-box pre{direction:rtl;text-align:right;font-family:inherit;font-size:0.95rem;max-height:none;padding-top:52px;line-height:1.9;}
+  /* ===== guide funnel (gate, services, offer) ===== */
+  .lead-top{background:var(--bg2);border-top:1px solid var(--card-border);border-bottom:1px solid var(--card-border);}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px;}
+  @media (max-width:860px){.svc-grid{grid-template-columns:1fr;gap:12px;}}
+  .svc{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:20px;display:flex;gap:14px;align-items:flex-start;}
+  .svc .ico, .case .ico{font-size:1.6rem;line-height:1;flex-shrink:0;}
+  .svc h3{font-size:1.05rem;margin-bottom:4px;}
+  .svc p{color:var(--text-dim);font-size:0.9rem;}
+  .case{display:flex;gap:14px;align-items:flex-start;background:rgba(0,229,255,0.08);border:1px solid var(--card-border);border-inline-start:4px solid var(--accent);border-radius:14px;padding:16px 18px;margin-bottom:28px;}
+  .case p{font-size:0.95rem;color:var(--text);}
+  .offer-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(251,191,36,0.12);border:1px solid #fbbf24;color:#fde68a;border-radius:999px;padding:6px 16px;font-size:0.88rem;font-weight:700;margin-bottom:16px;}
+  .contact-info ul{list-style:none;}
+  .contact-info li{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--text-dim);font-size:0.93rem;}
+  .contact-info li .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+  form select{background:var(--bg2);border:1px solid var(--card-border);border-radius:10px;padding:12px 14px;color:var(--text);font-family:inherit;font-size:0.94rem;outline:none;}
+  form select:focus{border-color:var(--accent);}
+  .wa-alt{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--wa-green);color:var(--wa-green);border-radius:999px;padding:12px;font-weight:700;font-size:0.95rem;}
+  .wa-alt:hover{background:rgba(37,211,102,0.1);}
+  .continue-wrap{text-align:center;margin-top:30px;}
+  .continue-btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--card-border);background:var(--card);color:var(--text);padding:14px 28px;border-radius:999px;font-weight:700;font-size:1rem;transition:border-color .15s ease, color .15s ease;}
+  .continue-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .continue-btn .arrow, .jump-btn .arrow{display:inline-block;animation:bob 1.6s ease-in-out infinite;}
+  .continue-btn.pulse{animation:pulse .6s ease 2;border-color:var(--accent);color:var(--accent);}
+  @keyframes pulse{50%{transform:scale(1.07);}}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(4px);}}
+  .end-cta{text-align:center;background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:36px 24px;}
+  .end-cta h2{font-size:1.4rem;margin-bottom:10px;}
+  .end-cta p{color:var(--text-dim);margin-bottom:20px;}
+  .jump-btn{position:fixed;bottom:24px;right:24px;z-index:60;background:var(--accent);color:#fff;font-weight:800;font-size:0.95rem;padding:14px 22px;border-radius:999px;box-shadow:0 6px 24px var(--accent-glow);display:flex;align-items:center;gap:8px;transition:opacity .25s ease, transform .25s ease;}
+  .jump-btn:hover{transform:translateY(-2px);}
+  .jump-btn.hide{opacity:0;pointer-events:none;transform:translateY(10px);}
+  @media (max-width:768px){.jump-btn{bottom:16px;right:16px;padding:12px 18px;font-size:0.88rem;}}
+  .teaser{padding-top:24px;}
+  .toc-wrap{position:relative;max-width:720px;margin:0 auto;}
+  .toc{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .toc li{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:14px 18px;font-weight:700;}
+  .t-num{font-family:var(--code-font);font-weight:800;color:#02141A;background:var(--accent);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.85rem;}
+  .toc-fade{display:none;}
+  body.locked .toc li:nth-child(n+4){filter:blur(3px);opacity:.55;user-select:none;}
+  body.locked .toc-fade{display:block;position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,var(--bg) 92%);pointer-events:none;}
+  .skill-badge{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:12px 22px;border-radius:999px;
+    background:linear-gradient(90deg,rgba(0,229,255,0.18),rgba(167,139,250,0.18));border:1.5px solid var(--accent);
+    color:var(--text);font-weight:800;font-size:1.05rem;box-shadow:0 0 28px var(--accent-glow);transition:transform .15s ease;}
+  .skill-badge:hover{transform:translateY(-2px);}
+  .skill-badge .tag{background:var(--accent);color:#02141A;border-radius:999px;padding:2px 10px;font-size:0.8rem;}
+  .bonus-strip{margin:18px auto 0;max-width:720px;display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;
+    background:linear-gradient(90deg,rgba(0,229,255,0.14),rgba(167,139,250,0.14));border:1.5px solid var(--accent);box-shadow:0 0 24px var(--accent-glow);}
+  .bonus-strip .gift{font-size:2rem;line-height:1;}
+  .bonus-strip b{display:block;font-size:1.08rem;}
+  .bonus-strip span{color:var(--text-dim);font-size:0.95rem;}
+  .skill-card{border:2px solid var(--accent);border-radius:24px;padding:36px 28px 28px;
+    background:radial-gradient(ellipse at top,rgba(0,229,255,0.16),transparent 65%),var(--card);box-shadow:0 0 40px var(--accent-glow);}
+  .skill-card .ribbon{display:block;width:max-content;margin:0 auto 14px;background:var(--accent);color:#02141A;font-weight:800;border-radius:999px;padding:4px 16px;font-size:0.9rem;}
+  .skill-card .section-title{font-size:clamp(1.7rem,3.6vw,2.5rem);}
+  .skill-card .big-dl{font-size:1.15rem;padding:15px 34px;}
+  @media (max-width:768px){.skill-card{padding:26px 16px 18px;}.skill-badge{font-size:0.95rem;padding:10px 16px;}}
+  .big-dl{display:inline-block;margin-top:16px;}
+  .on-phone{margin-top:20px;border:1px dashed var(--accent);border-radius:16px;padding:18px 20px;text-align:center;}
+  .on-phone p{color:var(--text-dim);margin-bottom:12px;}.on-phone p b{color:var(--text);}
+  .on-phone .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+  .found{background:var(--card);border:1px solid var(--card-border);border-inline-start:4px solid var(--accent);border-radius:16px;padding:22px 24px;margin-bottom:22px;}
+  .found q{display:block;font-size:1.25rem;font-weight:800;line-height:1.5;margin-bottom:8px;}
+  .found span{color:var(--text-dim);font-size:.92rem;}
+  pre.txt{direction:rtl;text-align:right;font-family:inherit;font-size:.95rem;max-height:none;line-height:1.85;white-space:pre-wrap;}
+  .lock-note{text-align:center;color:var(--text-dim);margin-top:18px;font-weight:700;}
+  body:not(.locked) .lock-note{display:none;}
+  body.locked .guide-part, body.locked .jump-btn{display:none;}
+  .svc-grid{grid-template-columns:repeat(2,1fr);}
+  @media (max-width:700px){.svc-grid{grid-template-columns:1fr;}}
+  .next-title{font-size:1.2rem;margin-bottom:14px;}
+  .next-steps{padding-inline-start:20px;display:flex;flex-direction:column;gap:12px;color:var(--text-dim);font-size:0.95rem;}
+  .next-steps b{color:var(--text);}
+  .contact-info .next-steps li{display:list-item;margin:0;font-size:0.95rem;}
+  .next-steps li::marker{color:var(--accent);font-weight:800;}
+  .taste-title{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:800;text-align:center;line-height:1.25;margin-bottom:12px;text-wrap:balance;}
+  .taste-title em{font-style:normal;color:var(--accent);}
+  .taste-sub{text-align:center;color:var(--text-dim);font-size:1.05rem;max-width:640px;margin:0 auto 26px;}
+  .taste-sub b{color:var(--text);}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:8px;}
+  .shot{text-align:center;}
+  .phone{background:#0b0b0b;border-radius:30px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.45);border:1px solid #2a2a2a;max-width:250px;margin:0 auto 12px;}
+  .phone img{display:block;width:100%;height:auto;border-radius:23px;aspect-ratio:780/1240;object-fit:cover;object-position:top;}
+  .shot p{font-size:1.02rem;font-weight:700;color:var(--text);max-width:260px;margin:0 auto;}
+  .shot p span{display:block;font-weight:400;font-size:.88rem;color:var(--text-dim);margin-top:2px;}
+  @media (max-width:760px){.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 4px 10px;margin:0 -4px 8px;}.shot{flex:0 0 72%;scroll-snap-align:center;}}
+  .shots-note{text-align:center;font-size:.8rem;color:var(--text-dim);margin-bottom:30px;}
+  .more-services{max-width:760px;margin:0 auto 34px;text-align:center;font-size:1.08rem;color:var(--text-dim);line-height:1.9;}
+  .more-services .hl{color:var(--text);font-size:1.22em;font-weight:800;}
+  /* ===== end guide funnel ===== */
+  /* floating photo of Shilo (same as the homepage), hides when the about photo is on screen */
+  .floating-avatar{position:fixed;top:78px;left:24px;z-index:45;width:110px;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,0.5));opacity:0;transform:translateY(-12px) scale(0.8);transition:opacity .35s ease, transform .35s ease;pointer-events:none;}
+  .floating-avatar.show{opacity:1;transform:translateY(0) scale(1);}
+  @media (max-width:768px){.floating-avatar{top:64px;left:10px;width:64px;}}
+  .prompts{display:flex;flex-direction:column;gap:22px;}
+  .prompts .window{margin-bottom:0;}
+  .p-head{display:flex;align-items:baseline;gap:10px;margin:6px 0 10px;}
+  .p-head b{font-size:1.1rem;}
+  .p-head span{color:var(--text-dim);font-size:.9rem;}
+  .hero-hi{position:relative;width:190px;height:190px;margin:0 auto 26px;}
+  .hero-hi video,.hero-hi img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#f6f5f3;border:3px solid var(--accent);box-shadow:0 0 0 8px rgba(0,229,255,.10),0 14px 44px var(--accent-glow);}
+  .hero-hi span{position:absolute;top:-8px;right:-72px;background:#fff;color:#0A1024;font-weight:800;font-size:1rem;padding:7px 15px;border-radius:16px 16px 16px 4px;box-shadow:0 6px 18px rgba(0,0,0,.35);}
+  @media (max-width:768px){.hero-hi{width:160px;height:160px;margin-bottom:22px;}.hero-hi span{right:-66px;font-size:.92rem;}}
+</style>
+<link rel="stylesheet" href="../../assets/neon.css">
+<link rel="stylesheet" href="../../assets/consent.css">
+</head>
+<body>
+
+<img src="../../about-me-small.png" alt="שילה ליאטו" class="floating-avatar" id="floating-avatar" width="110" height="193">
+
+<header>
+  <div class="container">
+    <a class="logo" href="../../index.html"><div class="logo-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div> שילה ליאטו</a>
+    <nav>
+      <a href="#guide">הסקיל</a>
+      <a href="#steps">איך מתקינים</a>
+      <a href="#use">איך משתמשים</a>
+    </nav>
+    <div class="header-actions">
+      <a href="../../index.html" class="btn-secondary">לעמוד הבית</a>
+      <a href="#contact" class="cta-btn">השאירו פרטים</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-hi">
+      <video src="detective.mp4" poster="detective.jpg" width="480" height="480" autoplay muted loop playsinline aria-label="דמות בלש כתומה מחפשת עם זכוכית מגדלת"></video>
+      <span>מצאתי! 🔎</span>
+    </div>
+    <span class="eyebrow"><i class="eyebrow-dot"></i> סקיל חינם · Claude</span>
+    <h1>הסקיל שמגלה איפה הלקוחות שלכם מחפשים אתכם</h1>
+    <p class="lead">כותבים לקלוד מה אתם מוכרים. הוא קורא פורומים, ביקורות וכתבות, וחוזר עם דף אחד: מה כואב ללקוחות, איפה לחפש אותם ומה לכתוב להם.</p>
+    <div class="hero-ctas">
+      <a href="#guide" class="cta-btn">להורדת הסקיל</a>
+      <a href="#steps" class="btn-secondary">איך מתקינים</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="grid3">
+      <div class="fact-card"><span class="big">2</span><div class="small">מילים מספיקות כדי להתחיל</div></div>
+      <div class="fact-card"><span class="big">10</span><div class="small">משפטי חיפוש לקבוצות פייסבוק</div></div>
+      <div class="fact-card"><span class="big">3</span><div class="small">הודעות מוכנות, מותאמות לעסק</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="teaser">
+  <div class="container">
+    <h2 class="section-title">מה מחכה לכם במדריך</h2>
+    <p class="section-sub">בלי ידע טכני, ובשפה פשוטה.</p>
+    <div class="toc-wrap">
+      <ol class="toc">
+        <li><span class="t-num">1</span><span>הסקיל עצמו, להורדה</span></li>
+        <li><span class="t-num">2</span><span>התקנה באתר של Claude, צעד אחר צעד</span></li>
+        <li><span class="t-num">3</span><span>התקנה ב-Claude Code במשפט אחד</span></li>
+        <li><span class="t-num">4</span><span>איך מפעילים אותו, ואיך מדייקים</span></li>
+        <li><span class="t-num">5</span><span>דוגמה אמיתית: צלם חתונות</span></li>
+        <li><span class="t-num">6</span><span>איך מוצאים פניות בקבוצות פייסבוק</span></li>
+        <li><span class="t-num">7</span><span>מה הוא לא עושה, ומה עושים כשמשהו לא עובד</span></li>
+      </ol>
+      <div class="toc-fade"></div>
+    </div>
+    <p class="lock-note">🔒 הסקיל והמדריך נפתחים בלחיצה אחת, ממש כאן למטה</p>
+  </div>
+</section>
+
+<section id="contact" class="lead-top">
+  <div class="container">
+    <h2 class="taste-title">רגע לפני הסקיל: הוא <em>רק טעימה</em> ממה שאני יכול לעשות לעסק שלכם</h2>
+    <p class="taste-sub">הסקיל והמדריך מחכים לכם ממש כאן למטה, במלואם ובחינם. אבל קודם, הנה מערכת אמיתית שבניתי לאחרונה <b>לחברת הצללות "צל סאן"</b>:</p>
+    <div class="shots">
+      <div class="shot"><div class="phone"><img src="../../showcase/crm-1-leads.jpg" alt="רשימת הלקוחות במערכת" loading="lazy" width="780" height="1240"></div><p>כל ליד משויך לבד לסוכן הנכון<span>לפי העיר של הלקוח, והסוכן מקבל התראה לנייד</span></p></div>
+      <div class="shot"><div class="phone"><img src="../../showcase/crm-2-dash.jpg" alt="דשבורד המערכת" loading="lazy" width="780" height="1240"></div><p>דשבורד שמראה הכל במבט אחד<span>כמה נסגר, כמה נגבה, ומי מחכה להתקנה באיחור</span></p></div>
+      <div class="shot"><div class="phone"><img src="../../showcase/crm-3-lead.jpg" alt="כרטיס לקוח במערכת" loading="lazy" width="780" height="1240"></div><p>כרטיס לקוח עם הכל בלחיצה<span>שיחה, וואטסאפ, ניווט, פולואפ וסטטוס</span></p></div>
+    </div>
+    <p class="shots-note">צילומי מסך מהמערכת עצמה, במצב הדגמה עם לקוחות לדוגמה.</p>
+    <p class="more-services">וזה לא הכל. אני בונה לעסקים <span class="hl">בוטים לוואטסאפ</span> שעונים ללקוחות תוך שניות, גם בלילה, <span class="hl">מערכות CRM</span> כמו זו, <span class="hl">דפי נחיתה</span> שמביאים פניות, ו<span class="hl">אוטומציות AI</span> שחוסכות שעות עבודה כל שבוע.</p>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <span class="offer-badge">🎁 שיחת אפיון חינם, רק עד סוף <span data-month>החודש</span></span>
+        <h3 class="next-title">מה קורה אחרי שמשאירים פרטים?</h3>
+        <ol class="next-steps">
+          <li><b>אני חוזר אליכם תוך יום עסקים</b> לשיחה קצרה של כרבע שעה.</li>
+          <li><b>שואל על העסק:</b> איך מגיעים אליכם לקוחות, ואיפה הולך לכם הכי הרבה זמן.</li>
+          <li><b>מציע מה כדאי לבנות ובכמה,</b> בלי שום התחייבות. אם זה לא מתאים, נפרדים כידידים.</li>
+        </ol>
+      </div>
+      <div>
+        <form id="lead-form" action="https://formspree.io/f/meeydzqd" method="POST">
+          <input type="hidden" name="page" value="guide-find-customers">
+          <label for="name">שם מלא</label>
+          <input type="text" id="name" name="name" placeholder="איך קוראים לך?" required>
+
+          <label for="phone">טלפון</label>
+          <input type="tel" id="phone" name="phone" placeholder="050-0000000" required>
+
+          <label for="interest">מה הכי מעניין אותך?</label>
+          <select id="interest" name="interest">
+            <option value="בוט לוואטסאפ">בוט שעונה ללקוחות בוואטסאפ</option>
+            <option value="CRM">מערכת CRM לניהול לקוחות</option>
+            <option value="דף נחיתה">דף נחיתה / אתר לעסק</option>
+            <option value="אוטומציות">אוטומציות לעסק</option>
+            <option value="עוד לא יודע/ת">עוד לא יודע/ת, בואו נדבר</option>
+          </select>
+
+          <button type="submit">תחזור אליי לשיחה קצרה</button>
+          <div class="success-msg" id="success-msg">תודה! קיבלתי את הפרטים ואחזור אליכם תוך יום עסקים. הסקיל והמדריך פתוחים בשבילכם למטה 👇</div>
+          <div class="error-msg" id="error-msg">משהו השתבש בשליחה, נסו שוב או כתבו לי בוואטסאפ.</div>
+          <a class="wa-alt" data-wa="gate" href="https://wa.me/972556613023?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%99%D7%9C%D7%94%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%D7%94%D7%A1%D7%A7%D7%99%D7%9C%20%D7%A9%D7%9E%D7%95%D7%A6%D7%90%20%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93" target="_blank" rel="noopener">מעדיפים לכתוב? דברו איתי בוואטסאפ</a>
+          <p class="form-note">בלי התחייבות ובלי ספאם. הפרטים משמשים רק כדי לחזור אליכם.</p>
+        </form>
+      </div>
+    </div>
+    <div class="lessons-alt">
+      <p><b>רוצים ללמוד לעשות את זה בעצמכם?</b> שיעור פרטי 1:1 איתי בזום, על המחשב שלכם, בקצב שלכם.</p>
+      <a href="../../lessons/" class="lessons-btn" onclick="if(typeof gtag==='function')gtag('event','lessons_click',{guide:'guide-find-customers'})">🎓 לקביעת שיעור פרטי</a>
+    </div>
+    <div class="continue-wrap">
+      <a href="#guide" class="continue-btn" data-continue>אין לי עסק / לא עכשיו, קחו אותי לסקיל ולמדריך <span class="arrow">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="guide-part" id="guide">
+  <div class="container"><div class="skill-card">
+    <span class="ribbon">🎁 חינם</span>
+    <h2 class="section-title">הסקיל: איפה הלקוחות שלי?</h2>
+    <p class="section-sub">סקיל הוא קובץ קטן עם הוראות עבודה. מתקינים אותו פעם אחת, וקלוד יודע לעשות את המשימה בכל פעם שמבקשים.</p>
+    <div class="grid2">
+      <div class="can">
+        <h3>מה תקבלו ממנו</h3>
+        <ul>
+          <li>מה הכי כואב ללקוחות, במילים שלהם ועם קישור למקור</li>
+          <li>פניות פתוחות, אם נמצאו כאלה</li>
+          <li>עד 10 מקומות לחפש בהם</li>
+          <li>10 משפטי חיפוש לקבוצות פייסבוק</li>
+          <li>3 הודעות מוכנות</li>
+          <li>3 פעולות קצרות להיום</li>
+        </ul>
+      </div>
+      <div class="can">
+        <h3>מה צריך</h3>
+        <ul>
+          <li>חשבון Claude. לפי Anthropic, סקילים זמינים גם בחשבון החינמי</li>
+          <li>מחשב, בשביל ההתקנה</li>
+          <li>כמה דקות סבלנות: בבדיקות החיפוש לקח 5 עד 7 דקות</li>
+        </ul>
+        <a class="cta-btn big-dl" href="../../skills/find-customers.zip" download data-skill-dl>⬇ הורדת הסקיל (zip)</a>
+      </div>
+    </div>
+    <div class="on-phone">
+      <p><b>קוראים מהטלפון?</b> שלחו לעצמכם את העמוד ופתחו אותו במחשב. רוצים לנסות כבר עכשיו? יש <a href="#phone-version" style="color:var(--accent);font-weight:700;">גרסה להעתקה, בלי התקנה</a>.</p>
+      <div class="row">
+        <a class="btn-secondary" href="https://api.whatsapp.com/send?text=%D7%94%D7%A1%D7%A7%D7%99%D7%9C%20%D7%A9%D7%9E%D7%95%D7%A6%D7%90%20%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA%2C%20%D7%9C%D7%A4%D7%AA%D7%95%D7%97%20%D7%91%D7%9E%D7%97%D7%A9%D7%91%3A%20https%3A//shiloliatoai.com/guides/find-customers/" target="_blank" rel="noopener" data-self-send>שליחה לעצמי בוואטסאפ</a>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="guide-part" id="steps" style="background:var(--bg2);">
+  <div class="container">
+    <h2 class="section-title">מתקינים באתר של Claude</h2>
+    <p class="section-sub">עושים את זה פעם אחת, במחשב. שמות הכפתורים באנגלית, ועשויים להשתנות מעט בעדכונים.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-head"><span class="step-num">1</span><h3>מורידים את הקובץ, ולא פותחים אותו</h3></div>
+        <p>לוחצים על כפתור ההורדה שלמעלה. הקובץ <code>find-customers.zip</code> צריך להישאר סגור, כמו שהוא.</p>
+        <div class="tip">במק, ספארי לפעמים פותח קובצי zip לבד. אם קיבלתם תיקייה במקום קובץ, לחצו עליה לחיצה ימנית ובחרו "דחוס" (Compress).</div>
+      </div>
+      <div class="step">
+        <div class="step-head"><span class="step-num">2</span><h3>מוודאים שהאפשרות דלוקה</h3></div>
+        <p>נכנסים ל-<code>claude.ai</code> ומדליקים:</p>
+        <p><code>Settings</code> ← <code>Capabilities</code> ← <code>Code execution and file creation</code></p>
+        <p>בחלק מהחשבונות השם הוא <code>Create and edit files</code>.</p>
+      </div>
+      <div class="step">
+        <div class="step-head"><span class="step-num">3</span><h3>מעלים את הסקיל</h3></div>
+        <p>בתפריט הצד:</p>
+        <p><code>Plugins</code> ← <code>Add</code> ← <code>Upload plugin</code>, ובוחרים את הקובץ שהורדתם.</p>
+        <div class="tip">כתוב לכם <code>Customize</code> במקום <code>Plugins</code>? אז: <code>Customize</code> ← <code>Skills</code> ← <code>+</code> ← <code>Create skill</code> ← <code>Upload a skill</code>.</div>
+      </div>
+      <div class="step">
+        <div class="step-head"><span class="step-num">4</span><h3>מוודאים שיש לו חיפוש באינטרנט</h3></div>
+        <p>פותחים שיחה חדשה ובודקים ש-<code>Web search</code> דלוק. בלי זה הוא לא יכול לחפש.</p>
+      </div>
+    </div>
+    <h3 style="margin:34px 0 8px;font-size:1.3rem;">עובדים עם Claude Code?</h3>
+    <p style="color:var(--text-dim);margin-bottom:14px;">מדביקים את המשפט הזה, וקלוד מתקין לבד:</p>
+    <div class="window" style="margin-bottom:0;">
+      <div class="titlebar"><div class="dots"><span></span><span></span><span></span></div><div class="filetab">משפט ההתקנה ל-Claude Code</div></div>
+      <div class="code-wrap">
+        <div class="code-actions"><button class="copy-btn" onclick="copyText('skill-install', this)" type="button">העתקה</button></div>
+        <pre id="skill-install" class="txt" style="padding-top:52px;">תתקין לי את הסקיל שבכתובת שלמטה: תוריד את קובץ ה-zip, תחלץ אותו לתיקיית הסקילים האישית של Claude Code, ותוודא שהסקיל find-customers מותקן. אחר כך תגיד לי איך מפעילים אותו.
+
+<span style="display:block;direction:ltr;text-align:left;">https://shiloliatoai.com/skills/find-customers.zip</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guide-part" id="use">
+  <div class="container">
+    <h2 class="section-title">איך משתמשים בו</h2>
+    <p class="section-sub">פותחים שיחה חדשה, ומעתיקים לפי הסדר. את מה שבסוגריים המרובעים מחליפים בפרטים שלכם.</p>
+    <div class="prompts">
+      <div>
+        <div class="p-head"><b>1. מתחילים</b><span>מספיק לכתוב מה אתם מוכרים</span></div>
+        <div class="window script-box">
+          <div class="titlebar"><div class="dots"><span></span><span></span><span></span></div><div class="filetab">1. מתחילים</div></div>
+          <div class="code-wrap">
+            <div class="code-actions"><button class="copy-btn" onclick="copyText('u1', this)" type="button">העתקה</button></div>
+            <pre id="u1">איפה אני מוצא לקוחות? אני [צלם חתונות]</pre>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="p-head"><b>2. מדייקים</b><span>אחרי שקיבלתם את הדף הראשון</span></div>
+        <div class="window script-box">
+          <div class="titlebar"><div class="dots"><span></span><span></span><span></span></div><div class="filetab">2. מדייקים</div></div>
+          <div class="code-wrap">
+            <div class="code-actions"><button class="copy-btn" onclick="copyText('u2', this)" type="button">העתקה</button></div>
+            <pre id="u2">תדייק לי את הדף. אני עובד באזור [אזור]. הלקוח הכי טוב שהיה לי: [תיאור קצר, בלי שם]. בחרו בי כי [סיבה אמיתית].</pre>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="p-head"><b>3. מגיבים לפוסט</b><span>מצרפים צילום מסך של פוסט שמצאתם</span></div>
+        <div class="window script-box">
+          <div class="titlebar"><div class="dots"><span></span><span></span><span></span></div><div class="filetab">3. מגיבים לפוסט</div></div>
+          <div class="code-wrap">
+            <div class="code-actions"><button class="copy-btn" onclick="copyText('u3', this)" type="button">העתקה</button></div>
+            <pre id="u3">מצאתי את הפוסט הזה בקבוצה. תכתוב לי תגובה קצרה ואנושית שעוזרת לו קודם, ורק בסוף אומרת מה אני עושה.</pre>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="p-head"><b>4. הופכים כאב לפרסום</b><span>כדי שהלקוחות יגיעו אליכם</span></div>
+        <div class="window script-box">
+          <div class="titlebar"><div class="dots"><span></span><span></span><span></span></div><div class="filetab">4. הופכים כאב לפרסום</div></div>
+          <div class="code-wrap">
+            <div class="code-actions"><button class="copy-btn" onclick="copyText('u4', this)" type="button">העתקה</button></div>
+            <pre id="u4">קח את הכאב הכי חזק שמצאת ותכתוב לי ממנו פוסט קצר לפייסבוק ותסריט לסרטון של 30 שניות. בלי הבטחות שאני לא יכול לקיים.</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tip">ב-Claude Code אפשר גם לקצר: <code dir="ltr" style="display:inline-block;">/find-customers צלם חתונות</code></div>
+  </div>
+</section>
+
+<section class="guide-part" id="example" style="background:var(--bg2);">
+  <div class="container">
+    <h2 class="section-title">דוגמה אמיתית: צלם חתונות</h2>
+    <p class="section-sub">זה העסק שבדקתי עליו את הסקיל, וזה מה שחזר.</p>
+    <div class="found">
+      <q>עבר חודש, עברו חודשיים, ובני הזוג לא קיבלו שום שיחת טלפון מהצלם</q>
+      <span>מתוך <a href="https://www.mako.co.il/study-career-career/articles/Article-f71669374d6a871026.htm" target="_blank" rel="noopener" style="color:var(--accent)">כתבה ב-mako</a>, אפריל 2021</span>
+    </div>
+    <div class="grid2">
+      <div class="can"><h3>מה לומדים מזה</h3><ul><li>זוגות מפחדים מצלם שייעלם אחרי החתונה</li><li>לכן כדאי לצלם לדבר על תאריך מסירה בכתב, גיבוי ואחריות על הצוות</li><li>זה חזר גם בפורומים, ולא רק בכתבה אחת</li></ul></div>
+      <div class="can"><h3>מה הוא הציע לחפש בפייסבוק</h3><ul><li>"מחפשים צלם לחתונה"</li><li>"מישהו מכיר צלם"</li><li>"כמה עולה צלם"</li><li>"צלם שלא מאחר בתמונות"</li></ul></div>
+    </div>
+    <div class="tip">ומה הוא לא מצא? פניות פתוחות. הוא כתב את זה ישר ולא המציא. רוב הפניות בישראל נמצאות בקבוצות סגורות, ולשם הולכים עם משפטי החיפוש.</div>
+  </div>
+</section>
+
+<section class="guide-part" id="groups">
+  <div class="container">
+    <h2 class="section-title">איך מוצאים פניות בקבוצות פייסבוק</h2>
+    <p class="section-sub">את החלק הזה עושים ידנית, כי קלוד לא רואה קבוצות סגורות.</p>
+    <div class="steps">
+      <div class="step"><div class="step-head"><span class="step-num">1</span><h3>מצטרפים ל-3 קבוצות שהלקוחות שלכם נמצאים בהן</h3></div><p>לא קבוצות של בעלי מקצוע כמוכם. צלם חתונות מחפש קבוצות של מתחתנים, לא של צלמים.</p></div>
+      <div class="step"><div class="step-head"><span class="step-num">2</span><h3>מחפשים בתוך הקבוצה</h3></div><p>לוחצים על זכוכית המגדלת שבתוך הקבוצה, מדביקים משפט חיפוש מהדף, ומסתכלים קודם על הפוסטים החדשים.</p></div>
+      <div class="step"><div class="step-head"><span class="step-num">3</span><h3>מצלמים מסך ושולחים לקלוד</h3></div><p>הוא מנסח תגובה שמתאימה לפוסט. לפני שמצלמים, כדאי להסתיר שמות ופרטים אישיים.</p></div>
+      <div class="step"><div class="step-head"><span class="step-num">4</span><h3>קוראים, מתקנים ומגיבים בעצמכם</h3></div><p>תגובה אחת מדויקת, לאדם אחד. בודקים קודם את חוקי הקבוצה, כי בחלק מהן אסור לפרסם.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="guide-part" id="phone-version" style="background:var(--bg2);">
+  <div class="container">
+    <h2 class="section-title">גרסה להעתקה, בלי התקנה</h2>
+    <p class="section-sub">קצרה יותר מהסקיל, ומתאימה לניסיון ראשון מהטלפון. מחליפים את מה שבסוגריים ושולחים לקלוד, עם <b style="color:var(--text)">Web search</b> דלוק.</p>
+    <div class="window" style="margin-bottom:0;">
+      <div class="titlebar"><div class="dots"><span></span><span></span><span></span></div><div class="filetab">איפה הלקוחות שלי?</div></div>
+      <div class="code-wrap">
+        <div class="code-actions"><button class="copy-btn" onclick="copyText('phone-text', this)" type="button">העתקה</button></div>
+        <pre id="phone-text" class="txt" style="padding-top:52px;">אני [מה אתם מוכרים, ובאיזה אזור]. תעזור לי להבין איפה הלקוחות שלי.
+
+חפש באינטרנט בעברית תלונות, ביקורות ושאלות של לקוחות בתחום שלי. פתח את העמודים עצמם, ואל תסתמך רק על תוצאות החיפוש.
+
+תחזיר לי דף אחד קצר:
+1. 3 עד 5 דברים שהכי כואבים ללקוחות, כל אחד עם ציטוט מדויק, קישור ותאריך.
+2. פניות פתוחות מהחודשים האחרונים. אם לא מצאת, תכתוב שלא מצאת.
+3. עד 10 מקומות שכדאי לחפש בהם. ליד כל אחד תכתוב "נמצא" או "השערה".
+4. 10 משפטי חיפוש קצרים לקבוצות פייסבוק, במילים שלקוח היה כותב.
+5. 3 הודעות מוכנות: תגובה לפוסט, הודעה פרטית ופוסט שלי.
+6. 3 פעולות קצרות להיום.
+
+אל תמציא ציטוטים, קישורים או יתרונות שלי. אל תאסוף טלפונים, מיילים או פרטים אישיים.</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guide-part" id="care">
+  <div class="container">
+    <h2 class="section-title">טוב לדעת</h2>
+    <p class="section-sub">כדי שתדעו בדיוק למה לצפות.</p>
+    <div class="grid2">
+      <div class="can no"><h3>מה הסקיל לא עושה</h3><ul><li>לא שולח הודעות ולא מפרסם בשמכם</li><li>לא אוסף טלפונים או מיילים</li><li>לא נכנס לקבוצות סגורות</li><li>לא מבטיח לקוחות: הוא מראה איפה לחפש ומה לומר, ואת הפנייה עושים אתם</li></ul></div>
+      <div class="can"><h3>כדאי</h3><ul><li>לפתוח את הקישורים ולוודא שהציטוט באמת שם</li><li>לשים לב לסימון: "נמצא" או "השערה"</li><li>לכתוב בגלוי שאתם בעלי העסק</li><li>להריץ שוב מדי פעם, כי פניות מתיישנות מהר</li></ul></div>
+    </div>
+    <h3 style="margin:34px 0 14px;font-size:1.3rem;">משהו לא עובד?</h3>
+    <ul class="need">
+      <li><b>הקובץ לא עולה</b>מעלים את ה-zip עצמו, בלי לפתוח אותו ובלי לשנות את השם.</li>
+      <li><b>קלוד עונה תשובה רגילה</b>כותבים: "תשתמש בסקיל find-customers". אם זה לא עוזר, בודקים שהוא מותקן ודלוק.</li>
+      <li><b>הוא אומר שאין לו אינטרנט</b>מדליקים Web search ומתחילים שיחה חדשה.</li>
+      <li><b>הוא נעצר באמצע</b>החיפוש צורך הרבה מהמכסה, במיוחד בחשבון חינמי. מחכים שהיא תתחדש וכותבים "תמשיך".</li>
+    </ul>
+    <p class="section-sub" style="margin-top:28px;margin-bottom:0;font-size:.88rem;">נכון ל-31.12.2026. הסקיל נבדק ב-Claude Code. הוראות ההתקנה באתר לפי <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener" style="color:var(--accent)">מרכז העזרה הרשמי של Claude</a>.</p>
+  </div>
+</section>
+
+<section class="guide-part" id="about" style="background:var(--bg2);">
+  <div class="container">
+    <div class="about-mini">
+      <img src="../../about-me.png" alt="שילה ליאטו">
+      <div>
+        <h2>היי, אני שילה</h2>
+        <p>אני בונה בוטים לוואטסאפ, מערכות CRM ואוטומציות AI לעסקים קטנים. הסקיל עוזר לכם למצוא איפה הלקוחות. כשהם כבר פונים, מישהו צריך לענות להם מהר ולעקוב אחרי כל פנייה, ואת זה אני בונה לעסקים.</p>
+        <p>רוצים לראות מה אפשר לבנות אצלכם? <a href="#contact" style="color:var(--accent);font-weight:700;">השאירו פרטים</a>.</p>
+        <a class="more" href="../../index.html">לכל מה שאני בונה, בעמוד הבית ←</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guide-part">
+  <div class="container">
+    <div class="end-cta">
+      <h2>סיימתם את המדריך? בואו נראה מה AI יכול לעשות לעסק שלכם</h2>
+      <p>שיחת אפיון חינם, רק עד סוף <span data-month>החודש</span>. מענה תוך יום עסקים.</p>
+      <a href="#contact" class="cta-btn">השאירו פרטים</a>
+    </div>
+  </div>
+</section>
+
+<a href="#contact" class="jump-btn" id="jump-btn">השאירו פרטים <span class="arrow">↓</span></a>
+
+<footer>
+  <div class="container">
+    <p>© <span id="year"></span> שילה ליאטו · בניית בוטים ואוטומציות AI</p>
+    <p>שאלות על המדריך? כתבו לי ב<a class="wa-float" href="https://wa.me/972556613023" target="_blank" rel="noopener">וואטסאפ</a></p>
+    <p class="fine">Claude הוא סימן של Anthropic, ו-Facebook ו-WhatsApp הם סימנים של Meta. המדריך אינו קשור אליהן, ואין בו קישורי שותפים.</p>
+  </div>
+</footer>
+
+<div class="wa-widget">
+  <a class="wa-fab" href="https://wa.me/972556613023" target="_blank" rel="noopener" title="דברו איתי בוואטסאפ">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.94 9.94 0 0 0 4.84 1.23h.01c5.5 0 9.96-4.46 9.96-9.96 0-2.66-1.03-5.16-2.92-7.04A9.9 9.9 0 0 0 12.04 2zm5.8 14.24c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.16-4.94-4.35-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36l.55.01c.18.01.42-.07.65.5.24.58.81 2 .88 2.14.07.14.12.31.02.5-.1.19-.15.31-.3.48-.14.17-.3.38-.43.51-.14.14-.29.29-.13.57.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.83.91-1.12.19-.29.38-.24.63-.14.26.1 1.65.78 1.94.92.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>
+  </a>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ===== guide funnel ===== */
+  (function(){
+    var PAGE = 'guide-find-customers';
+    var KEY = 'guide_unlocked_' + PAGE;
+    var body = document.body;
+    var contact = document.getElementById('contact');
+    var guide = document.getElementById('guide');
+    var continueBtn = document.querySelector('[data-continue]');
+    function track(name, params){
+      if (typeof gtag !== 'function') return;
+      var p = { guide: PAGE }; for (var k in (params || {})) p[k] = params[k];
+      gtag('event', name, p);
+    }
+
+    // always open at the top (unless the link points somewhere specific)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash) window.scrollTo(0, 0);
+
+    // the guide stays hidden until the visitor clicks "continue" or leaves details; remembered per browser
+    var unlocked = false;
+    try { unlocked = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (!unlocked) { body.classList.add('locked'); track('guide_gate_view'); }
+    function unlock(method){
+      if (!body.classList.contains('locked')) return;
+      body.classList.remove('locked');
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      track('guide_continue', { method: method });
+    }
+    continueBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      unlock('button');
+      guide.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // while locked, any link into the guide leads to the gate and nudges the continue button
+    function toGate(){
+      contact.scrollIntoView({ behavior: 'smooth' });
+      continueBtn.classList.remove('pulse'); void continueBtn.offsetWidth; continueBtn.classList.add('pulse');
+    }
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || a === continueBtn || !body.classList.contains('locked')) return;
+      var t = document.querySelector(a.getAttribute('href'));
+      if (t && (t === guide || t.closest('.guide-part'))) { e.preventDefault(); toGate(); }
+    });
+    if (location.hash && body.classList.contains('locked')) {
+      var h = document.querySelector(location.hash);
+      if (h && h.closest('.guide-part')) setTimeout(toGate, 50);
+    }
+
+    // "until the end of <month>"
+    var months = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+    document.querySelectorAll('[data-month]').forEach(function(el){ el.textContent = months[new Date().getMonth()]; });
+
+    // lead form: stay on the page, open the guide, count the lead
+    var form = document.getElementById('lead-form');
+    var okMsg = document.getElementById('success-msg');
+    var errMsg = document.getElementById('error-msg');
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      okMsg.style.display = 'none'; errMsg.style.display = 'none';
+      var btn = form.querySelector('button'); btn.disabled = true;
+      try {
+        var res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+        if (res.ok) {
+          track('generate_lead', { interest: form.interest.value });
+          form.reset(); okMsg.style.display = 'block';
+          unlock('lead');
+          return;
+        }
+        errMsg.style.display = 'block';
+      } catch (err) { errMsg.style.display = 'block'; }
+      btn.disabled = false;
+    });
+
+    // WhatsApp clicks
+    document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){
+      a.addEventListener('click', function(){ track('whatsapp_click', { location: a.getAttribute('data-wa') || 'floating' }); });
+    });
+
+    var skillDl = document.querySelector('[data-skill-dl]');
+    skillDl.addEventListener('click', function(){ track('skill_download', {skill:'find-customers'}); });
+    document.querySelector('button[onclick*="skill-install"]').addEventListener('click', function(){ track('skill_install_copy', {skill:'find-customers'}); });
+    document.querySelector('button[onclick*="phone-text"]').addEventListener('click', function(){ track('skill_phone_copy', {skill:'find-customers'}); });
+    document.querySelector('[data-self-send]').addEventListener('click', function(){ track('skill_self_send', {skill:'find-customers'}); });
+
+    // floating "leave details" button: hidden while the form is on screen, arrow points to it
+    var jumpBtn = document.getElementById('jump-btn');
+    var jumpArrow = jumpBtn.querySelector('.arrow');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries){
+        jumpBtn.classList.toggle('hide', entries[0].isIntersecting);
+      }, { threshold: 0.15 }).observe(contact);
+    }
+    window.addEventListener('scroll', function(){
+      jumpArrow.textContent = contact.getBoundingClientRect().top < 0 ? '↑' : '↓';
+    }, { passive: true });
+  })();
+  /* ===== end guide funnel ===== */
+
+  function copyText(id, btn){
+    var text = document.getElementById(id).innerText;
+    var done = function(){
+      btn.textContent = 'הועתק!';
+      btn.setAttribute('data-copied','true');
+      setTimeout(function(){ btn.textContent = 'העתקה'; btn.removeAttribute('data-copied'); }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+    } else { fallbackCopy(text, done); }
+  }
+  function fallbackCopy(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta); done();
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { var mv = document.querySelector('.hero-hi video'); mv.removeAttribute('autoplay'); mv.pause(); mv.currentTime = 0; mv.load(); }
+
+  /* floating photo: visible until the real photo in #about takes over */
+  (function(){
+    var av = document.getElementById('floating-avatar'), about = document.getElementById('about');
+    var aboutIn = false, gateIn = false, narrow = window.matchMedia('(max-width: 768px)');
+    // on phones the photo would cover the text of the lead section, so it steps aside there
+    function upd(){ av.classList.toggle('show', !aboutIn && !(gateIn && narrow.matches)); }
+    upd();
+    if ('IntersectionObserver' in window) {
+      if (about) new IntersectionObserver(function(es){ aboutIn = es[0].isIntersecting; upd(); }, { threshold: 0, rootMargin: '-40% 0px -40% 0px' }).observe(about);
+      new IntersectionObserver(function(es){ gateIn = es[0].isIntersecting; upd(); }, { threshold: 0 }).observe(document.getElementById('contact'));
+    }
+  })();
+</script>
+
+<script src="../../assets/neon.js" defer></script>
+<script src="../../assets/course.js"></script>
+<script src="../../assets/sitenav.js"></script>
+</body>
+</html>
